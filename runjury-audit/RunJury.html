@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RunJury · 本地体验版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#143b34;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}main{width:min(1070px,92%);margin:auto}header,footer,.row,.logo,.controls,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #cbd5cf}.logo{font-size:24px;letter-spacing:-1px;font-weight:800;gap:10px}
+small,footer,.note{font-size:13px;color:#52675f}h1{font-size:clamp(32px,4.6vw,56px);line-height:1.18;margin:18px 0;letter-spacing:-.04em}h2,h3{margin:0 0 14px;line-height:1.3}p{margin:8px 0 16px}
+.tag{font-size:12px;letter-spacing:.08em;color:#086d52;font-weight:700}
+button,select,input,.open{font:inherit;color:inherit;padding:10px 16px;border:1px solid #c5d3ca;background:white;border-radius:9px;min-width:0}button,summary,select,.open{cursor:pointer}
+button,.open{font-weight:600}button:hover,.open:focus-within{box-shadow:0 0 0 3px #91bca7}
+.primary,.open{color:white;background:#0a594a;border-color:#0a594a}button:disabled{cursor:default;box-shadow:none;color:#607269;background:#e2e8e0;border-color:transparent}
+#file,#folder{position:absolute;opacity:0;width:1px;height:1px;padding:0}#welcome{display:grid;grid-template-columns:1fr .88fr;gap:6%;padding:52px 0 36px;align-items:center}
+#intro p{font-size:17px;color:#435b53;max-width:490px}.preview{padding:28px;background:#0d3933;border-radius:22px;color:white;box-shadow:0 14px 24px #17372a10}
+.preview small{color:#bbd8cd}.preview strong{color:#c1f48a;font-size:48px;line-height:1;margin-right:6px}
+.bar{display:flex;gap:3px;margin:12px 0 18px}.bar i{height:24px;flex:1;background:#bff185;border-radius:2px}.bar i.miss{background:#e68d62}
+.preview .row{margin-top:18px}.preview p{margin-bottom:0}.controls{justify-content:flex-start}
+#tools{margin:0 0 18px}.panel,details{background:white;border:1px solid #dce3da;padding:22px 24px;border-radius:16px;margin:16px 0}details{padding:15px 22px}
+summary{font-weight:600}details p{color:#546760;font-size:14px;overflow-wrap:anywhere}
+#manual,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:15px 0}#manual input,#manual select{width:100%;margin-top:5px}
+#manual label{min-width:0}#manual button{grid-column:1/-1;justify-self:start}
+.grid div{border-radius:14px;background:#fff;padding:20px;border:1px solid #dce3da}.grid div:first-child{background:#123d35;color:#cdf699}.grid b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.5;overflow-wrap:anywhere}
+.scroll{overflow:auto}table{width:100%;font-size:14px;white-space:nowrap;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #e9eee6}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#4f615b}
+.pair{align-items:flex-start}.pair>div,.pair pre{flex:1;min-width:0}pre{margin:0;min-height:210px;max-height:355px;overflow:auto;background:#f3f6f0;padding:14px;border-radius:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#sharing label{display:block;margin:12px 0}input[type=checkbox]{accent-color:#09684e}#error{color:#9a4226;font-weight:600}
+footer{padding:18px 0 32px;border-top:1px solid #ced7ce;margin-top:24px}
+@media(max-width:740px){#welcome{grid-template-columns:1fr;gap:20px;padding:24px 0}.grid,#manual{grid-template-columns:1fr 1fr}.pair{display:block}.pair pre{margin:16px 0}.panel,details,.preview{padding:16px}.controls{gap:8px}.logo{font-size:21px}header{padding:16px 0}.grid{gap:8px}.grid div{padding:12px}.grid b{font-size:22px}button,.open{padding:10px 12px}}
+</style></head><body><main>
+<header><div class="logo"><svg width="35" height="35" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#103d35"/><path fill="#cafa75" d="M8 12h18l-5 6H8zm0 10h10l-5 6H8z"/><path d="m17 28 5 5 14-19" stroke="#cafa75" stroke-width="5" fill="none"/></svg>RunJury <small>Audit 0.3.1</small></div><div class="tag">● 本地运行　不联网</div></header>
+<noscript>请在启用 JavaScript 的浏览器中打开下载的 HTML 文件。</noscript>
+<section id="welcome"><div id="intro"><span class="tag">AI 成本与效果分析　/　内测版</span>
+<h1>一份合格的 AI 成果，<br>究竟花了多少钱？</h1>
+<p>把失败和重试的费用一起算进去。选择本地文件，或手动填一组数字，就能看到模型的交付成本。</p>
+</div><div class="preview"><small>实测示例　·　52 道同题，104 次调用</small>
+<p><strong>94</strong> 份通过验收</p>
+<div class="row"><b>GPT-6.2 Astra</b><span>50 / 52</span></div><div class="bar" id="barA"></div>
+<div class="row"><b>GPT-6.3 Astra</b><span>44 / 52</span></div><div class="bar" id="barB"></div>
+<small>绿格为通过，橙格为未通过。每格代表一个结果。</small></div></section>
+<div id="analysis" hidden>
+<div class="row" style="margin-top:24px"><b id="source"></b><button id="clear">清空本页</button></div>
+<div class="grid"><div>记录数<b id="n"></b></div><div>通过<b id="pass"></b></div><div>待评或存疑<b id="pending"></b></div><div>实扣合计<b id="paid"></b></div></div>
+<section class="panel"><h2>分模型看结果</h2><div class="scroll"><table><thead><tr><th>模型</th><th>记录</th><th>通过</th><th>未通过</th><th>失败</th><th>待评</th><th>Token</th><th>实扣</th><th>每份合格成本</th></tr></thead><tbody id="table"></tbody></table></div><p id="hint"></p><small id="countNote"></small></section>
+<section id="sharing" class="panel" hidden><h2>自愿分享汇总</h2><div class="pair"><div>
+<p>右侧是将要保存的全部内容。工具不会替你发送。若愿意参与试用，请仅将汇总文件私发给邀请人，供 RunJury 内部验证成本与效果。请勿发送原始记录。</p>
+<label>任务类型　<select id="category"><option value="mixed">混合或不确定</option><option value="coding">编程</option><option value="writing">写作</option><option value="analysis">分析</option><option value="video">视频</option><option value="images">图像</option><option value="automation">自动化</option></select></label>
+<label><input type="checkbox" id="cost"> 包含各模型实扣总额</label><label><input type="checkbox" id="tokens"> 包含各模型 Token 总数</label>
+<small id="skip"></small></div><pre id="preview" aria-live="polite"></pre></div>
+<label><input type="checkbox" id="confirm"> 我已核对内容，愿意导出这份汇总到本机。</label>
+<button class="primary" id="save" disabled>保存汇总 JSON</button>
+<p class="note">分享后，接收人能识别消息发送者。小样本或独特用量也可能被识别。可联系邀请人申请删除，聊天附件需单独清理。</p></section>
+</div>
+<div class="controls" id="tools"><label class="open">选择本地文件 ↗<input type="file" id="file" accept=".csv,.json,.jsonl,.ndjson" multiple></label><label class="open">识别日志目录<input id="folder" type="file" webkitdirectory multiple></label><button id="demo">试用 52 道样例</button><span class="note">CSV / JSON / JSONL　单批最多 32 MB</span></div>
+<div role="alert" id="error"></div>
+<details id="manualBox"><summary>没有可用文件？手动填写一组数据</summary>
+<form id="manual"><label>模型<select id="model"></select></label><label>调用总数<input type="number" min="0" value="0" required id="callsInput"></label><label>通过<input type="number" min="0" value="0" required id="acceptedInput"></label><label>未通过<input type="number" min="0" value="0" required id="rejectedInput"></label><label>待评或存疑<input type="number" min="0" value="0" required id="pendingInput"></label><label>失败<input type="number" min="0" value="0" required id="failedInput"></label><label>其中重试<input type="number" min="0" value="0" required id="retriesInput"></label>
+<label>实扣合计（美元）<input id="amount" inputmode="decimal" placeholder="未知可留空"></label>
+<button class="primary">查看本地结果</button></form>
+<small>一次填一个模型、同一类任务。未通过指有结果但不合格，失败指调用没有完成。重试数包含在总数里。</small></details>
+<details><summary>哪些文件能用？</summary>
+<p>标准账本支持 CSV、JSON 数组、JSONL。至少包含 id、provider、model、project、status。可选 outcome、cost_usd、total_tokens、retry。请按项目分开，每次尝试一个唯一编号。status 填 success 或 failed，outcome 填 accepted、rejected、unreviewed 或 unclear。只有已核实的美元实扣才能填入 cost_usd。</p>
+<p>“识别日志目录”仅处理所选目录中以 rollout- 开头或符合 UUID 文件名的 JSONL 会话文件。请选择单一来源、较小的日期或项目目录。也可手动选择 Codex 的 ~/.codex/sessions/ 或 Claude Code 的 ~/.claude/projects/ 下的 JSONL 文件。一次只选一个来源。仅识别支持的用量事件，日志格式和客户端版本可能造成缺失。</p></details>
+<details><summary>本地数据怎样处理？</summary><p>文件仅在当前页面内存里解析。页面不发送网络请求，不写入本地存储。刷新或关闭页面可清空结果，已下载的文件仍在设备上。分享只保留固定模型名、来源、任务类别、汇总数及你勾选的可选字段。未知型号合并显示为其他型号。请核实你有权分享这些统计信息。</p></details>
+<footer><b>RunJury Audit</b><span>体验版　·　请使用自己的非敏感测试记录</span></footer>
+</main><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const models = ["gpt-6.2-astra", "gpt-6.3-astra", "gpt-6.1-sol", "gpt-6-luna", "gpt-6.2-sol", "gpt-6-astra", "gpt-5.4", "gpt-5.5", "gpt-5.3-codex", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5", "gemini-4-neon", "gemini-4-carbon", "other"];
+const sample = "task_id,id,time,project,provider,model,status,outcome,cost_usd,latency_ms\nT01,r001,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,6121\nT02,r002,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,rejected,0.01,63241\nT03,r003,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7233\nT04,r004,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7549\nT05,r005,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,5182\nT06,r006,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8383\nT07,r007,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,4947\nT08,r008,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,12710\nT09,r009,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,60456\nT10,r010,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,4191\nT11,r011,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,14495\nT12,r012,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,12870\nT13,r013,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8534\nT14,r014,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,12166\nT15,r015,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,30771\nT16,r016,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,12860\nT17,r017,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7719\nT18,r018,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,21495\nT19,r019,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8943\nT20,r020,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,rejected,0.01,24326\nT21,r021,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,6727\nT22,r022,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,71421\nT23,r023,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,15201\nT24,r024,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,6426\nT25,r025,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8678\nT26,r026,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,9362\nT27,r027,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7976\nT28,r028,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,4726\nT29,r029,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8913\nT30,r030,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,10121\nT31,r031,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7727\nT32,r032,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,12841\nT33,r033,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,6519\nT34,r034,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8880\nT35,r035,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,11063\nT36,r036,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,10791\nT37,r037,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7815\nT38,r038,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,53184\nT39,r039,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,10735\nT40,r040,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7781\nT41,r041,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8477\nT42,r042,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,9205\nT43,r043,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,14514\nT44,r044,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,21469\nT45,r045,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,5557\nT46,r046,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,10728\nT47,r047,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,8359\nT48,r048,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,4492\nT49,r049,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,19045\nT50,r050,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,47572\nT51,r051,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,7400\nT52,r052,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.2-astra,success,accepted,0.01,6675\nT01,r053,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7292\nT02,r054,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7035\nT03,r055,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,8281\nT04,r056,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,10148\nT05,r057,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,5413\nT06,r058,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,5724\nT07,r059,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7761\nT08,r060,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,37287\nT09,r061,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,5901\nT10,r062,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6137\nT11,r063,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,150393\nT12,r064,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,11121\nT13,r065,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7157\nT14,r066,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,56008\nT15,r067,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7293\nT16,r068,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6900\nT17,r069,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,5792\nT18,r070,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6089\nT19,r071,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,8253\nT20,r072,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,8365\nT21,r073,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7379\nT22,r074,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,9168\nT23,r075,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,12580\nT24,r076,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,94986\nT25,r077,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,27606\nT26,r078,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,24479\nT27,r079,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,55439\nT28,r080,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6352\nT29,r081,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,14203\nT30,r082,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,31114\nT31,r083,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,40558\nT32,r084,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,72724\nT33,r085,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7115\nT34,r086,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,39668\nT35,r087,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,rejected,0.01,37135\nT36,r088,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,13027\nT37,r089,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,5550\nT38,r090,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6221\nT39,r091,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,8413\nT40,r092,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6969\nT41,r093,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,42733\nT42,r094,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,6733\nT43,r095,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,13915\nT44,r096,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,10460\nT45,r097,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7405\nT46,r098,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,8870\nT47,r099,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,32102\nT48,r100,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,23510\nT49,r101,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,29392\nT50,r102,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7559\nT51,r103,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,7248\nT52,r104,2026-12-15T00:00:00+08:00,Astra-52,Gateway,gpt-6.3-astra,success,accepted,0.01,34161\n";
+const names = {ledger:'标准账本',codex:'Codex 用量记录',claude:'Claude Code 用量记录',manual:'手动汇总'};
+const counts = ['calls','accepted','rejected','pending','failed','retries'];
+const group = model => ({model,calls:0,accepted:0,rejected:0,pending:0,failed:0,retries:0,cost_nano_usd:0,tokens:0});
+const knownModel = s => typeof s==='string' && models.includes(s.toLowerCase()) ? s.toLowerCase() : 'other';
+const compact = n => n.toLocaleString('en-US');
+const money = n => n==null?'待补充':'$'+(n/1e9).toFixed(6).replace(/0{1,4}$/,'');
+let state=null, approved='', generation=0;
+function check(ok,msg='文件格式无法识别，请检查数据。'){if(!ok)throw Error(msg)}
+function number(s){
+  check(Number.isSafeInteger(+s)&&/^\d+$/.test(String(s))&&+s>=0,'数量需要填写非负整数。');
+  return +s;
+}
+function amount(s){
+  if(s==null||s==='')return null;
+  check(/^(?:0|[1-9]\d*)(?:\.\d{1,9})?$/.test(String(s)), '费用需要填写非负美元金额，最多 9 位小数。');
+  const [a,b='']=String(s).split('.');
+  return number(Number(a)*1e9+Number(b.padEnd(9,'0')));
+}
+function csv(text){
+  let out=[],line=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){
+      if(quoted&&text[i+1]==='"'){cell+='"';i++}else{quoted=!quoted}
+    }else if(!quoted&&(c===','||c==='\n'||c==='\r')){
+      line.push(cell);cell='';
+      if(c!==','){
+        if(line.some(s=>s.trim()))out.push(line);
+        line=[];if(c==='\r'&&text[i+1]==='\n')i++;
+      }
+    }else cell+=c;
+  }
+  check(!quoted);
+  if(line.length||cell)out.push([...line,cell]);
+  const header=out.shift()?.map(x=>x.trim());
+  check(header?.includes('id')&&header.includes('model')&&new Set(header).size===header.length,'缺少 id 或 model 列，或列名重复。');
+  return out.map(row=>{check(row.length===header.length,'有行的列数与表头不一致。');return Object.fromEntries(header.map((k,i)=>[k,row[i]]))});
+}
+function parseFiles(files,demo=false){
+  const events=new Map(),projects=new Set();
+  let src='',dropped=0,duplicates=0;
+  function add(source,key,event){
+    check(!src||src===source,'一次请选择同一来源的记录。');
+    src=source;
+    if(events.has(key)){
+      if(source==='ledger')check(JSON.stringify(events.get(key))===JSON.stringify(event),'请求编号冲突，请先对账。');
+      duplicates++;
+    }
+    events.set(key,event);
+  }
+  for(const [idx,raw] of files.entries()){
+    const text=raw.replace(/^\uFEFF/,'').trim();
+    check(text,'空文件，请重新选择。');
+    let session='',model='other',matched=false,prevTotal=0;
+
+    const rows=text[0]==='['?JSON.parse(text):text[0]==='{'?text.split(/\r?\n/).filter(s=>s.trim()).map(s=>JSON.parse(s)):csv(text);
+    for(const e of rows){
+      check(e&&typeof e==='object');
+      const p=e.payload;
+      if(e.type==='session_meta'){session=p?.id||'';model='other';prevTotal=0;continue}
+      if(e.type==='turn_context'){model=knownModel(p?.model);continue}
+      if(e.type==='event_msg'&&p?.type==='token_count'){
+        if(!p.info)continue;
+        const t=p.info.total_token_usage?.total_tokens, delta=p.info.last_token_usage?.total_tokens;
+        if(typeof session!=='string'||!session||!Number.isSafeInteger(t)||!Number.isSafeInteger(delta)||delta<=0||t<delta){dropped++;continue}
+        if(t===prevTotal){duplicates++;continue}
+        check(t>prevTotal,'发现多个会话或计数重置，请按会话拆分。');
+        prevTotal=t;
+        add('codex',JSON.stringify([session,t]),{model,tokens:delta,grade:'pending'});
+        matched=true;
+      }else if(e.type==='assistant'&&e.message?.usage){
+        const u=e.message.usage;
+        const id=e.message.id||e.requestId;
+        if(typeof id!=='string'||!id||u.input_tokens==null||u.output_tokens==null){dropped++;continue}
+        const total=['input_tokens','output_tokens','cache_read_input_tokens','cache_creation_input_tokens'].reduce((n,k)=>n+number(u[k]??0),0);
+        add('claude',JSON.stringify([e.requestId||'',id]),{model:knownModel(e.message.model),tokens:total,grade:'pending'});
+        matched=true;
+      }else if(e.status!=null&&e.provider!=null&&e.project!=null){
+        check(e.id!=null&&String(e.id).trim()&&e.model&&e.provider&&e.project,'请检查账本必填列。');
+        projects.add(e.project);check(projects.size===1,'每次只分析一个项目，请先拆分账本。');
+        if(e.project==='Astra-52'&&e.provider==='Gateway')demo=true;
+        check(!e.currency||e.currency==='USD','请先核对币种，仅支持美元。');
+        const grade=e.outcome||'unreviewed';
+        check(['accepted','rejected','unclear','unreviewed'].includes(grade)&&['success','failed'].includes(e.status)&&!(e.status==='failed'&&grade!=='unreviewed'),'检查调用状态和验收标签。');
+        const retry=String(e.retry||'0').toLowerCase();check(['0','1','true','false'].includes(retry));
+        check(e.cost_usd==null||e.cost_usd===''||e.estimate_usd==null||e.estimate_usd==='','同一行不能同时填写实扣和预估费用。');
+        const tokens=e.total_tokens!=null&&e.total_tokens!=='' ? number(e.total_tokens):
+          [e.prompt_tokens,e.completion_tokens].every(v=>v!=null&&v!=='')?number(e.prompt_tokens)+number(e.completion_tokens):null;
+        add('ledger',JSON.stringify([String(e.provider).trim().toLowerCase(),String(e.id).trim()]),{model:knownModel(e.model),original:e.model,grade:e.status==='failed'?'failed':['accepted','rejected'].includes(grade)?grade:'pending',cost:amount(e.cost_usd),tokens,retry:['1','true'].includes(retry)});
+        matched=true;
+      }else if(e.status!=null&&!e.type)throw Error('账本缺少必要字段，请检查模板。');
+    }
+    check(matched,'第 '+(idx+1)+' 份文件中没有可识别的用量记录，请换用标准账本。');
+  }
+  const buckets=new Map();
+  for(const e of events.values()){
+    const g=buckets.get(e.model)||group(e.model);
+    g.calls++;g[e.grade]++;g.retries+=Number(!!e.retry);
+    for(const [key,value] of [['cost_nano_usd',e.cost],['tokens',e.tokens]]){
+      g[key]=value==null||g[key]===null?null:number(g[key]+value);
+    }
+    check(g.calls<=1000000,'单组超过 100 万笔，请拆分。');
+    buckets.set(e.model,g);
+  }
+  return {source:src,groups:[...buckets.values()].sort((a,b)=>a.model.localeCompare(b.model)),demo,dropped,duplicates};
+}
+function reset(){
+  generation++;state=null;approved='';$('analysis').hidden=true;$('welcome').hidden=false;$('error').textContent='';
+  $('save').disabled=true;$('confirm').checked=false;$('cost').checked=false;$('tokens').checked=false;
+  $('preview').textContent='';$('table').replaceChildren();$('file').value='';$('folder').value='';
+  for(const k of ['n','pass','pending','paid','countNote','source','hint','skip'])$(k).textContent='';
+}
+function display(data){
+  state=data;$('welcome').hidden=true;$('analysis').hidden=false;
+  const gs=data.groups, sum=k=>gs.reduce((v,g)=>v+g[k],0);
+  $('source').textContent=data.demo?'样例 · 费用为演示价':names[data.source];
+  $('n').textContent=compact(sum('calls'));$('pass').textContent=compact(sum('accepted'));
+  $('pending').textContent=compact(sum('pending'));
+  $('paid').textContent=gs.every(g=>g.cost_nano_usd!=null)?money(sum('cost_nano_usd')):'待补充';
+  $('table').replaceChildren();
+  for(const g of gs){
+    const tr=document.createElement('tr');
+    for(const value of [g.model==='other'?'其他型号（合并）':g.model,g.calls,g.accepted,g.rejected,g.failed,g.pending,g.tokens==null?'—':compact(g.tokens),money(g.cost_nano_usd),g.pending||!g.accepted||g.cost_nano_usd==null?'—':money(g.cost_nano_usd/g.accepted)]){
+      const td=document.createElement('td');td.textContent=value;tr.append(td);
+    }
+    $('table').append(tr);
+  }
+  $('hint').textContent=data.demo?'使用 52 道同题的验收结果，每次费用以 $0.01 演示。样例不能贡献。':
+     ['claude','codex'].includes(data.source)?'日志只反映用量，不能推断实扣、重试或合格结果。每条有效用量记录算一次观察，不代表完成一项任务。':
+     '每份合格成本含失败和重试费用。缺少实扣、存在待评或无人通过时显示 —。';
+  $('countNote').textContent='合并重复记录 '+data.duplicates+' 条，跳过用量不完整记录 '+data.dropped+' 条。';
+  $('sharing').hidden=data.demo;
+  const allowed=gs.filter(g=>g.calls>=5);
+  $('cost').disabled=!allowed.length||allowed.some(g=>g.cost_nano_usd==null);
+  $('tokens').disabled=!allowed.length||allowed.some(g=>g.tokens==null);
+  $('category').value='mixed';
+  preview();
+}
+function preview(){
+  $('confirm').checked=false;$('save').disabled=true;approved='';
+  if(!state||state.demo)return;
+  const groups=state.groups.filter(g=>g.calls>=5).map(g=>{
+    const out={model:g.model};for(const k of counts)out[k]=g[k];
+    if($('tokens').checked&&!$('tokens').disabled)out.tokens=g.tokens;
+    if($('cost').checked&&!$('cost').disabled)out.cost_nano_usd=g.cost_nano_usd;
+    return out;
+  });
+  $('confirm').disabled=!groups.length;
+  if(groups.length)approved=JSON.stringify({schema:'runjury.summary.v1',category:$('category').value,source:state.source,groups},null,2);
+  $('preview').textContent=approved||'每个型号至少需要 5 条有效记录，当前仅供自己查看。';
+  $('skip').textContent='已略去 '+(state.groups.length-groups.length)+' 组不足 5 条的记录。费用按十亿分之一美元表示。';
+}
+function failure(e){
+  reset();$('error').textContent=e instanceof SyntaxError?'JSON 无法解析，请检查文件格式。':e.constructor===Error?e.message:'读取失败，请检查文件。';
+}
+$('folder').onchange=$('file').onchange=async e=>{
+  let files=[...e.target.files];if(!files.length)return;
+  reset();const id=generation;
+  try{
+    if(e.target.id==='folder'){
+      files=files.filter(f=>/^(?:rollout-[a-z0-9_.-]+|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\.jsonl$/i.test(f.name));
+      check(files.length,'未识别到支持的日志文件。请直接选择一个标准账本或会话 JSONL。');
+    }
+    check(files.length<=40&&files.reduce((n,f)=>n+f.size,0)<=32*1024*1024,'每批最多 40 份文件，共 32 MB。');
+    const contents=await Promise.all(files.map(f=>f.text()));
+    if(id===generation)display(parseFiles(contents));
+  }catch(err){if(id===generation)failure(err)}
+};
+$('demo').onclick=()=>{reset();display(parseFiles([sample],true))};
+$('clear').onclick=()=>{reset();$('manual').reset();$('manualBox').open=false;};
+$('category').onchange=$('cost').onchange=$('tokens').onchange=preview;
+$('confirm').onchange=()=>{$('save').disabled=!approved||!$('confirm').checked};
+$('save').onclick=()=>{
+  if(!approved||!$('confirm').checked||$('preview').textContent!==approved)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([approved],{type:'application/json'}));
+  a.download='RunJury-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);preview();
+};
+for(const v of models){const o=document.createElement('option');o.value=v;o.textContent=v==='other'?'其他型号':v;$('model').append(o)}
+$('manual').onsubmit=e=>{
+  e.preventDefault();reset();
+  try{
+    const g=group($('model').value);
+    for(const k of counts)g[k]=number($(k+'Input').value);
+    check(g.calls>0&&g.calls<=1000000&&g.calls===g.accepted+g.rejected+g.pending+g.failed&&g.retries<=g.calls,'请核对总数。通过、未通过、待评和失败之和应等于调用总数。重试是其中的一部分。');
+    g.tokens=null;g.cost_nano_usd=amount($('amount').value);
+    display({source:'manual',groups:[g],demo:false,dropped:0,duplicates:0});
+    $('manualBox').open=false;
+  }catch(err){failure(err)}
+};
+for(const [id,n] of [['barA',50],['barB',44]]){
+  for(let i=0;i<52;i++){const t=document.createElement('i');if(i>=n)t.className='miss';$(id).append(t)}
+}
+
+</script></body></html>

@@ -1,4 +1,4 @@
 interface:
   display_name: "RunJury Audit · AI 成本与效果分析"
   short_description: "核对 AI 实际账单、失败和重试开销，比较不同模型的交付成本与验收结果"
-  default_prompt: "用 $runjury-audit 分析我指定的本地调用记录，说明花费、验收结果和省钱建议。"
+  default_prompt: "请 $runjury-audit 用自带样例验证安装，列出配对数与验收结果。不要读取其他文件或调用付费 API。"

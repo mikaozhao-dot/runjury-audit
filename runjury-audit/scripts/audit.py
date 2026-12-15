@@ -369,6 +369,12 @@ def run():
         tier_parser.add_argument("--" + arg, type=int, required=True)
     for arg in ("input-rate", "output-rate", "multiplier"):
         tier_parser.add_argument("--" + arg, required=True)
+    preview = subs.add_parser("preview", help="Prepare a contribution from a single ledger file, offline")
+    preview.add_argument("file", type=Path)
+    preview.add_argument("--category", required=True)
+    preview.add_argument("--costs", action="store_true")
+    preview.add_argument("--tokens", action="store_true")
+    preview.add_argument("--out", type=Path)
     q = subs.add_parser("import")
     q.add_argument("file", type=Path)
     subs.add_parser("record", help="Read one event as JSON from stdin")
@@ -405,6 +411,12 @@ def run():
             q.add_argument("--limit", required=True)
             q.add_argument("--next", required=True)
     a = p.parse_args()
+    if a.cmd == "preview":
+        from contribution import prepare
+        result = prepare(read_rows(a.file), a.category, a.costs, a.tokens)
+        if a.out:
+            export(a.out, json.dumps(result, indent=2))
+        return result
     if a.cmd in ("pair", "tier"):
         from compare_runs import paired, tier
         if a.cmd == "pair":
@@ -439,7 +451,7 @@ def run():
             budget[key] = check([r for r in rows if r["project"] == key], money(cap), 0)
         result = dict(
             budgets=budget,
-            version="0.2.0",
+            version="0.3.1",
             timezone=a.tz,
             start=a.start,
             end=a.end,
