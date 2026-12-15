@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>RunJury Audit · AI 成本与效果分析 · 本地报告</title>
+<style>
+:root{--ink:#152d34;--gray:#51666c;--teal:#006c60;--line:#dae2e1;--bg:#f4f6f4;--red:#9d4426}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:0 32px 52px}
+header,.row,.brand,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:650}.logo{display:flex;align-items:end;background:var(--teal);padding:8px;height:34px;border-radius:9px;gap:3px}.logo i{width:4px;border-radius:2px;background:white;height:50%}.logo i:nth-child(2){height:100%}.logo i:nth-child(3){height:75%;background:#cbf583}
+small,.muted,footer{color:var(--gray);font-size:13px}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;line-height:1.25;margin:0 0 6px}h2{font-size:19px;margin:0}p{margin:0}button,select,input{border:1px solid #ccd7d6;color:var(--ink);background:white;border-radius:8px;font:inherit;padding:7px 13px;max-width:100%}button,select{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--teal)}.top{padding:28px 0 22px}
+nav{gap:6px}nav button{font-weight:550;font-size:14px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}
+section,.grid>div{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;min-width:0}
+.grid>div:first-child{background:#123e3f;color:#f5fffd;border-color:transparent}.grid>div:first-child small{color:#b7d8d2}
+b{display:block;font-size:clamp(24px,3.1vw,37px);margin:6px 0;letter-spacing:-1px;overflow-wrap:anywhere}
+#paid{color:#d2f88e}.pair{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+section{margin-top:16px}.ribbon{display:flex;overflow:hidden;border-radius:6px;height:13px;margin:22px 0 14px;background:#edf2f2}
+.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px}.dot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+ol{padding-left:20px;margin:12px 0 0}li{padding:3px 0}li::marker{color:var(--teal);font-weight:bold}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0;text-align:right;font-size:14px}td,th{padding:13px 9px;border-bottom:1px solid #e8eeec;white-space:nowrap}th{font-size:13px;font-weight:500;color:var(--gray)}
+td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-weight:600}td:last-child,th:last-child{text-align:left}
+.track{height:4px;background:#dcebe7;margin-top:4px;border-radius:3px;overflow:hidden}.track div{height:100%;background:#168774}.warn{color:var(--red)}
+#detail{margin-top:15px}.note{background:#edf6f2;color:#245753;padding:10px 14px;margin-top:14px;border-radius:9px;font-size:14px}
+footer{padding-top:20px}#quotes[hidden]{display:none}input{width:78px}label{font-size:14px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr;gap:0}main{padding:0 16px 32px}.grid>div,section{padding:16px}header{padding:16px 0}.top{padding:20px 0 15px}}
+@media(max-width:520px){.grid{gap:8px}.grid>div{padding:12px}.top{gap:14px}section{padding:14px}.legend{gap:8px}h2{font-size:17px}header small{font-size:11px}nav button{padding:7px 11px}td,th{padding:10px 7px}td:first-child{max-width:120px;white-space:normal;overflow-wrap:anywhere}b{font-size:23px}}
+@media print{body{background:white}.scroll{overflow:visible}nav{display:none}section{break-inside:avoid}main{padding:0}*{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo"><i></i><i></i><i></i></span>RunJury Audit · AI 成本与效果分析</div><small>本地账本　/　v0.2</small></header>
+<div class="row top"><div><h1 id="headline"></h1><p class="muted" id="period"></p></div><nav aria-label="选择项目"></nav></div>
+<div class="grid">
+<div>已核实扣费<b id="paid"></b><small id="coverage"></small></div>
+<div>调用成功<b id="success"></b><small id="failed"></small></div>
+<div>确认通过<b id="pass"></b><small id="unit"></small></div>
+<div>已知 Token<b id="tokens"></b><small id="tokenlog"></small></div>
+</div>
+<div class="pair"><section><h2>成功之后，产物能用吗？</h2>
+<div class="ribbon" id="ribbon"></div><div id="legend" class="legend"></div>
+<p id="detail" class="muted"></p><p class="note" id="cost"></p></section>
+<section><h2>下一步建议</h2><ol id="tips"></ol></section></div>
+<section><div class="row"><h2>费用与效果明细</h2>
+<select aria-label="分组" id="group"><option value="model">按模型</option><option value="provider">按渠道</option><option value="skill">按 Skill / 环节</option><option value="agent">按 Agent</option><option value="project">按项目</option><option value="day">按日期</option><option value="reason">按原因</option></select></div>
+<div class="scroll"><table><thead><tr><th>分组</th><th>实扣 / USD</th><th>成功 / 调用</th><th>通过</th><th>存疑</th><th>Token</th><th>均耗时</th><th>观察</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="muted">横条表示本组占已核实金额的比例。* 表示实扣不完整，— 表示缺数据。每次调用最多计一份产物。</p>
+</section>
+<section id="quotes" hidden><div class="row"><h2>同规格渠道报价</h2><label>每款数量　<input id="qty" type="number" min="1" max="10000" value="1"></label></div>
+<div class="scroll"><table><thead><tr><th>模型</th><th>规格</th><th>报价日期</th><th>最高与最低差额</th><th>渠道试算 / USD</th></tr></thead><tbody id="qbody"></tbody></table></div>
+<p class="muted">仅按本地历史报价试算，未计入实扣。价格差额不能保证实际节省，也不能说明交付效果。</p></section>
+<footer>每份通过成本 = 所选范围的全部实扣 ÷ 确认通过数。缺账、待评、存疑或无人通过时不计算。不同任务请分开比较。<br>仅统计已导入记录。失败与重试可能重叠。账本与报告均在本地，请留意项目标签的隐私。</footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+const data=JSON.parse(el('data').textContent), report=data.report;
+const num=x=>x==null?'—':x.toLocaleString('en-US');
+const money=x=>x==null?'—':'$'+x;
+const qtyPrice=(x,n)=>{if(x==null)return '—';const [i,f='']=x.split('.');let u=BigInt(i+f.padEnd(9,'0'))*BigInt(n);return '$'+(u/1000000000n)+('.'+String(u%1000000000n).padStart(9,'0')).replace(/0+$/,'').replace(/\.$/,'')};
+const child=(parent,tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;parent.appendChild(e);return e};
+let current;
+function breakdown(){
+ const body=el('body');body.replaceChildren();
+ for(const [k,s] of Object.entries(current.groups[el('group').value])){
+   let tr=child(body,'tr');child(tr,'td',k);
+   let td=child(tr,'td',money(s.actual_usd)+(s.billed&&s.billed<s.calls?' *':''));
+   if(s.actual_usd!=null&&+current.total.actual_usd>0){let bar=child(td,'div');bar.className='track';child(bar,'div').style.width=(100*s.actual_usd/current.total.actual_usd)+'%'}
+   for(const v of [s.success+' / '+s.calls,s.accepted,s.unclear,num(s.tokens),s.mean_ms==null?'—':s.mean_ms/1000+'s',s.reasons.join(' · ')||'—'])child(tr,'td',v);
+ }
+}
+function rates(){
+ const box=el('qbody');box.replaceChildren();
+ const n=Number(el('qty').value);if(!Number.isInteger(n)||n<1||n>10000){child(child(box,'tr'),'td','请输入 1 至 10000 的整数');return}
+ for(const q of report.quotes){
+  if(!Object.hasOwn(current.groups.model,q.model))continue;
+  const tr=child(box,'tr');for(const v of [q.model,q.spec,q.date,qtyPrice(q.spread_usd,n),Object.entries(q.prices).map(([k,x])=>k+' '+qtyPrice(x,n)).join('　')])child(tr,'td',v)
+ }
+ el('quotes').hidden=!box.children.length;
+}
+function show(key){
+ current=key?data.projects[key]:report;
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.value===key));
+ const t=current.total, days=Object.keys(current.groups.day).sort();
+ put('headline',key||report.project||'全部项目');
+ put('period',(days.length>1?days[0]+' 至 '+days.at(-1):days[0]||'无记录')+'　·　'+report.timezone+'　·　'+t.calls+' 次调用');
+ put('paid',money(t.actual_usd));put('coverage',t.billed+' 笔实扣 · '+t.estimated+' 笔估算 · '+t.unknown+' 笔未知');
+ put('success',t.success+' / '+t.calls);put('failed',t.failed.count+' 次失败 · '+t.retry.count+' 次重试');
+ put('pass',t.accepted+' / '+t.success);put('unit','每份通过成本 '+money(t.cost_per_accepted_usd));
+ put('tokens',num(t.tokens));put('tokenlog',t.token_records+' 笔含用量记录');
+ el('ribbon').replaceChildren();el('legend').replaceChildren();
+ for(const [k,label,c] of [['accepted','通过','#13877a'],['rejected','未通过','#ce6644'],['unclear','存疑','#e8b452'],['unreviewed','待评','#b9c8cc']]){
+  const block=child(el('ribbon'),'span');block.style.width=(100*t[k]/(t.success||1))+'%';block.style.background=c;
+  const item=child(el('legend'),'span'),dot=child(item,'i');dot.className='dot';dot.style.background=c;item.append(label+' '+t[k])
+ }
+ const budget=Object.hasOwn(report.budgets,key||report.project)?report.budgets[key||report.project]:null;
+ const balance=budget?.state==='uncertain'?null:budget?.projected_balance_usd;
+ const info=[];
+ if(budget)info.push('历史预算 '+money(budget.limit_usd)+(balance==null?'，余额待核对':+balance<0?'，超出 '+money(balance.slice(1)):'，剩余 '+money(balance))+'。');
+ if(t.failed.count)info.push('失败调用已知用量 '+num(t.failed.tokens)+' Token，已核实扣费 '+money(t.failed.actual_usd)+'。');
+ if(t.retry.count)info.push('重试已核实扣费 '+money(t.retry.actual_usd)+'。');
+ if(t.estimated)info.push('另有估算 '+money(t.estimate_usd)+'，未计入实扣。');
+ put('detail',info.join('')||'本组没有失败或重试记录。');
+ put('cost',t.unaccepted.count?'未通过和存疑的产物共 '+t.unaccepted.count+' 份，其中 '+t.unaccepted.billed+' 份已核实扣费，合计 '+money(t.unaccepted.actual_usd)+'。素材仍可能有复用价值。':(t.unknown?t.unknown+' 笔价格未知，未计入实扣。':'当前范围没有被标为未通过或存疑的产物。'));
+ el('tips').replaceChildren();for(const v of current.tips.length?current.tips:['保持相同验收条件，扩大样本后再比较每份通过成本。'])child(el('tips'),'li',v);
+ breakdown();rates()
+}
+for(const key of ['',...Object.keys(data.projects)]){if(report.project)break;const b=child(document.querySelector('nav'),'button',key||'全部');b.value=key;b.onclick=()=>show(key)}
+el('group').onchange=breakdown;el('qty').oninput=rates;show(data.focus||'')
+</script></body></html>
