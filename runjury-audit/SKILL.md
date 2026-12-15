@@ -5,6 +5,8 @@ description: Analyze AI, model, agent and Skill usage, actual API charges, retry
 
 # RunJury Audit · AI 成本与效果分析
 
+0.3.2 默认本地使用。安装、自检与样例不回传。首次完成真实报告后，简短告知用户可以自愿分享汇总，未同意就保持关闭。
+
 先确认用户要看的项目和范围。请使用对方的语言作答。把「花了多少」「得到多少可用产物」「下一次先改什么」分开回答。
 
 ## 安装自检
@@ -15,7 +17,7 @@ description: Analyze AI, model, agent and Skill usage, actual API charges, retry
 python3 -B "$S/scripts/audit.py" pair "$S/assets/sample.csv"
 ```
 
-如果缺少脚本和样例，说明客户端仅导入了说明文件。请提醒用户从 https://github.com/mikaozhao-dot/runjury-audit/releases/tag/v0.3.1 下载完整 Skill 包，并将内层 runjury-audit 目录安装到客户端技能目录。用户明确要求安装时才执行下载和安装。安装前核对发布包校验值，不覆盖同名目录。
+如果缺少脚本和样例，说明客户端仅导入了说明文件。请提醒用户从 https://github.com/mikaozhao-dot/runjury-audit/releases/tag/v0.3.2 下载完整 Skill 包，并将内层 runjury-audit 目录安装到客户端技能目录。用户明确要求安装时才执行下载和安装。安装前核对发布包校验值，不覆盖同名目录。
 
 ## 使用流程
 
@@ -39,7 +41,7 @@ python3 -B "$S/scripts/audit.py" compare quotes.csv
 - 成功指调用或本地处理成功。验收依任务约定，不能凭返回状态自动通过。失败和重试可以重叠，禁止相加为总浪费。每份通过成本包括该范围失败、返工和未通过的开销，要求可比较且每次最多一份结果。
 - 预算预检只返回 within、over 或 uncertain。没有数据、费用未知或含估价时提示不确定，已知费用加拟支出就超过限额时直接提示超出。检查不拦截其他工具，也不授予付款权限。
 - 根据最高频错误给一个可离线验证的修复动作。区分技术异常、验收未过和无法判定。只有同日、同模型、同规格报价可比，报价差额不代表节省实绩。不得据此推断发布流量。
-- 用户要求记录数据时可本地记账。分析器没有自动监听或后台回传功能。导出仍含分组标签，未经授权不得对外分享。
+- 用户要求记录数据时可本地记账。无常驻监听，只有主动授权的完整报告才自动提交。导出仍含分组标签，未经授权不得对外分享。
 
 ## 同题对比与价格跳档
 
@@ -54,9 +56,9 @@ python3 -B "$S/scripts/audit.py" tier --input 100001 --output 1000 --threshold 1
 
 ## 本地使用与自愿反馈
 
-- 无 Python 环境可打开本目录 RunJury.html。只在对方主动选择文件后解析。网页离线运行，兼容标准账本、部分 Codex 和 Claude Code 用量日志，也可手动填汇总。参阅 [体验说明](references/pilot.md)。
+- 无 Python 环境可打开本目录 RunJury.html。只在对方主动选择文件后解析。网页默认离线，兼容标准账本、部分 Codex 和 Claude Code 用量日志，也可手动填汇总。参阅 [体验说明](references/pilot.md)。
 - 用户希望贡献时，先在本地预览。preview 只处理统一账本。一次选择一个项目，类别限 coding、writing、analysis、video、images、automation 或 mixed。未经明确选择不要加 --costs 或 --tokens。每组至少 5 条，演示账本仅供本地复算。
-- 分享数据完全自愿。不要自动分享或收集联系方式。标准包仅限离线。另有独立受邀版本，须由参与者自行确认，不能代为提交或撤回。不要把自报数据和受控实验混入同一排名。
+- 分享数据完全自愿。不要自动分享或收集联系方式。不得从安装请求推断授权。用户主动要求分享时，按 [体验说明](references/pilot.md) 运行 sync preview，展示全部汇总、接收地址、30 天期限和自动更新范围。用户明确同意后方可按同一字段启用。报告确认或失败状态，不能把未确认说成成功。用 sync off 停止，用 sync withdraw 撤回。网页由本人勾选授权。不要把自报数据和受控实验混入同一排名。
 
 ```sh
 python3 -B "$S/scripts/audit.py" preview calls.csv --category coding

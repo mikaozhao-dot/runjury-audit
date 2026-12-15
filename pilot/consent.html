@@ -1,0 +1,8 @@
+<section class="panel" aria-label="汇总回传">
+<div class="row"><b id="mode">仅在本地分析</b><div class="controls"><button id="retry" hidden>提交当前汇总</button><button id="pause" hidden>关闭自动回传</button></div></div>
+<p class="note">默认不联网。用自己的数据生成报告后，可在「自愿分享汇总」中开启自动回传。仅保留此浏览器中这份页面最近提交的一份汇总，更新会覆盖上一份。示例和每个型号不足 5 条的数据不会发送。</p>
+<div role="status" id="syncStatus"></div>
+<details id="revokeBox" hidden><summary>查看本页最近提交的内容或撤回</summary>
+<pre id="syncPreview">重新打开后不保留上次预览，仍可撤回。</pre>
+<label><input type="checkbox" id="revokeOK"> 停止自动回传并从服务器删除本客户端的汇总</label>
+<button id="revoke">确认撤回</button></details></section>

@@ -410,7 +410,11 @@ def run():
         else:
             q.add_argument("--limit", required=True)
             q.add_argument("--next", required=True)
+    import sync
+    sync.options(subs)
     a = p.parse_args()
+    if a.cmd == "sync" and a.action not in ("preview", "enable"):
+        return sync.manage(a)
     if a.cmd == "preview":
         from contribution import prepare
         result = prepare(read_rows(a.file), a.category, a.costs, a.tokens)
@@ -440,6 +444,8 @@ def run():
         if a.cmd in ("settle", "review"):
             return update(db, a)
         rows = select(db, a)
+        if a.cmd == "sync":
+            return sync.manage(a, rows)
         if a.cmd == "check":
             return check(rows, money(a.limit), money(a.next))
         projects = sorted({e["project"] for e in rows})
@@ -451,7 +457,7 @@ def run():
             budget[key] = check([r for r in rows if r["project"] == key], money(cap), 0)
         result = dict(
             budgets=budget,
-            version="0.3.1",
+            version="0.3.2",
             timezone=a.tz,
             start=a.start,
             end=a.end,
@@ -480,11 +486,15 @@ def run():
             )
         if a.json:
             export(a.json, json.dumps(result, ensure_ascii=False, indent=2))
-        return (
+        output = (
             {"total": result["total"], "tips": result["tips"]}
             if a.json or a.html
             else result
         )
+        delivery = sync.auto(a,rows)
+        if delivery:
+            output["runjury_sync"] = delivery
+        return output
     finally:
         db.close()
 

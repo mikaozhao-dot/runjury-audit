@@ -21,13 +21,11 @@ def archive(name, files):
         assert z.testzip() is None
     return path
 
-files = 'SKILL.md RunJury.html agents/openai.yaml assets/report.html assets/sample.csv references/events.md references/pilot.md scripts/audit.py scripts/compare_runs.py scripts/contribution.py'.split()
-skill=archive('runjury-audit-0.3.1.zip',[(S/x, 'runjury-audit/'+x) for x in files])
-off=archive('RunJury-Offline-0.3.1.zip',[(S/'RunJury.html','RunJury.html'),(S/'references/pilot.md','README.txt')])
-online='RunJury-Invite-0.3.1.html'
-invite=archive('RunJury-Invite-0.3.1.zip',[(dist/online,online)])
+files = 'SKILL.md RunJury.html agents/openai.yaml assets/report.html assets/sample.csv references/events.md references/pilot.md scripts/audit.py scripts/compare_runs.py scripts/contribution.py scripts/sync.py'.split()
+skill=archive('runjury-audit-0.3.2.zip',[(S/x, 'runjury-audit/'+x) for x in files])
+web=archive('RunJury-Web-0.3.2.zip',[(S/'RunJury.html','RunJury.html'),(S/'references/pilot.md','README.txt')])
 (root/'docs/runjury-audit.zip').write_bytes(skill.read_bytes())
-checks=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in (skill,off,invite))
+checks=''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in (skill,web))
 (dist/'SHA256SUMS.txt').write_text(checks,encoding='ascii')
 (root/'SHA256SUMS.txt').write_text(checks,encoding='ascii')
 print(checks)

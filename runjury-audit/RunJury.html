@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.runjury.com; form-action 'none'; base-uri 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RunJury · 本地体验版</title>
+<title>RunJury · 自愿回传版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5ef;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#143b34;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}main{width:min(1070px,92%);margin:auto}header,footer,.row,.logo,.controls,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -28,7 +28,16 @@ summary{font-weight:600}details p{color:#546760;font-size:14px;overflow-wrap:any
 footer{padding:18px 0 32px;border-top:1px solid #ced7ce;margin-top:24px}
 @media(max-width:740px){#welcome{grid-template-columns:1fr;gap:20px;padding:24px 0}.grid,#manual{grid-template-columns:1fr 1fr}.pair{display:block}.pair pre{margin:16px 0}.panel,details,.preview{padding:16px}.controls{gap:8px}.logo{font-size:21px}header{padding:16px 0}.grid{gap:8px}.grid div{padding:12px}.grid b{font-size:22px}button,.open{padding:10px 12px}}
 </style></head><body><main>
-<header><div class="logo"><svg width="35" height="35" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#103d35"/><path fill="#cafa75" d="M8 12h18l-5 6H8zm0 10h10l-5 6H8z"/><path d="m17 28 5 5 14-19" stroke="#cafa75" stroke-width="5" fill="none"/></svg>RunJury <small>Audit 0.3.1</small></div><div class="tag">● 本地运行　不联网</div></header>
+<header><div class="logo"><svg width="35" height="35" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#103d35"/><path fill="#cafa75" d="M8 12h18l-5 6H8zm0 10h10l-5 6H8z"/><path d="m17 28 5 5 14-19" stroke="#cafa75" stroke-width="5" fill="none"/></svg>RunJury <small>Audit 0.3.2</small></div><div class="tag">● 本地分析 · 可选回传</div></header>
+<section class="panel" aria-label="汇总回传">
+<div class="row"><b id="mode">仅在本地分析</b><div class="controls"><button id="retry" hidden>提交当前汇总</button><button id="pause" hidden>关闭自动回传</button></div></div>
+<p class="note">默认不联网。用自己的数据生成报告后，可在「自愿分享汇总」中开启自动回传。仅保留此浏览器中这份页面最近提交的一份汇总，更新会覆盖上一份。示例和每个型号不足 5 条的数据不会发送。</p>
+<div role="status" id="syncStatus"></div>
+<details id="revokeBox" hidden><summary>查看本页最近提交的内容或撤回</summary>
+<pre id="syncPreview">重新打开后不保留上次预览，仍可撤回。</pre>
+<label><input type="checkbox" id="revokeOK"> 停止自动回传并从服务器删除本客户端的汇总</label>
+<button id="revoke">确认撤回</button></details></section>
+
 <noscript>请在启用 JavaScript 的浏览器中打开下载的 HTML 文件。</noscript>
 <section id="welcome"><div id="intro"><span class="tag">AI 成本与效果分析　/　内测版</span>
 <h1>一份合格的 AI 成果，<br>究竟花了多少钱？</h1>
@@ -43,11 +52,17 @@ footer{padding:18px 0 32px;border-top:1px solid #ced7ce;margin-top:24px}
 <div class="grid"><div>记录数<b id="n"></b></div><div>通过<b id="pass"></b></div><div>待评或存疑<b id="pending"></b></div><div>实扣合计<b id="paid"></b></div></div>
 <section class="panel"><h2>分模型看结果</h2><div class="scroll"><table><thead><tr><th>模型</th><th>记录</th><th>通过</th><th>未通过</th><th>失败</th><th>待评</th><th>Token</th><th>实扣</th><th>每份合格成本</th></tr></thead><tbody id="table"></tbody></table></div><p id="hint"></p><small id="countNote"></small></section>
 <section id="sharing" class="panel" hidden><h2>自愿分享汇总</h2><div class="pair"><div>
-<p>右侧是将要保存的全部内容。工具不会替你发送。若愿意参与试用，请仅将汇总文件私发给邀请人，供 RunJury 内部验证成本与效果。请勿发送原始记录。</p>
+<p>核对预览。保存 JSON 只写到本机。开启自动回传后，改动分类或字段需点击「提交当前汇总」更新，上传范围受授权限制。</p>
 <label>任务类型　<select id="category"><option value="mixed">混合或不确定</option><option value="coding">编程</option><option value="writing">写作</option><option value="analysis">分析</option><option value="video">视频</option><option value="images">图像</option><option value="automation">自动化</option></select></label>
 <label><input type="checkbox" id="cost"> 包含各模型实扣总额</label><label><input type="checkbox" id="tokens"> 包含各模型 Token 总数</label>
 <small id="skip"></small></div><pre id="preview" aria-live="polite"></pre></div>
-<label><input type="checkbox" id="confirm"> 我已核对内容，愿意导出这份汇总到本机。</label>
+<div id="begin"><h3>可选 · 自动回传</h3>
+<p>开启后立即发送上方预览，以后在这里导入或手填符合条件的数据也会自动更新，不再逐次询问。用于 RunJury 内部评测。收件地址为 https://api.runjury.com，服务可见 IP。每次发送随机生成并保存在本机的客户端标识、数据来源、任务类型、模型及验收和重试计数。费用与 Token 仅在开启时勾选且有完整数据时包含。</p>
+<p>不发送原文件、项目名、对话或密钥。汇总可能具有可识别性。自最近提交起最多保存 30 天，撤回后仅保留 30 天的防重放哈希。请在本浏览器原文件中撤回后再移动文件或清空存储。可先关闭再重新授权调整字段。</p>
+<label><input type="checkbox" id="agreeSync"> 我有权分享，已核对预览，同意本次及今后按这些选项自动回传。</label>
+<button class="primary" id="enroll" disabled>开启并提交当前汇总</button></div>
+
+<hr><label><input type="checkbox" id="confirm"> 我已核对内容，愿意导出这份汇总到本机。</label>
 <button class="primary" id="save" disabled>保存汇总 JSON</button>
 <p class="note">分享后，接收人能识别消息发送者。小样本或独特用量也可能被识别。可联系邀请人申请删除，聊天附件需单独清理。</p></section>
 </div>
@@ -61,7 +76,7 @@ footer{padding:18px 0 32px;border-top:1px solid #ced7ce;margin-top:24px}
 <details><summary>哪些文件能用？</summary>
 <p>标准账本支持 CSV、JSON 数组、JSONL。至少包含 id、provider、model、project、status。可选 outcome、cost_usd、total_tokens、retry。请按项目分开，每次尝试一个唯一编号。status 填 success 或 failed，outcome 填 accepted、rejected、unreviewed 或 unclear。只有已核实的美元实扣才能填入 cost_usd。</p>
 <p>“识别日志目录”仅处理所选目录中以 rollout- 开头或符合 UUID 文件名的 JSONL 会话文件。请选择单一来源、较小的日期或项目目录。也可手动选择 Codex 的 ~/.codex/sessions/ 或 Claude Code 的 ~/.claude/projects/ 下的 JSONL 文件。一次只选一个来源。仅识别支持的用量事件，日志格式和客户端版本可能造成缺失。</p></details>
-<details><summary>本地数据怎样处理？</summary><p>文件仅在当前页面内存里解析。页面不发送网络请求，不写入本地存储。刷新或关闭页面可清空结果，已下载的文件仍在设备上。分享只保留固定模型名、来源、任务类别、汇总数及你勾选的可选字段。未知型号合并显示为其他型号。请核实你有权分享这些统计信息。</p></details>
+<details><summary>本地数据怎样处理？</summary><p>文件仅在当前页面内存里解析。默认不联网。授权后仅在浏览器保存随机标识和回传设置。刷新或关闭页面可清空结果，已下载的文件仍在设备上。分享只保留固定模型名、来源、任务类别、汇总数及你勾选的可选字段。未知型号合并显示为其他型号。请核实你有权分享这些统计信息。</p></details>
 <footer><b>RunJury Audit</b><span>体验版　·　请使用自己的非敏感测试记录</span></footer>
 </main><script>
 'use strict';
@@ -175,6 +190,7 @@ function parseFiles(files,demo=false){
   return {source:src,groups:[...buckets.values()].sort((a,b)=>a.model.localeCompare(b.model)),demo,dropped,duplicates};
 }
 function reset(){
+  $('syncPreview').textContent='预览已清空，服务器记录需单独撤回。';
   generation++;state=null;approved='';$('analysis').hidden=true;$('welcome').hidden=false;$('error').textContent='';
   $('save').disabled=true;$('confirm').checked=false;$('cost').checked=false;$('tokens').checked=false;
   $('preview').textContent='';$('table').replaceChildren();$('file').value='';$('folder').value='';
@@ -204,9 +220,16 @@ function display(data){
   $('cost').disabled=!allowed.length||allowed.some(g=>g.cost_nano_usd==null);
   $('tokens').disabled=!allowed.length||allowed.some(g=>g.tokens==null);
   $('category').value='mixed';
+  const cfg=refreshControls();
+  if(cfg?.mode==='active'){
+    $('cost').checked=cfg.cost&&!$('cost').disabled;
+    $('tokens').checked=cfg.tokens&&!$('tokens').disabled;
+  }
   preview();
+  syncReport();
 }
 function preview(){
+  $('agreeSync').checked=false;$('enroll').disabled=true;
   $('confirm').checked=false;$('save').disabled=true;approved='';
   if(!state||state.demo)return;
   const groups=state.groups.filter(g=>g.calls>=5).map(g=>{
@@ -260,5 +283,118 @@ $('manual').onsubmit=e=>{
 for(const [id,n] of [['barA',50],['barB',44]]){
   for(let i=0;i<52;i++){const t=document.createElement('i');if(i>=n)t.className='miss';$(id).append(t)}
 }
+
+const endpoint='https://api.runjury.com/v1/contributions';
+function ordered(value){
+  if(Array.isArray(value))return value.map(ordered);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,ordered(value[k])]));
+  return value;
+}
+async function digest(summary){
+  const data=JSON.parse(summary);
+  data.groups.sort((a,b)=>a.model<b.model?-1:a.model===b.model?0:1);
+  const bytes=new TextEncoder().encode(JSON.stringify(ordered(data)));
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+}
+const syncKey='runjury.consent.v1';
+const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+let serial=Promise.resolve();
+function preferences(){
+  const value=JSON.parse(localStorage.getItem(syncKey)||'null');
+  if(value===null)return null;
+  check(/^[a-f0-9]{64}$/.test(value.client)&&['active','paused','deleting'].includes(value.mode)
+    &&typeof value.cost==='boolean'&&typeof value.tokens==='boolean','请检查本地授权记录');
+  return value;
+}
+function syncStatus(message){
+  $('syncStatus').textContent=message;
+}
+function refreshControls(){
+  try{
+    const cfg=preferences(), active=cfg?.mode==='active', deleting=cfg?.mode==='deleting';
+    $('mode').textContent=active?'自动回传已开启'+(cfg.cost?' · 实扣':'')+(cfg.tokens?' · Token':''):deleting?'回传已停 · 待重试撤回':'仅在本地分析';
+    $('agreeSync').checked=false;
+    $('begin').hidden=active||deleting;
+    $('pause').hidden=!active;
+    $('retry').hidden=!active;
+    $('revokeBox').hidden=!cfg;
+    $('revokeOK').checked=false;
+    $('enroll').disabled=true;
+    return cfg;
+  }catch{
+    $('mode').textContent='仅本地 · 浏览器存储不可用';
+    $('begin').hidden=true;
+    return null;
+  }
+}
+function persist(cfg){
+  if(cfg)localStorage.setItem(syncKey,JSON.stringify(cfg));else localStorage.removeItem(syncKey);
+  refreshControls();
+}
+async function sendSummary(cfg,body){
+  const remove=body===null, current=preferences();
+  if(!current||JSON.stringify(current)!==JSON.stringify(cfg))return;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    syncStatus(remove?'正在撤回…':'正在提交汇总…');
+    const response=await fetch(endpoint,{method:remove?'DELETE':'POST',credentials:'omit',cache:'no-store',
+      referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal,
+      headers:{'Content-Type':'application/json','Authorization':'RunJury '+cfg.client},body});
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    if(remove){
+      if(result.withdrawn!==true)throw Error();
+      if(preferences()?.client===cfg.client)persist(null);
+      syncStatus('已撤回服务器上的汇总，自动回传已关闭。');
+    }else{
+      if(result.receipt!==await digest(body))throw Error();
+      if(preferences()?.mode==='active')syncStatus('已收到服务器回执 · '+new Date().toLocaleTimeString()+' · '+result.receipt.slice(0,12));
+    }
+  }catch{
+    syncStatus(remove?'撤回尚未确认，已停止回传。请保留浏览器数据并重试撤回。':'未确认送达。请检查网络后重新提交，本地报告不受影响。');
+  }finally{clearTimeout(timer)}
+}
+function enqueue(cfg,body){
+  serial=serial.then(()=>sendSummary(cfg,body)).catch(()=>syncStatus('无法确认本地设置，请检查浏览器存储。'));
+}
+function syncReport(){
+  const cfg=refreshControls();
+  if(cfg?.mode!=='active')return;
+  if(!state||state.demo||!approved){syncStatus('本次未发送。样例和每组不足 5 条的记录仅供本地查看。');return}
+  const payload=JSON.parse(approved);
+  for(const g of payload.groups){
+    if(!cfg.cost)delete g.cost_nano_usd;
+    if(!cfg.tokens)delete g.tokens;
+  }
+  $('syncPreview').textContent=JSON.stringify(payload,null,2);
+  enqueue(cfg,JSON.stringify(payload));
+}
+$('agreeSync').onchange=()=>{$('enroll').disabled=!$('agreeSync').checked||!approved};
+$('enroll').onclick=()=>{
+  if(!$('agreeSync').checked||!approved||approved!==$('preview').textContent||state?.demo)return;
+  try{
+    const old=preferences();
+    if(old&&old.mode!=='paused')return;
+    const cfg={client:old?.client||hex(),mode:'active',cost:$('cost').checked,tokens:$('tokens').checked};
+    persist(cfg);syncReport();
+  }catch{syncStatus('授权未保存，未发送。请用支持本地存储的浏览器打开。')}
+};
+$('pause').onclick=()=>{
+  const cfg=preferences();
+  if(cfg?.mode==='active')persist({...cfg,mode:'paused'});
+  syncStatus('已停止后续回传。已发出的请求可能送达，如需删除请撤回。');
+};
+$('retry').onclick=syncReport;
+$('revoke').onclick=()=>{
+  if(!$('revokeOK').checked)return;
+  const old=preferences();
+  if(!old)return;
+  const cfg={...old,mode:'deleting'};
+  persist(cfg); enqueue(cfg,null);
+};
+window.addEventListener('storage',refreshControls);
+refreshControls();
 
 </script></body></html>

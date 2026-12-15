@@ -109,6 +109,7 @@ function parseFiles(files,demo=false){
   return {source:src,groups:[...buckets.values()].sort((a,b)=>a.model.localeCompare(b.model)),demo,dropped,duplicates};
 }
 function reset(){
+  $('syncPreview').textContent='预览已清空，服务器记录需单独撤回。';
   generation++;state=null;approved='';$('analysis').hidden=true;$('welcome').hidden=false;$('error').textContent='';
   $('save').disabled=true;$('confirm').checked=false;$('cost').checked=false;$('tokens').checked=false;
   $('preview').textContent='';$('table').replaceChildren();$('file').value='';$('folder').value='';
@@ -138,9 +139,16 @@ function display(data){
   $('cost').disabled=!allowed.length||allowed.some(g=>g.cost_nano_usd==null);
   $('tokens').disabled=!allowed.length||allowed.some(g=>g.tokens==null);
   $('category').value='mixed';
+  const cfg=refreshControls();
+  if(cfg?.mode==='active'){
+    $('cost').checked=cfg.cost&&!$('cost').disabled;
+    $('tokens').checked=cfg.tokens&&!$('tokens').disabled;
+  }
   preview();
+  syncReport();
 }
 function preview(){
+  $('agreeSync').checked=false;$('enroll').disabled=true;
   $('confirm').checked=false;$('save').disabled=true;approved='';
   if(!state||state.demo)return;
   const groups=state.groups.filter(g=>g.calls>=5).map(g=>{
