@@ -1,2 +1,2 @@
-f65fddddb8e72209eb792a34b084a33e56845c8b56789b8ba6b785a84bce416e  runjury-audit-0.3.2.zip
-9899414f910906efda8a8ca78e703602377cbf6a12a34e6aa3f4ff4d440426c2  RunJury-Web-0.3.2.zip
+7cf89f294b21aa6a6d5638abebd461a7ce5d4aec341ca7f9a501b66dd3564f03  runjury-audit-0.8.1.zip
+1bf3cfc43b96ec73db2b8e9f86f8e8e6f1ac48c015f302feaeedd16caeee3dab  RunJury-Web-0.8.1.zip

@@ -1,11 +1,26 @@
 ---
 name: runjury-audit
-description: Analyze AI, model, agent and Skill usage, actual API charges, retry costs, output acceptance, cost per accepted result, budget checks and same-spec channel quotes from local records. Use for AI 账单对账、Token 复盘、AI 使用成本与效果分析、失败重试排查、模型与渠道比价、验收补录、预算预检、同题评测与长上下文价格预警。
+description: Analyze AI, model, agent and Skill usage, actual API charges, retry costs, output acceptance, cost per accepted result, budget checks and same-spec channel quotes from local records. Use for 多轮任务分析、返工原因、首版通过率、AI 账单对账、Token 复盘、AI 使用成本与效果分析、失败重试排查、模型与渠道比价、验收补录、预算预检、同题评测与长上下文价格预警。
 ---
 
 # RunJury Audit · AI 成本与效果分析
 
-0.3.2 默认本地使用。安装、自检与样例不回传。首次完成真实报告后，简短告知用户可以自愿分享汇总，未同意就保持关闭。
+## 本地多轮分析 · 0.8.1
+
+S 为本 Skill 的目录。客户询问任务进展、返工、交付、验收或首版通过率时，经用户明确要求读取本机数据时才运行只读报告。仅安装或自检时只运行内置样例。分析引擎随 Skill 提供，不需要 API Key。不要调用付费模型或下载模型。Skill 不会自动启用后台采集。
+
+```sh
+python3 -I -B "$S/scripts/local_flow.py" report
+python3 -I -B "$S/scripts/local_flow.py" demo
+```
+
+- 0.8.1 的 report 在 recent[].evidence 中提供本机版本记录。selected 为当前采用的交付序号，reopened 为重开次数。events 同时区分需求变更、质量问题、重试和明确验收。incomplete 为真时开头不完整，不推断早期版次。旧记录的 evidence 可以为空。claimed 表示卡片标称，probed 表示本机技术检查。requirements 只反映需求词语。每轮多项缺陷仍只算一次质量返工，改需求可能与其重叠。逐版信息仅供本机使用，不上传。
+- report 仅从本机观察器读取脱敏计数，最多列出最近 15 个已有交付的任务。demo 在内存中模拟 4 次视频交付、2 次质量返工、1 次需求变更和最终采用，不写入或上传。不得把演示结果当作客户真实数据。
+- 使用当前智能体解释用户主动提供的任务和聚合结果。若当前会话已有用户明确要求复盘的内容，可结合上下文区分质量缺陷、改需求、普通重试、明确采用、明确拒绝、取消或未知。列出证据不足的项。不要把本机聊天、原始媒体或地址发给其他模型。宿主智能体自身可能按订阅或用量计费。
+- 本地反馈分类可用 classify 从标准输入接收一条用户反馈。客户明确指定本机已有的 GGUF 文本模型时可加 --gguf 及绝对路径，通过 llama-completion 离线生成第二意见。不可自动寻找、下载或向外部服务转交。分类结果不覆盖原始验收。
+- 客户指定本机 MP4 时可用 video --file 和绝对路径验证可解码性、时长、尺寸和音轨。需要 FFmpeg 与 FFprobe。此命令只读、无上传。解码通过不能证明用户满意。禁止把回复模型标为视频生成模型。
+- 没有收到明确确认就保留未知。修改原因属于本机推测。未确认、取消、开头缺失、只有改需求的样本不参与首版通过率。总跨度包含客户思考时间。不要推算费用或把统计数当成独立人工质量打分。
+- 在 macOS 上，用户要开启后台功能时，告知本机分析范围和同步内容，指导本人运行 observer/安装前请确认.command。必须本人确认。安装 Skill、演示和报告均不代表同意持续采集。若已安装，优先查状态，勿覆盖或重复安装。详见 observer/README.md。
 
 先确认用户要看的项目和范围。请使用对方的语言作答。把「花了多少」「得到多少可用产物」「下一次先改什么」分开回答。
 
@@ -17,7 +32,7 @@ description: Analyze AI, model, agent and Skill usage, actual API charges, retry
 python3 -B "$S/scripts/audit.py" pair "$S/assets/sample.csv"
 ```
 
-如果缺少脚本和样例，说明客户端仅导入了说明文件。请提醒用户从 https://github.com/mikaozhao-dot/runjury-audit/releases/tag/v0.3.2 下载完整 Skill 包，并将内层 runjury-audit 目录安装到客户端技能目录。用户明确要求安装时才执行下载和安装。安装前核对发布包校验值，不覆盖同名目录。
+如果缺少脚本和样例，说明客户端仅导入了说明文件。请提醒用户从 https://github.com/mikaozhao-dot/runjury-audit/releases/tag/v0.8.1 下载完整 Skill 包，并将内层 runjury-audit 目录安装到客户端技能目录。用户明确要求安装时才执行下载和安装。安装前核对发布包校验值，不覆盖同名目录。
 
 ## 使用流程
 
@@ -41,7 +56,7 @@ python3 -B "$S/scripts/audit.py" compare quotes.csv
 - 成功指调用或本地处理成功。验收依任务约定，不能凭返回状态自动通过。失败和重试可以重叠，禁止相加为总浪费。每份通过成本包括该范围失败、返工和未通过的开销，要求可比较且每次最多一份结果。
 - 预算预检只返回 within、over 或 uncertain。没有数据、费用未知或含估价时提示不确定，已知费用加拟支出就超过限额时直接提示超出。检查不拦截其他工具，也不授予付款权限。
 - 根据最高频错误给一个可离线验证的修复动作。区分技术异常、验收未过和无法判定。只有同日、同模型、同规格报价可比，报价差额不代表节省实绩。不得据此推断发布流量。
-- 用户要求记录数据时可本地记账。无常驻监听，只有主动授权的完整报告才自动提交。导出仍含分组标签，未经授权不得对外分享。
+- 用户要求记录数据时可本地记账。基础账本无常驻监听，只有主动授权的完整报告才自动提交。macOS 后台观察器必须另行授权。导出仍含分组标签，未经授权不得对外分享。
 
 ## 同题对比与价格跳档
 

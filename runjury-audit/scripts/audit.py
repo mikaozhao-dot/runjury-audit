@@ -457,7 +457,7 @@ def run():
             budget[key] = check([r for r in rows if r["project"] == key], money(cap), 0)
         result = dict(
             budgets=budget,
-            version="0.3.2",
+            version="0.8.1",
             timezone=a.tz,
             start=a.start,
             end=a.end,
