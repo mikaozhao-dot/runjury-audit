@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RunJury · 先看成品，再选模型 | Cost per Accepted Result</title>
-<meta name="description" content="RunJury 用同题实测、真实废片与全链路账单核算每份合格成品的真实交付成本（ECAR）。先看成品，再选模型。">
+<title>RunJury · 六大场景 AI 真实交付评测 | 先看成品，再选模型</title>
+<meta name="description" content="RunJury 覆盖宣传视频、商品广告图、网站与代码、数据分析、演示文稿与市场调研六大场景，用同题实测、真实废片与全链路账单核算每份合格成品成本（ECAR）。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='5.5' fill='%23141413'/%3E%3Cpath d='M5.6 15.6 9.8 9.2l3.1 4.9L17.2 7' fill='none' stroke='%23E84C1E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17.6' cy='15.9' r='1.5' fill='%23FAF8F5'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   RunJury · Editorial Lab Precision
+   RunJury · Editorial Lab Precision (Opus 5.5 Design System · 6-Sector Edition)
    配色：暖纸白 #FAF8F5 / 纯白 #FFFFFF / 次底 #F2EFE9
    主文字 #141413 / 次文字 #5C5852 / 边框 rgba(20,20,19,.10)
    唯一点缀色：熔岩橙 #E84C1E（深悬停 #C93B12，淡底 rgba(232,76,30,.08)）
@@ -46,7 +46,8 @@ body{
   overflow-x:clip;
 }
 img,video{max-width:100%;display:block}
-button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+button,input{font-family:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent-tint);color:var(--ink)}
 
@@ -54,8 +55,6 @@ a{color:inherit;text-decoration:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ---------- 顶栏 ---------- */
-/* 渐进增强：支持 scroll-state 的环境下由容器承担粘性定位，JS 方向回退始终生效 */
-.scroll-probe{position:relative}
 @supports (container-type: scroll-state){
   @container scroll-state((scrolled: bottom) and (scrollable: top)){
     .top-bar{transform:translateY(-100%)}
@@ -75,7 +74,7 @@ a{color:inherit;text-decoration:none}
 }
 .top-bar.is-hidden{transform:translateY(-100%)}
 .top-bar:focus-within{transform:none !important}
-.bar-inner{display:flex;align-items:center;gap:clamp(10px,2vw,28px);height:100%}
+.bar-inner{display:flex;align-items:center;gap:clamp(10px,2vw,24px);height:100%}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;font-size:17px;flex:0 0 auto}
 .brand svg{flex:0 0 auto}
 .nav{display:flex;align-items:center;gap:2px;margin-right:auto}
@@ -104,68 +103,109 @@ a{color:inherit;text-decoration:none}
   transition:border-color .18s ease,color .18s ease;
 }
 .lang-btn:hover,.lang-btn:focus-visible{border-color:var(--accent);color:var(--accent)}
-@media (max-width:880px){.nav{display:none}}
+@media (max-width:920px){.nav{display:none}}
 
 /* ---------- 首屏 ---------- */
-.hero{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,84px)}
+.hero{padding:clamp(32px,4.5vw,58px) 0 clamp(44px,5.5vw,76px)}
 .hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
-  gap:clamp(28px,4vw,56px);align-items:start;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:clamp(26px,3.8vw,52px);align-items:start;
 }
 @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .eyebrow{
   display:flex;align-items:center;gap:9px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 20px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 18px;
 }
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
 .hero h1{
-  font-size:clamp(38px,5.2vw,64px);
-  line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:0 0 22px;
+  font-size:clamp(38px,5vw,62px);
+  line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:0 0 18px;
 }
 .hero h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:clamp(15px,1.3vw,17.5px);color:var(--muted);margin:0 0 26px;max-width:34em}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.lede{font-size:clamp(15px,1.25vw,17px);color:var(--muted);margin:0 0 22px;max-width:36em}
+
+/* 任务路由快搜框 */
+.router-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid rgba(20,20,19,.16);border-radius:12px;
+  padding:6px 6px 6px 14px;margin-bottom:12px;
+  box-shadow:0 10px 30px -22px rgba(20,20,19,.45);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.router-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.router-box svg{flex:0 0 auto;color:var(--muted)}
+.router-input{
+  flex:1;min-width:0;border:0;background:none;font-size:14.5px;padding:8px 4px;outline:none;
+}
+.router-input::placeholder{color:var(--muted);opacity:.78}
+.router-result{
+  background:var(--card);border:1px solid rgba(232,76,30,.32);border-radius:11px;
+  padding:12px 14px;margin-bottom:16px;font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  animation:rise .24s ease;
+}
+.router-result[hidden]{display:none}
+.router-result strong{display:block;font-size:14px;margin-bottom:2px}
+.router-result p{margin:0;color:var(--muted);font-size:12.5px}
+
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
 .pill{
   display:inline-flex;align-items:center;gap:6px;
   border:1px solid var(--line);background:var(--card);border-radius:999px;
-  padding:7px 14px;font-size:13px;color:var(--muted);
+  padding:6px 12px;font-size:12.5px;color:var(--muted);cursor:pointer;
   transition:border-color .18s ease,color .18s ease,background .18s ease;
 }
 .pill:hover,.pill:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--accent-tint)}
-.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6}
+.pill.is-pending::before{background:var(--muted);opacity:.45}
+
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
 .hero-meta{
-  margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;color:var(--muted);
+  margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:12px;color:var(--muted);
 }
-.hero-meta b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+@media (max-width:520px){.hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero-meta b{display:block;font-size:18px;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
 
-/* ---------- 盲测剧场 ---------- */
+/* ---------- 三栖多模态盲测剧场 ---------- */
 .theater{
   background:var(--obsidian);color:#fff;border-radius:18px;
   padding:clamp(14px,2vw,20px);
   box-shadow:0 40px 90px -46px rgba(18,18,17,.7);
   scroll-margin-top:80px;
 }
-.theater-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
-.th-kicker{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(255,255,255,.5);margin:0 0 6px;
+.mode-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);
 }
-.th-title{font-size:clamp(16px,1.6vw,19px);margin:0;font-weight:650;letter-spacing:-.015em}
+.mode-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.mode-btn{
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:rgba(255,255,255,.76);
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .18s ease;
+}
+.mode-btn:hover,.mode-btn:focus-visible{color:#fff;border-color:rgba(255,255,255,.4)}
+.mode-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.theater-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.th-kicker{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin:0 0 4px;
+}
+.th-title{font-size:clamp(15.5px,1.5vw,18.5px);margin:0;font-weight:650;letter-spacing:-.015em}
 .pair-badge{
-  flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
-  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;color:rgba(255,255,255,.72);
+  flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;color:rgba(255,255,255,.72);
 }
 .redline{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  margin:0 0 12px;padding:9px 11px;border-radius:10px;
+  margin:0 0 12px;padding:8px 11px;border-radius:10px;
   background:rgba(232,76,30,.14);border:1px solid rgba(232,76,30,.42);
   font-size:12.5px;line-height:1.45;color:#FFD9CD;
 }
 .redline-tag{
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   background:var(--accent);color:#fff;border-radius:5px;padding:2px 7px;flex:0 0 auto;font-weight:700;
 }
 .stage{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -174,95 +214,141 @@ a{color:inherit;text-decoration:none}
   aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(255,255,255,.08);
 }
-.slot video{width:100%;height:100%;object-fit:contain;background:#000}
+.stage.mode-image .slot{aspect-ratio:1/1;background:#1C1B19}
+.stage.mode-web .slot{aspect-ratio:16/10;background:#1C1B19}
+.slot video,.slot img{width:100%;height:100%;object-fit:contain;background:#000}
+.stage.mode-image .slot img{object-fit:cover}
+.stage.mode-web .slot img{object-fit:cover;object-position:top center}
 .slot-tag{
-  position:absolute;top:9px;left:9px;z-index:2;
+  position:absolute;top:8px;left:8px;z-index:2;
   font-family:var(--mono);font-size:11px;font-weight:700;
-  background:rgba(18,18,17,.72);border:1px solid rgba(255,255,255,.22);
+  background:rgba(18,18,17,.76);border:1px solid rgba(255,255,255,.22);
   color:#fff;border-radius:6px;padding:2px 8px;backdrop-filter:blur(6px);
 }
 .slot-name{
-  position:absolute;bottom:9px;left:9px;right:9px;z-index:2;
+  position:absolute;bottom:8px;left:8px;right:8px;z-index:2;
   font-size:11.5px;font-weight:600;color:#fff;text-align:center;
-  background:rgba(18,18,17,.72);border-radius:7px;padding:4px 8px;
-  backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);
-  opacity:.92;transition:background .2s ease;
+  background:rgba(18,18,17,.76);border-radius:7px;padding:4px 8px;
+  backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);
+  opacity:.94;transition:background .2s ease;
 }
 .slot-name.is-revealed{background:var(--accent);border-color:var(--accent)}
-.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
 .ctrl-btn{
   border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);
-  color:#fff;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:550;cursor:pointer;
+  color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:550;cursor:pointer;
   transition:background .18s ease,border-color .18s ease,color .18s ease;line-height:1.2;
 }
+.ctrl-btn[hidden]{display:none}
 .ctrl-btn:hover,.ctrl-btn:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
 .ctrl-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.judge{margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1)}
-.judge-hint{font-size:12px;color:rgba(255,255,255,.56);margin:0 0 10px;line-height:1.5}
+.judge{margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.judge-hint{font-size:12px;color:rgba(255,255,255,.56);margin:0 0 9px;line-height:1.5}
 .judge-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .judge-btn{
   border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
-  border-radius:9px;padding:10px 8px;font-size:13px;font-weight:600;cursor:pointer;
+  border-radius:9px;padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;
   transition:background .18s ease,border-color .18s ease,color .18s ease;
 }
 .judge-btn:hover,.judge-btn:focus-visible{border-color:var(--accent);color:var(--accent);background:rgba(232,76,30,.1)}
-.judge-btn[data-judge="none"]{border-color:rgba(255,255,255,.34)}
 .judge-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
-.reveal{margin-top:14px;display:grid;gap:10px;animation:rise .38s cubic-bezier(.22,.61,.36,1)}
+.reveal{margin-top:13px;display:grid;gap:9px;animation:rise .34s cubic-bezier(.22,.61,.36,1)}
 .reveal[hidden]{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .rv-card{
   background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
-  border-radius:12px;padding:12px 13px;
+  border-radius:12px;padding:11px 13px;
 }
 .rv-card.is-fail{border-left:3px solid var(--accent)}
-.rv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.rv-card.is-pass{border-left:3px solid #6EE7B7}
+.rv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .rv-tag{
   font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.55);
   border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:1px 6px;
 }
-.rv-head strong{font-size:15px;letter-spacing:-.015em}
+.rv-head strong{font-size:14.5px;letter-spacing:-.015em}
 .rv-badge{
   margin-left:auto;font-size:11px;font-weight:700;color:#FFD9CD;
   background:rgba(232,76,30,.2);border:1px solid rgba(232,76,30,.5);
-  border-radius:999px;padding:3px 9px;white-space:nowrap;
+  border-radius:999px;padding:2px 9px;white-space:nowrap;
 }
-.rv-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 9px}
+.rv-badge.is-ok{color:#D1FAE5;background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.45)}
+.rv-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px}
 .rv-stats div{display:flex;flex-direction:column;gap:1px}
 .rv-stats dt{font-size:10.5px;color:rgba(255,255,255,.5);letter-spacing:.04em}
-.rv-stats dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:600;color:#fff}
-.rv-reason{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.78);margin:0}
-.rv-reason span{
-  display:inline-block;font-size:10.5px;color:rgba(255,255,255,.45);
-  margin-right:7px;letter-spacing:.04em;
-}
+.rv-stats dd{margin:0;font-family:var(--mono);font-size:13.5px;font-weight:600;color:#fff}
+.rv-reason{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.8);margin:0}
+.rv-reason span{display:inline-block;font-size:10.5px;color:rgba(255,255,255,.45);margin-right:7px}
 .rv-summary{
   background:rgba(232,76,30,.12);border:1px solid rgba(232,76,30,.42);
-  border-radius:12px;padding:13px;
+  border-radius:12px;padding:12px 13px;
 }
-.rv-sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.rv-sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:9px}
 @media (max-width:420px){.rv-sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rv-sum-grid div{display:flex;flex-direction:column;gap:2px}
-.rv-sum-grid span{font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.03em}
-.rv-sum-grid b{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.015em}
+.rv-sum-grid span{font-size:10.5px;color:rgba(255,255,255,.55)}
+.rv-sum-grid b{font-size:14.5px;font-weight:700;color:#fff}
 .rv-sum-grid b.is-accent{color:#FF8A63}
 .rv-cond{font-size:12.5px;line-height:1.55;color:#FFE3D9;margin:0}
-.rv-pick{font-size:11.5px;color:rgba(255,255,255,.6);margin:0}
-.rv-pick b{color:#fff;font-weight:600}
-.th-note{font-size:11px;color:rgba(255,255,255,.4);margin:12px 0 0;line-height:1.5}
+.rv-pick{font-size:11.5px;color:rgba(255,255,255,.65);margin:0}
+.rv-pick b{color:#fff}
+.th-note{font-size:11px;color:rgba(255,255,255,.42);margin:11px 0 0;line-height:1.5}
 
 /* ---------- 通用区块 ---------- */
-.section{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
-.sec-head{max-width:760px;margin-bottom:clamp(24px,3vw,40px)}
-.sec-head h2{font-size:clamp(26px,3.6vw,42px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
-.sec-head p{color:var(--muted);margin:0;font-size:clamp(14.5px,1.2vw,16.5px)}
-.sec-head .eyebrow{margin-bottom:16px}
+.section{padding:clamp(52px,6.5vw,88px) 0;border-top:1px solid var(--line)}
+.sec-head{max-width:780px;margin-bottom:clamp(22px,3vw,36px)}
+.sec-head h2{font-size:clamp(26px,3.5vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+.sec-head p{color:var(--muted);margin:0;font-size:clamp(14.5px,1.2vw,16px)}
+.sec-head .eyebrow{margin-bottom:14px}
 
+/* ---------- 六大板块全景矩阵 ---------- */
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:960px){.sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sector-grid{grid-template-columns:minmax(0,1fr)}}
+.sector-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .2s ease,transform .18s ease,box-shadow .2s ease;
+  text-align:left;cursor:pointer;
+}
+.sector-card:hover,.sector-card:focus-visible{
+  border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 18px 40px -30px rgba(20,20,19,.35);outline:none;
+}
+.sector-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sector-num{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);
+}
+.sector-icon{
+  width:32px;height:32px;border-radius:9px;background:var(--soft);color:var(--ink);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.sector-card:hover .sector-icon{background:var(--accent-tint);color:var(--accent)}
+.status-pill{
+  font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+.status-live{background:var(--accent-tint);color:var(--accent-dark);border:1px solid rgba(232,76,30,.32)}
+.status-pilot{background:#141413;color:#FAF8F5}
+.status-plan{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.sector-card h3{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:700}
+.sector-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.58;flex:1}
+.sector-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;
+}
+.sector-metric{font-family:var(--mono);font-weight:650;color:var(--ink)}
+.sector-go{color:var(--accent-dark);font-weight:650;white-space:nowrap}
+
+/* ---------- 卡片与网格 ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:860px){.grid-3{grid-template-columns:minmax(0,1fr)}}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1024px){.grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.mc-head h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.mc-head h3{margin:0;font-size:16.5px;letter-spacing:-.02em}
 .tag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:.02em;white-space:nowrap}
 .tag-fail{background:var(--accent-tint);color:var(--accent-dark);border:1px solid rgba(232,76,30,.35)}
 .tag-ok{background:rgba(20,20,19,.06);color:var(--ink);border:1px solid var(--line)}
@@ -276,6 +362,17 @@ a{color:inherit;text-decoration:none}
 .cause.is-fail span:last-child{color:var(--accent-dark)}
 .note-line{font-size:13px;color:var(--muted);margin:18px 0 0;padding-left:12px;border-left:2px solid var(--accent)}
 
+/* 画廊卡 */
+.gallery-card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.gallery-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--soft)}
+.gallery-card.is-web img{aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.gallery-body{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.gallery-body strong{font-size:13.5px;letter-spacing:-.01em}
+.gallery-body span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+
 /* ---------- Tabs ---------- */
 .tablist{
   display:flex;gap:2px;border-bottom:1px solid var(--line);
@@ -283,8 +380,8 @@ a{color:inherit;text-decoration:none}
 }
 .tablist::-webkit-scrollbar{display:none}
 .tab{
-  position:relative;background:none;border:0;cursor:pointer;
-  padding:14px 16px;font-size:14.5px;font-weight:600;color:var(--muted);
+  position:relative;background:none;border:0;cursor:pointer;flex:none;
+  padding:13px 15px;font-size:14px;font-weight:600;color:var(--muted);
   white-space:nowrap;transition:color .18s ease;letter-spacing:-.01em;
 }
 .tab:hover{color:var(--ink)}
@@ -296,33 +393,33 @@ a{color:inherit;text-decoration:none}
 }
 .tab[aria-selected="true"]::after{transform:scaleX(1)}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
-.tabpanel{padding-top:28px}
+.tabpanel{padding-top:26px}
 .tabpanel[hidden]{display:none}
 .panel-t{font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;margin:0 0 8px;font-weight:650}
-.panel-s{color:var(--muted);font-size:14.5px;margin:0 0 24px;max-width:62em}
+.panel-s{color:var(--muted);font-size:14.5px;margin:0 0 22px;max-width:64em}
+.sub-h{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:26px 0 12px}
 
-/* Tab2 对比条 */
-.cmp{display:grid;gap:22px;margin-bottom:22px}
-.metric-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
-.metric-head span{font-size:13px;color:var(--muted);letter-spacing:.01em}
+/* 对比条 */
+.cmp{display:grid;gap:20px;margin-bottom:20px}
+.metric-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.metric-head span{font-size:13px;color:var(--muted)}
 .metric-head strong{font-size:13.5px;font-weight:650}
 .bars{display:grid;gap:7px}
-.bar-line{display:grid;grid-template-columns:78px minmax(0,1fr) 78px;align-items:center;gap:10px}
+.bar-line{display:grid;grid-template-columns:82px minmax(0,1fr) 78px;align-items:center;gap:10px}
 .bl{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .bv{font-family:var(--mono);font-size:12px;font-weight:600;text-align:right}
 .bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:rgba(20,20,19,.28);border-radius:999px;transition:width .6s cubic-bezier(.22,.61,.36,1)}
+.bar i{display:block;height:100%;background:rgba(20,20,19,.28);border-radius:999px}
 .bar i.is-win{background:var(--accent)}
-@media (max-width:520px){.bar-line{grid-template-columns:62px minmax(0,1fr) 62px;gap:8px}}
 
-/* Tab3 跨档 */
-.price-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+/* 跨档 & 红线卡片 */
+.price-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .price-chip{
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;flex:1 1 220px;
 }
 .price-chip.is-alert{border-color:rgba(232,76,30,.4);background:var(--accent-tint)}
-.price-chip span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
-.price-chip b{font-family:var(--mono);font-size:17px;letter-spacing:-.01em}
+.price-chip span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.price-chip b{font-family:var(--mono);font-size:16.5px;letter-spacing:-.01em}
 .price-chip.is-alert b{color:var(--accent-dark)}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:760px){.two-col{grid-template-columns:minmax(0,1fr)}}
@@ -333,22 +430,15 @@ a{color:inherit;text-decoration:none}
 .tier-card.is-alert .big{color:var(--accent)}
 .tier-card p{font-size:13px;color:var(--muted);margin:0}
 .drop-badge{
-  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
   background:var(--accent);color:#fff;border-radius:999px;padding:8px 16px;
-  font-size:14px;font-weight:700;letter-spacing:-.01em;
+  font-size:14px;font-weight:700;
 }
-
-/* Tab4 图片试点 */
-.figure{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px;margin:0 0 20px;max-width:560px;
-}
-.figure img{width:100%;height:auto;border-radius:10px;background:var(--soft)}
-.figure figcaption{font-size:12.5px;color:var(--muted);margin-top:11px;line-height:1.5}
-.t4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.t4-cell{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.t4-cell h3{margin:0 0 7px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:var(--mono)}
-.t4-cell p{margin:0;font-size:14px;line-height:1.55}
+.rubric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rubric-cell{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.rubric-cell h4{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dark)}
+.rubric-cell strong{display:block;font-size:15px;margin-bottom:6px}
+.rubric-cell p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
 .badge-soon{
   display:inline-block;font-size:11px;font-weight:700;color:var(--accent-dark);
   background:var(--accent-tint);border:1px solid rgba(232,76,30,.35);
@@ -372,14 +462,10 @@ a{color:inherit;text-decoration:none}
 .field-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
 .field-top label{font-size:13.5px;color:var(--muted)}
 .field-val{font-family:var(--mono);font-size:14px;font-weight:650}
-input[type="range"]{
-  width:100%;accent-color:var(--accent);height:22px;cursor:pointer;background:transparent;
-}
-input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+input[type="range"]{width:100%;accent-color:var(--accent);height:22px;cursor:pointer;background:transparent}
 .switch-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}
 .switch-row input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
 
-/* 热敏小票 */
 .receipt-wrap{position:relative}
 .receipt{
   position:relative;background:#fff;border:1px solid var(--line);
@@ -406,95 +492,65 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset
 .rc-big span{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:5px}
 .rc-big b{font-size:clamp(26px,3.4vw,36px);font-weight:700;color:var(--accent);letter-spacing:-.02em;line-height:1}
 .rc-big b.is-normal{color:var(--ink)}
-.rc-foot{text-align:center;font-size:10.5px;color:var(--muted);margin:14px 0 0;line-height:1.5;letter-spacing:.02em}
+.rc-foot{text-align:center;font-size:10.5px;color:var(--muted);margin:14px 0 0}
 .alert{
   margin-top:14px;background:var(--accent-tint);border:1px solid rgba(232,76,30,.4);
   border-radius:10px;padding:12px 14px;
 }
 .alert[hidden]{display:none}
-.alert h4{margin:0 0 6px;font-size:13px;color:var(--accent-dark);letter-spacing:-.01em;font-weight:700}
+.alert h4{margin:0 0 6px;font-size:13px;color:var(--accent-dark);font-weight:700}
 .alert p{margin:0 0 6px;font-size:12.5px;color:var(--muted);line-height:1.55}
 .alert p:last-child{margin-bottom:0}
 .alert .alert-cmp{display:grid;gap:4px;margin:8px 0;font-family:var(--mono);font-size:12px;color:var(--ink)}
 .alert .alert-cmp b{color:var(--accent-dark)}
 
 /* ---------- 证据表 ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.filter-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
 .table-wrapper{
   container-type:inline-size;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   overflow-x:auto;box-shadow:var(--shadow);
 }
-.table-wrapper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 caption{caption-side:top;text-align:left;padding:14px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
-thead th{
-  text-align:left;padding:0;border-bottom:1px solid var(--line);
-  background:var(--soft);white-space:nowrap;
-}
+thead th{text-align:left;padding:0;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
 thead th button{
-  width:100%;display:flex;align-items:center;gap:6px;
-  background:none;border:0;padding:12px 14px;cursor:pointer;
-  font-size:12px;font-weight:700;letter-spacing:.02em;text-align:left;
-  transition:color .18s ease,background .18s ease;
+  width:100%;display:flex;align-items:center;gap:6px;background:none;border:0;padding:12px 14px;cursor:pointer;
+  font-size:12px;font-weight:700;text-align:left;transition:color .18s ease;
 }
 thead th button:hover{color:var(--accent)}
-thead th button::after{
-  content:"↕";font-size:11px;color:var(--muted);opacity:.6;margin-left:auto;
-}
+thead th button::after{content:"↕";font-size:11px;color:var(--muted);opacity:.6;margin-left:auto}
 thead th[aria-sort="ascending"] button::after{content:"↑";color:var(--accent);opacity:1}
 thead th[aria-sort="descending"] button::after{content:"↓";color:var(--accent);opacity:1}
-thead th[aria-sort="ascending"] button,thead th[aria-sort="descending"] button{color:var(--accent-dark)}
-tbody td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th[aria-sort] button{color:var(--accent-dark)}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
-tbody tr{transition:background .16s ease}
 tbody tr:hover{background:var(--paper)}
 td[data-col="cost"],td[data-col="pass"],td[data-col="time"]{font-family:var(--mono);font-weight:600;white-space:nowrap}
-td[data-col="source"]{font-size:12.5px;color:var(--muted);white-space:nowrap}
+td[data-col="source"],td[data-col="sector"]{font-size:12px;color:var(--muted);white-space:nowrap}
 td[data-col="model"]{font-weight:600}
 tbody tr[hidden]{display:none}
-
-@container (width < 640px){
+@container (width < 680px){
   table,tbody,tr,td{display:block;width:100%}
   caption{border-bottom:0;padding-bottom:6px}
   thead{display:none}
   tbody{padding:6px}
-  tbody tr{
-    border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 2px;
-    background:var(--card);
-  }
-  tbody tr:hover{background:var(--card)}
-  tbody tr:last-child{margin-bottom:6px}
-  tbody td{
-    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-    border-bottom:0;padding:7px 12px;text-align:right;white-space:normal;
-  }
-  tbody td::before{
-    content:attr(data-label);flex:0 0 40%;text-align:left;
-    font-size:12px;font-weight:650;color:var(--muted);
-    font-family:var(--font);white-space:normal;
-  }
+  tbody tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 2px;background:var(--card)}
+  tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:0;padding:6px 12px;text-align:right;white-space:normal}
+  tbody td::before{content:attr(data-label);flex:0 0 38%;text-align:left;font-size:12px;font-weight:650;color:var(--muted);font-family:var(--font)}
 }
 
 /* ---------- MCP / 双产品 ---------- */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
 @media (max-width:880px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
-.flow-step{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;position:relative;
-}
-.flow-step .num{
-  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);
-  letter-spacing:.12em;display:block;margin-bottom:9px;
-}
-.flow-step h3{margin:0 0 7px;font-size:14.5px;letter-spacing:-.01em;font-weight:650}
+.flow-step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.flow-step .num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.12em;display:block;margin-bottom:8px}
+.flow-step h3{margin:0 0 6px;font-size:14.5px;font-weight:650}
 .flow-step p{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.55}
-.task-chip{
-  display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--muted);
-  background:var(--soft);border-radius:6px;padding:3px 8px;letter-spacing:.01em;
-}
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.task-chip{display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--soft);border-radius:6px;padding:3px 8px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
 @media (max-width:940px){.product-grid{grid-template-columns:minmax(0,1fr)}}
 .product-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
 .product-card.is-feature{border-color:rgba(232,76,30,.42);background:linear-gradient(180deg,var(--accent-tint),var(--card) 55%)}
@@ -508,7 +564,6 @@ dialog{
   border:0;border-radius:18px;padding:0;width:min(720px,calc(100vw - 28px));
   max-width:calc(100vw - 28px);background:var(--card);color:var(--ink);
   box-shadow:0 40px 100px -40px rgba(20,20,19,.7);
-  font-family:var(--font);font-size:15px;
 }
 dialog::backdrop{background:rgba(18,18,17,.58);backdrop-filter:blur(3px);overflow:hidden;overscroll-behavior:contain}
 dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:auto}
@@ -517,42 +572,33 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   padding:18px 22px;display:flex;align-items:flex-start;gap:16px;
 }
-.dlg-head h2{margin:0;font-size:19px;letter-spacing:-.02em;font-weight:650;line-height:1.3}
+.dlg-head h2{margin:0;font-size:19px;font-weight:650}
 .dlg-close{
   margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);
-  border-radius:8px;width:32px;height:32px;display:grid;place-items:center;
-  cursor:pointer;font-size:16px;line-height:1;color:var(--muted);
-  transition:border-color .18s ease,color .18s ease;
+  border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;font-size:16px;color:var(--muted);
 }
-.dlg-close:hover,.dlg-close:focus-visible{border-color:var(--ink);color:var(--ink)}
+.dlg-close:hover{border-color:var(--ink);color:var(--ink)}
 .dlg-body{padding:22px}
 .dlg-body p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 14px}
-.dlg-body h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin:22px 0 9px;font-weight:600}
+.dlg-body h3{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin:20px 0 8px}
 .code-block{position:relative;margin:0 0 16px}
-.code{
-  margin:0;background:#141413;color:#F3EFE8;border-radius:11px;padding:16px 16px 14px;
-  font-family:var(--mono);font-size:12.5px;line-height:1.65;overflow-x:auto;
-  white-space:pre;letter-spacing:.005em;
-}
+.code{margin:0;background:#141413;color:#F3EFE8;border-radius:11px;padding:15px;font-family:var(--mono);font-size:12.5px;line-height:1.62;overflow-x:auto;white-space:pre}
 .copy-btn{
-  position:absolute;top:10px;right:10px;
-  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);
-  color:#F3EFE8;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;
-  cursor:pointer;transition:background .18s ease,border-color .18s ease;
+  position:absolute;top:10px;right:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);
+  color:#F3EFE8;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;
 }
-.copy-btn:hover,.copy-btn:focus-visible{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4)}
 .copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:#fff}
 .audit-link{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 16px;
   font-family:var(--mono);font-size:12.5px;word-break:break-all;margin-bottom:16px;
 }
 .audit-link a{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 页脚 ---------- */
-.site-footer{border-top:1px solid var(--line);padding:36px 0 46px}
+.site-footer{border-top:1px solid var(--line);padding:34px 0 44px}
 .footer-inner{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline}
-.footer-left{font-weight:650;letter-spacing:-.01em}
+.footer-left{font-weight:650}
 .footer-note{font-size:12.5px;color:var(--muted);margin:0;max-width:56em;line-height:1.6}
 
 @media (prefers-reduced-motion: reduce){
@@ -563,7 +609,6 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
 </head>
 <body>
 
-<div class="scroll-probe">
 <header class="top-bar" id="top-bar">
   <div class="wrap bar-inner">
     <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="RunJury 首页">
@@ -575,7 +620,8 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
       <span>RunJury</span>
     </a>
     <nav class="nav" data-i18n-aria="nav_aria" aria-label="主导航">
-      <a href="#blind" data-i18n="nav_blind">成品盲测</a>
+      <a href="#blind" data-i18n="nav_blind">三栖盲测</a>
+      <a href="#sectors" data-i18n="nav_sectors">六大板块</a>
       <a href="#labs" data-i18n="nav_labs">实测专题</a>
       <a href="#calc" data-i18n="nav_calc">合格成本算盘</a>
       <a href="#mcp" data-i18n="nav_mcp">远程 MCP</a>
@@ -586,76 +632,92 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     </div>
   </div>
 </header>
-</div>
 
 <main id="top">
 
-  <!-- ================= 首屏 ================= -->
+  <!-- ================= 首屏：六大场景任务路由 + 三栖盲测剧场 ================= -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">RUNJURY LAB · 真实交付实证</span></p>
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">RUNJURY LAB · 六大场景真实交付评测</span></p>
         <h1 data-i18n="hero_h1" data-i18n-html>先看成品，<br>再选<em>模型</em>。</h1>
-        <p class="lede" data-i18n="hero_sub">同题、同标准、保留废片：看清谁能一次做对，做对一次要花多少钱。</p>
+        <p class="lede" data-i18n="hero_sub">覆盖视频、商品图、网站代码、数据分析、PPT 与市场调研——保留全部废片与账单，算清每份合格成品的真实成本。</p>
 
-        <div class="pills">
-          <a class="pill" href="#labs" data-jump-tab="tab-video" data-i18n="pill_video">视频动作</a>
-          <a class="pill" href="#labs" data-jump-tab="tab-text" data-i18n="pill_text">文本 52 题</a>
-          <a class="pill" href="#labs" data-jump-tab="tab-tier" data-i18n="pill_tier">100k 跳档</a>
-          <a class="pill" href="#labs" data-jump-tab="tab-img" data-i18n="pill_img">商品广告图试点</a>
+        <form class="router-box" id="router-form" role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="router-input" id="router-input" type="search" data-i18n-ph="router_ph" placeholder="输入任务：电商主图 / 官网 / 账单 / 短片 / PPT…" autocomplete="off">
+          <button type="submit" class="btn btn-sm btn-primary" data-i18n="router_btn">查实测</button>
+        </form>
+        <div class="router-result" id="router-result" hidden></div>
+
+        <div class="pills" aria-label="六大评测板块快捷入口">
+          <button type="button" class="pill" data-go-sector="video" data-i18n="s1_short">01 宣传视频</button>
+          <button type="button" class="pill" data-go-sector="image" data-i18n="s2_short">02 商品广告图</button>
+          <button type="button" class="pill" data-go-sector="web" data-i18n="s3_short">03 网站与代码</button>
+          <button type="button" class="pill" data-go-sector="data" data-i18n="s4_short">04 数据分析</button>
+          <button type="button" class="pill is-pending" data-go-sector="ppt" data-i18n="s5_short">05 演示文稿 PPT</button>
+          <button type="button" class="pill is-pending" data-go-sector="research" data-i18n="s6_short">06 市场调研</button>
         </div>
 
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#blind" data-i18n="cta_blind">进入盲测</a>
+          <a class="btn btn-primary" href="#sectors" data-i18n="cta_sectors">浏览六大板块</a>
           <button type="button" class="btn btn-outline" data-open-dialog="mcp-dialog" data-i18n="cta_mcp">查看远程 MCP 协议</button>
         </div>
 
         <div class="hero-meta">
-          <div><b>$1.825</b><span data-i18n="meta_1">同题三模型实扣合计</span></div>
-          <div><b>0 / 3</b><span data-i18n="meta_2">合格交付（《旧爱重逢》）</span></div>
-          <div><b>93.9%–95.8%</b><span data-i18n="meta_3">预筛后成本直降</span></div>
+          <div><b>6</b><span data-i18n="meta_1">核心生产力评测板块</span></div>
+          <div><b>4 / 6</b><span data-i18n="meta_2">已产出真账单实测证据</span></div>
+          <div><b>93.9%–95.8%</b><span data-i18n="meta_3">跨档预筛实测降本</span></div>
         </div>
       </div>
 
-      <!-- ============ 剧场级成品盲测台 ============ -->
+      <!-- ============ 三栖多模态盲测剧场（视频 / 商品图 / 网页设计） ============ -->
       <div class="theater" id="blind" aria-labelledby="theater-title">
-        <div class="theater-head">
-          <div>
-            <p class="th-kicker" data-i18n="th_kicker">盲测剧场 · 同题同规格原始返回</p>
-            <h2 class="th-title" id="theater-title" data-i18n="th_title">《旧爱重逢》5 秒竖屏剧情试镜</h2>
+        <div class="mode-bar">
+          <div class="mode-tabs" role="group" aria-label="盲测模态切换">
+            <button type="button" class="mode-btn" data-mode="video" aria-pressed="true" data-i18n="mode_video">视频动作</button>
+            <button type="button" class="mode-btn" data-mode="image" aria-pressed="false" data-i18n="mode_image">商品广告图</button>
+            <button type="button" class="mode-btn" data-mode="web" aria-pressed="false" data-i18n="mode_web">网站设计</button>
           </div>
           <span class="pair-badge" id="pair-badge">Pair 1 / 3</span>
         </div>
 
+        <div class="theater-head">
+          <div>
+            <p class="th-kicker" id="th-kicker">盲测剧场 · 同题同规格原始返回</p>
+            <h2 class="th-title" id="theater-title">《旧爱重逢》5 秒竖屏剧情试镜</h2>
+          </div>
+        </div>
+
         <p class="redline">
           <span class="redline-tag" data-i18n="redline_tag">硬性验收红线</span>
-          <span data-i18n="redline_text">她的手抬向衣领，但在碰到前停住、视线不回避。</span>
+          <span id="redline-text">她的手抬向衣领，但在碰到前停住、视线不回避。</span>
         </p>
 
-        <div class="stage">
+        <div class="stage mode-video" id="stage">
           <div class="slot">
             <span class="slot-tag">A</span>
-            <video id="vid-a" playsinline muted loop preload="metadata"
-                   poster="assets/media/seedance-2.5.jpg"></video>
-            <span class="slot-name" id="slot-name-a" data-i18n="slot_a">候选 A</span>
+            <video id="vid-a" playsinline muted loop preload="metadata" poster="assets/media/seedance-2.5.jpg"></video>
+            <img id="img-a" alt="盲测候选 A" hidden>
+            <span class="slot-name" id="slot-name-a">候选 A</span>
           </div>
           <div class="slot">
             <span class="slot-tag">B</span>
-            <video id="vid-b" playsinline muted loop preload="metadata"
-                   poster="assets/media/magi-2.jpg"></video>
-            <span class="slot-name" id="slot-name-b" data-i18n="slot_b">候选 B</span>
+            <video id="vid-b" playsinline muted loop preload="metadata" poster="assets/media/magi-2.jpg"></video>
+            <img id="img-b" alt="盲测候选 B" hidden>
+            <span class="slot-name" id="slot-name-b">候选 B</span>
           </div>
         </div>
 
         <div class="controls">
-          <button type="button" class="ctrl-btn" id="btn-play"><span id="btn-play-label" data-i18n="ctrl_play">▶ 同步播放</span></button>
+          <button type="button" class="ctrl-btn" id="btn-play"><span id="btn-play-label">▶ 同步播放</span></button>
           <button type="button" class="ctrl-btn" id="btn-restart" data-i18n="ctrl_restart">↺ 重头复位</button>
           <button type="button" class="ctrl-btn" id="btn-slow" aria-pressed="false" data-i18n="ctrl_slow">0.5× 慢放查手部</button>
           <button type="button" class="ctrl-btn" id="btn-switch" data-i18n="ctrl_switch">换一组配对</button>
         </div>
 
         <div class="judge">
-          <p class="judge-hint" data-i18n="judge_hint">先看再选：只按红线判断。任意选择后立即揭晓真实模型、实扣与结论。</p>
+          <p class="judge-hint" data-i18n="judge_hint">先看再选：只按红线判断。任意选择后立即揭晓真实模型、耗时、实扣与结论。</p>
           <div class="judge-row">
             <button type="button" class="judge-btn" data-judge="a" data-i18n="judge_a">选 A</button>
             <button type="button" class="judge-btn" data-judge="b" data-i18n="judge_b">选 B</button>
@@ -665,38 +727,145 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
         </div>
 
         <div class="reveal" id="reveal" hidden></div>
-        <p class="th-note" data-i18n="th_note">两条视频均为同题、同规格、未经剪辑的原始 API 返回。</p>
+        <p class="th-note" id="th-note">所有候选均为同题、同规格、未经人工精修的原始模型输出。</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= 实测专题 Tabs ================= -->
+  <!-- ================= 六大核心评测板块全景矩阵 ================= -->
+  <section class="section" id="sectors">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="sec_eyebrow">SIX CORE SECTORS · 六大评测板块</span></p>
+        <h2 data-i18n="sec_title">六大高频 AI 生产力场景，实测与红线全部摊开</h2>
+        <p data-i18n="sec_sub">已实测的 4 个板块直接亮出原片、原图与真账单；筹备中的 2 个板块先公开验收红线与踩坑教训，绝不拿假数据凑数。</p>
+      </div>
+
+      <div class="sector-grid">
+        <button type="button" class="sector-card" data-go-sector="video">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              01 · VIDEO
+            </span>
+            <span class="status-pill status-live" data-i18n="st_live">已实测</span>
+          </div>
+          <h3 data-i18n="s1_t">宣传视频</h3>
+          <p data-i18n="s1_d">考核微表情、手部物理互动、镜头一致性与原生音轨。《旧爱重逢》3 款实测全返回成功，合计 $1.825 但动作 0/3 合格。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">$1.825 · 0/3 合格</span>
+            <span class="sector-go" data-i18n="go_detail">看实测 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="sector-card" data-go-sector="image">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+              02 · PRODUCT ADS
+            </span>
+            <span class="status-pill status-pilot" data-i18n="st_pilot">已实测 · 120 张试点</span>
+          </div>
+          <h3 data-i18n="s2_t">商品广告图</h3>
+          <p data-i18n="s2_d">图片先于视频：已完成 14 条蓝杯品牌字同题实测，正启动 10 题 × 4 模型 × 3 次 = 120 张电商双盲基准，核查包装、Logo 与中文卖点。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">14 条实测 + 120 张试点</span>
+            <span class="sector-go" data-i18n="go_detail">看对比 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="sector-card" data-go-sector="web">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              03 · WEB & CODE
+            </span>
+            <span class="status-pill status-live" data-i18n="st_live">已实测</span>
+          </div>
+          <h3 data-i18n="s3_t">网站制作与代码</h3>
+          <p data-i18n="s3_d">12 款模型同题建站仅 5 份完整可交互、5 份零正文；52 题工程实测中 GPT-6.2 同单价下合格成本比 6.3 反低 12.34%。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">5/12 建站 · 52 题工程</span>
+            <span class="sector-go" data-i18n="go_detail">看盲选 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="sector-card" data-go-sector="data">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+              04 · DATA & BILLING
+            </span>
+            <span class="status-pill status-live" data-i18n="st_live">已实测</span>
+          </div>
+          <h3 data-i18n="s4_t">数据分析与对账</h3>
+          <p data-i18n="s4_d">实测抓出 Haiku 超过 100k 输入整单 5 倍跳档；本地预筛无关流水后成本直降 93.9%–95.8%，通过率从 29/37 升至 33/37。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">降本 95.8% · 16/16 复核</span>
+            <span class="sector-go" data-i18n="go_detail">看实测 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="sector-card" data-go-sector="ppt">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+              05 · PRESENTATIONS
+            </span>
+            <span class="status-pill status-plan" data-i18n="st_plan_ppt">红线已建 · 待实跑</span>
+          </div>
+          <h3 data-i18n="s5_t">演示文稿（PPT）</h3>
+          <p data-i18n="s5_d">区分「市场分析交付 PPT」与「视觉排版 PPT」，考核版式零溢出、图表数值一致与原生可编辑性；独立建题避开 NC 非商限制。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">4 条硬红线已定</span>
+            <span class="sector-go" data-i18n="go_rubric">看红线 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="sector-card" data-go-sector="research">
+          <div class="sector-top">
+            <span class="sector-num">
+              <span class="sector-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span>
+              06 · RESEARCH
+            </span>
+            <span class="status-pill status-plan" data-i18n="st_plan_res">踩坑实证 · 待实跑</span>
+          </div>
+          <h3 data-i18n="s6_t">市场调研与核价</h3>
+          <p data-i18n="s6_d">9 组内部调研实抓小模型把加速档报价当标准价（偏差 100%）。重点考核原始链接可溯源率、报价零幻觉率与开源许可核验。</p>
+          <div class="sector-foot">
+            <span class="sector-metric">696 候选源 · 偏差 100% 预警</span>
+            <span class="sector-go" data-i18n="go_rubric">看红线 →</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 六大板块深度实测 Tabs ================= -->
   <section class="section" id="labs">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="dot"></span><span data-i18n="labs_eyebrow">实测专题 · LAB REPORTS</span></p>
-        <h2 data-i18n="labs_title">四条实测线，全部带账单与废片</h2>
-        <p data-i18n="labs_sub">没有跑分想象空间：每条结论都对应可复现的题目、原始返回与实扣金额。</p>
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="labs_eyebrow">LAB REPORTS · 六大板块深度档案</span></p>
+        <h2 data-i18n="labs_title">按板块拆解原始产物、账单与验收红线</h2>
+        <p data-i18n="labs_sub">绝不把跑分想象当成交付结论：每一条已测记录都保留失败样本，未测板块公开准入红线。</p>
       </div>
 
-      <div class="tablist" role="tablist" data-i18n-aria="tablist_aria" aria-label="实测专题切换">
-        <button type="button" class="tab" role="tab" id="tab-video" aria-selected="true" data-panel="panel-video" data-i18n="tab_video">视频动作</button>
-        <button type="button" class="tab" role="tab" id="tab-text" aria-selected="false" data-panel="panel-text" tabindex="-1" data-i18n="tab_text">文本 52 题</button>
-        <button type="button" class="tab" role="tab" id="tab-tier" aria-selected="false" data-panel="panel-tier" tabindex="-1" data-i18n="tab_tier">100k 跳档</button>
-        <button type="button" class="tab" role="tab" id="tab-img" aria-selected="false" data-panel="panel-img" tabindex="-1" data-i18n="tab_img">商品广告图</button>
+      <div class="tablist" role="tablist" data-i18n-aria="tablist_aria" aria-label="六大实测板块切换">
+        <button type="button" class="tab" role="tab" id="tab-video" aria-selected="true" data-panel="panel-video" data-i18n="s1_short">01 宣传视频</button>
+        <button type="button" class="tab" role="tab" id="tab-image" aria-selected="false" data-panel="panel-image" tabindex="-1" data-i18n="s2_short">02 商品广告图</button>
+        <button type="button" class="tab" role="tab" id="tab-web" aria-selected="false" data-panel="panel-web" tabindex="-1" data-i18n="s3_short">03 网站与代码</button>
+        <button type="button" class="tab" role="tab" id="tab-data" aria-selected="false" data-panel="panel-data" tabindex="-1" data-i18n="s4_short">04 数据分析</button>
+        <button type="button" class="tab" role="tab" id="tab-ppt" aria-selected="false" data-panel="panel-ppt" tabindex="-1" data-i18n="s5_short">05 演示文稿 PPT</button>
+        <button type="button" class="tab" role="tab" id="tab-research" aria-selected="false" data-panel="panel-research" tabindex="-1" data-i18n="s6_short">06 市场调研</button>
       </div>
 
-      <!-- Tab 1 -->
+      <!-- Tab 1: 宣传视频 -->
       <div class="tabpanel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" tabindex="0">
-        <h3 class="panel-t" data-i18n="t1_title">视频动作实测 · 《旧爱重逢》</h3>
-        <p class="panel-s" data-i18n="t1_sub">同一提示词、同一硬性红线、同一 5 秒竖屏规格，三款模型各跑一次，原始返回全部保留。</p>
-
+        <h3 class="panel-t" data-i18n="t1_title">01 宣传视频 · 《旧爱重逢》三模型同题动作实测</h3>
+        <p class="panel-s" data-i18n="t1_sub">同一提示词、同一硬性红线「手抬向衣领但在碰到前停住」，三款模型各跑一次，原始视频与账单全部保留。</p>
         <div class="grid-3">
           <article class="card">
-            <div class="mc-head">
-              <h3>Seedance 2.5</h3>
-              <span class="tag tag-fail" data-i18n="verdict_fail">未通过</span>
-            </div>
+            <div class="mc-head"><h3>Seedance 2.5</h3><span class="tag tag-fail" data-i18n="verdict_fail">未通过</span></div>
             <dl class="spec">
               <div><dt data-i18n="spec_res">输出规格</dt><dd>720×1280</dd></div>
               <div><dt data-i18n="spec_dur">时长</dt><dd>5.04s</dd></div>
@@ -705,17 +874,10 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
               <div><dt data-i18n="spec_cost">单次实扣</dt><dd>$1.089</dd></div>
               <div><dt data-i18n="spec_hand">第三方手部评分</dt><dd>4.67 / 5</dd></div>
             </dl>
-            <p class="cause is-fail">
-              <span data-i18n="cause">失败归因</span>
-              <span data-i18n="why_seedance">手部动作不符硬性红线：抬手后未在衣领前停住。</span>
-            </p>
+            <p class="cause is-fail"><span data-i18n="cause">失败归因</span><span data-i18n="why_seedance">抬手后未在衣领前干净停住；高跑分不等于通过动作红线。</span></p>
           </article>
-
           <article class="card">
-            <div class="mc-head">
-              <h3>MAGI-2</h3>
-              <span class="tag tag-fail" data-i18n="verdict_fail">未通过</span>
-            </div>
+            <div class="mc-head"><h3>MAGI-2</h3><span class="tag tag-fail" data-i18n="verdict_fail">未通过</span></div>
             <dl class="spec">
               <div><dt data-i18n="spec_res">输出规格</dt><dd>1080×1920</dd></div>
               <div><dt data-i18n="spec_dur">时长</dt><dd>5.20s</dd></div>
@@ -723,17 +885,10 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
               <div><dt data-i18n="spec_time">实测耗时</dt><dd>367s</dd></div>
               <div><dt data-i18n="spec_cost">单次实扣</dt><dd>$0.400</dd></div>
             </dl>
-            <p class="cause is-fail">
-              <span data-i18n="cause">失败归因</span>
-              <span data-i18n="why_magi">手掌与衣领遮挡，无法确认是否悬停。</span>
-            </p>
+            <p class="cause is-fail"><span data-i18n="cause">失败归因</span><span data-i18n="why_magi">手掌与深色衣领构图重叠，无法确认悬停状态。</span></p>
           </article>
-
           <article class="card">
-            <div class="mc-head">
-              <h3>Kling 3.0</h3>
-              <span class="tag tag-fail" data-i18n="verdict_fail">未通过</span>
-            </div>
+            <div class="mc-head"><h3>Kling 3.0</h3><span class="tag tag-fail" data-i18n="verdict_fail">未通过</span></div>
             <dl class="spec">
               <div><dt data-i18n="spec_res">输出规格</dt><dd>720×1280</dd></div>
               <div><dt data-i18n="spec_dur">时长</dt><dd>5.04s</dd></div>
@@ -741,148 +896,216 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
               <div><dt data-i18n="spec_time">实测耗时</dt><dd>46s</dd></div>
               <div><dt data-i18n="spec_cost">单次实扣</dt><dd>$0.336</dd></div>
             </dl>
-            <p class="cause is-fail">
-              <span data-i18n="cause">失败归因</span>
-              <span data-i18n="why_kling">动作未达标。</span>
-            </p>
+            <p class="cause is-fail"><span data-i18n="cause">失败归因</span><span data-i18n="why_kling">速度最快但动作未达标，仍需重抽。</span></p>
+          </article>
+        </div>
+        <p class="note-line" data-i18n="t1_note">3 条 API 调用全部返回成功、实扣合计 $1.825，合格交付 0 条 → 先锁死上游首帧图，再进图生视频才是降废片关键。</p>
+      </div>
+
+      <!-- Tab 2: 商品广告图 -->
+      <div class="tabpanel" role="tabpanel" id="panel-image" aria-labelledby="tab-image" tabindex="0" hidden>
+        <h3 class="panel-t">
+          <span data-i18n="t2_img_title">02 商品广告图 · 蓝杯实测对比与 120 张电商试点</span>
+          <span class="badge-soon" data-i18n="t4_badge">首轮 120 张进行中</span>
+        </h3>
+        <p class="panel-s" data-i18n="t2_img_sub">图片先于视频：以下为同题「蓝色陶瓷杯印 RUNJURY 字样 + 两颗樱桃」真实 API 原始输出（已测 14 条路线精选），正扩至 10 题 × 4 模型 × 3 次双盲试点。</p>
+
+        <div class="grid-3">
+          <article class="gallery-card">
+            <img src="assets/media/mug-banana3.jpg" alt="Nano Banana 3 蓝杯实测图" loading="lazy">
+            <div class="gallery-body">
+              <strong>Nano Banana 3</strong>
+              <span>15.05s · 釉面樱桃倒影清晰 · 拼写零错</span>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/media/mug-sunburst.jpg" alt="GPT-Image 2.5 Sunburst 蓝杯实测图" loading="lazy">
+            <div class="gallery-body">
+              <strong>GPT-Image 2.5 Sunburst</strong>
+              <span>36.14s · 强对比斜影 · 字体锐利</span>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/media/mug-gem3pro.jpg" alt="Gemini 3 Pro Image 蓝杯实测图" loading="lazy">
+            <div class="gallery-body">
+              <strong>Gemini 3 Pro Image</strong>
+              <span>27.23s · 奶油棚光 · 倒影自然</span>
+            </div>
           </article>
         </div>
 
-        <p class="note-line" data-i18n="t1_note">3 条 API 调用全部成功、实扣合计 $1.825，合格交付 0 条。</p>
-      </div>
-
-      <!-- Tab 2 -->
-      <div class="tabpanel" role="tabpanel" id="panel-text" aria-labelledby="tab-text" tabindex="0" hidden>
-        <h3 class="panel-t" data-i18n="t2_title">文本工程 52 题同题对照</h3>
-        <p class="panel-s" data-i18n="t2_sub">同一官方单价 $8 / $40 每百万 Token，只换模型版本：GPT-6.2 Astra vs GPT-6.3 Astra。</p>
-
-        <div class="price-strip">
-          <div class="price-chip">
-            <span data-i18n="t2_price">官方单价</span>
-            <b data-i18n="t2_price_v">$8 / $40 每百万 Token（两者一致）</b>
+        <h4 class="sub-h" data-i18n="t4_plan_h">首轮 120 张电商商品广告图受控试点方案</h4>
+        <div class="rubric-grid">
+          <div class="rubric-cell">
+            <h4>MODELS</h4>
+            <strong data-i18n="t4_models">参测主力模型</strong>
+            <p data-i18n="t4_models_v">Nano Banana 3 · GPT-Image 2.6 Sunburst · 豆包 Seedream 5.5 · Qwen-Image 3.0 Pro（备选 FLUX.2 Pro）</p>
+          </div>
+          <div class="rubric-cell">
+            <h4>MATRIX</h4>
+            <strong data-i18n="t4_plan">最小试点矩阵</strong>
+            <p data-i18n="t4_plan_v">10 道自有授权商品题 × 4 模型 × 3 次 = 120 张（验证人工一致后再扩至每家 300 张，预留 25 道全新留出题）</p>
+          </div>
+          <div class="rubric-cell">
+            <h4>METRICS</h4>
+            <strong data-i18n="t4_criteria">三项硬指标</strong>
+            <p data-i18n="t4_criteria_v">人工双盲可用线（包装/Logo/中文卖点/规格不变形）+ 首张合格总耗时 + 每张合格图真实结算价（含全量废片）</p>
           </div>
         </div>
+        <p class="note-line" data-i18n="t4_note">订阅 0 点单样（如 Nano Banana 3 蓝杯 LUMI 竖版样）仅验证画面可行性，绝不混入 API 实扣与时延榜。</p>
+      </div>
 
+      <!-- Tab 3: 网站制作与代码 -->
+      <div class="tabpanel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" tabindex="0" hidden>
+        <h3 class="panel-t" data-i18n="t3_web_title">03 网站制作与代码 · 12 模型建站盲选 + 52 题工程对照</h3>
+        <p class="panel-s" data-i18n="t3_web_sub">同一份中文首页需求派给 12 款旗舰模型：仅 5 款交出完整可交互页面，2 款截断，5 款扣费却零正文交付；同期 52 道代码工程题实测证明同价下旧版反胜新版。</p>
+
+        <h4 class="sub-h" data-i18n="web_gal_h">12 模型同题建站实测：完整交付的 5 份真页面</h4>
+        <div class="grid-5">
+          <article class="gallery-card is-web">
+            <img src="assets/media/web-gpt63.webp" alt="GPT-6.3 Astra 建站盲测原稿" loading="lazy">
+            <div class="gallery-body"><strong>GPT-6.3 Astra</strong><span>A 稿 · 橙色计算器小票</span></div>
+          </article>
+          <article class="gallery-card is-web">
+            <img src="assets/media/web-carbon.webp" alt="Gemini 4 Carbon High 建站盲测原稿" loading="lazy">
+            <div class="gallery-body"><strong>Gemini 4 Carbon</strong><span>B 稿 · 首屏条形对比</span></div>
+          </article>
+          <article class="gallery-card is-web">
+            <img src="assets/media/web-neon.webp" alt="Gemini 4 Neon High 建站盲测原稿" loading="lazy">
+            <div class="gallery-body"><strong>Gemini 4 Neon</strong><span>C 稿 · 多模块分析页</span></div>
+          </article>
+          <article class="gallery-card is-web">
+            <img src="assets/media/web-deepseek.webp" alt="DeepSeek V4 Pro 建站盲测原稿" loading="lazy">
+            <div class="gallery-body"><strong>DeepSeek V4 Pro</strong><span>D 稿 · 深色速览卡片</span></div>
+          </article>
+          <article class="gallery-card is-web">
+            <img src="assets/media/web-kimi.webp" alt="Kimi K3.1 Pro 建站盲测原稿" loading="lazy">
+            <div class="gallery-body"><strong>Kimi K3.1 Pro</strong><span>E 稿 · 黑底荧光风</span></div>
+          </article>
+        </div>
+
+        <h4 class="sub-h" data-i18n="t2_title">52 道文本与代码工程同题对照（官方单价均为 $8 / $40 每百万 Token）</h4>
         <div class="cmp">
           <div class="metric">
-            <div class="metric-head">
-              <span data-i18n="t2_m1">通过题数</span>
-              <strong data-i18n="t2_m1v">GPT-6.2 Astra 50 / 52（96.15%） · GPT-6.3 Astra 44 / 52（84.62%）</strong>
-            </div>
+            <div class="metric-head"><span data-i18n="t2_m1">通过题数</span><strong>GPT-6.2 Astra 50 / 52（96.15%） · GPT-6.3 Astra 44 / 52（84.62%）</strong></div>
             <div class="bars">
               <div class="bar-line"><span class="bl">GPT-6.2</span><div class="bar"><i class="is-win" style="width:96.15%"></i></div><span class="bv">96.15%</span></div>
               <div class="bar-line"><span class="bl">GPT-6.3</span><div class="bar"><i style="width:84.62%"></i></div><span class="bv">84.62%</span></div>
             </div>
           </div>
-
           <div class="metric">
-            <div class="metric-head">
-              <span data-i18n="t2_m2">平均耗时</span>
-              <strong data-i18n="t2_m2v">GPT-6.2 Astra 15.09s · GPT-6.3 Astra 21.41s（快 29.5%）</strong>
-            </div>
+            <div class="metric-head"><span data-i18n="t2_m2">平均耗时</span><strong>GPT-6.2 Astra 15.09s · GPT-6.3 Astra 21.41s（快 29.5%）</strong></div>
             <div class="bars">
               <div class="bar-line"><span class="bl">GPT-6.2</span><div class="bar"><i class="is-win" style="width:70.5%"></i></div><span class="bv">15.09s</span></div>
               <div class="bar-line"><span class="bl">GPT-6.3</span><div class="bar"><i style="width:100%"></i></div><span class="bv">21.41s</span></div>
             </div>
           </div>
-
           <div class="metric">
-            <div class="metric-head">
-              <span data-i18n="t2_m3">输出 Token</span>
-              <strong data-i18n="t2_m3v">GPT-6.3 Astra 比 GPT-6.2 Astra 多 56%</strong>
-            </div>
-            <div class="bars">
-              <div class="bar-line"><span class="bl">GPT-6.2</span><div class="bar"><i class="is-win" style="width:64%"></i></div><span class="bv" data-i18n="t2_base">基准</span></div>
-              <div class="bar-line"><span class="bl">GPT-6.3</span><div class="bar"><i style="width:100%"></i></div><span class="bv">+56%</span></div>
-            </div>
-          </div>
-
-          <div class="metric">
-            <div class="metric-head">
-              <span data-i18n="t2_m4">每份合格成本</span>
-              <strong data-i18n="t2_m4v">GPT-6.2 Astra 低 12.34%</strong>
-            </div>
+            <div class="metric-head"><span data-i18n="t2_m4">每份合格成本</span><strong>GPT-6.2 Astra 低 12.34%（输出少 56%）</strong></div>
             <div class="bars">
               <div class="bar-line"><span class="bl">GPT-6.2</span><div class="bar"><i class="is-win" style="width:87.66%"></i></div><span class="bv">-12.34%</span></div>
-              <div class="bar-line"><span class="bl">GPT-6.3</span><div class="bar"><i style="width:100%"></i></div><span class="bv" data-i18n="t2_base">基准</span></div>
+              <div class="bar-line"><span class="bl">GPT-6.3</span><div class="bar"><i style="width:100%"></i></div><span class="bv">基准</span></div>
             </div>
           </div>
         </div>
-
-        <p class="note-line" data-i18n="t2_conclusion">同价不同交付：账面单价一致，但 GPT-6.2 Astra 通过率更高、更快、每份合格成本更低。</p>
+        <p class="note-line" data-i18n="t2_conclusion">当前 RunJury 官网本身即由 Claude Opus 5.5 视觉定调 + 工程验收落地：长思考模型做主美极强，但仍需防输出截断与工程闭环兜底。</p>
       </div>
 
-      <!-- Tab 3 -->
-      <div class="tabpanel" role="tabpanel" id="panel-tier" aria-labelledby="tab-tier" tabindex="0" hidden>
-        <h3 class="panel-t" data-i18n="t3_title">100k 长上下文 5 倍跨档暗坑</h3>
-        <p class="panel-s" data-i18n="t3_sub">Claude Haiku 5.5 官方价：10 万输入以内 $0.10 / $0.50；一旦超过 10 万，整单跳到 $0.50 / $2.50（5×）。</p>
+      <!-- Tab 4: 数据分析与对账 -->
+      <div class="tabpanel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+        <h3 class="panel-t" data-i18n="t3_title">04 数据分析与对账 · 100k 5× 跨档实测与四轮多模型复核</h3>
+        <p class="panel-s" data-i18n="t3_sub">Claude Haiku 5.5 官方 10 万输入以内 $0.10 / $0.50，一旦超过 10 万整单暴涨 5 倍至 $0.50 / $2.50；四轮 SQL / 长表 / 代码复核亦证伪「低价双人一致即正确」。</p>
 
         <div class="price-strip">
-          <div class="price-chip">
-            <span data-i18n="t3_price_before">≤ 100k 输入档位</span>
-            <b data-i18n="t3_price_before_v">$0.10 / $0.50 每百万 Token</b>
-          </div>
-          <div class="price-chip is-alert">
-            <span data-i18n="t3_price_after">> 100k 输入档位（整单 5×）</span>
-            <b data-i18n="t3_price_after_v">$0.50 / $2.50 每百万 Token</b>
-          </div>
+          <div class="price-chip"><span>≤ 100k 输入档位</span><b>$0.10 / $0.50 每百万 Token</b></div>
+          <div class="price-chip is-alert"><span>> 100k 输入档位（整单 5×）</span><b>$0.50 / $2.50 每百万 Token</b></div>
         </div>
 
         <div class="two-col">
           <article class="tier-card is-alert">
-            <h3 data-i18n="t3_before_t">直接提交</h3>
+            <h3>直接提交全量流水</h3>
             <p class="big">113,968</p>
-            <p data-i18n="t3_before_v">输入 Token · 触发 5× 跨档</p>
-            <hr class="rc-rule">
-            <p data-i18n="t3_before_p">通过 29 / 37</p>
+            <p>输入 Token · 触发 5× 跨档 · 通过 29 / 37</p>
           </article>
           <article class="tier-card">
-            <h3 data-i18n="t3_after_t">本地预筛后</h3>
+            <h3>本地预筛目标记录后提交</h3>
             <p class="big">509</p>
-            <p data-i18n="t3_after_v">输入 Token · 不跨档</p>
-            <hr class="rc-rule">
-            <p data-i18n="t3_after_p">通过 33 / 37</p>
+            <p>输入 Token · 保持基础档 · 通过升至 33 / 37</p>
           </article>
         </div>
-
-        <p><span class="drop-badge" data-i18n="t3_drop">总成本直降 93.9%–95.8%</span></p>
-        <p class="note-line" data-i18n="t3_note">预算爆炸通常不来自单价，而来自跨档计价与废片重跑。</p>
+        <p><span class="drop-badge">实测总成本直降 93.9%–95.8% · 准确率反升</span></p>
+        <p class="note-line">另在 4 轮 48 次多模型协作复测中，Gemini 4 Neon 达 16/16（100%），GPT-6.2 Astra 为 13/16，Haiku 为 12/16；且出现两款模型同时漏掉第 5 行加减符号却给出一致错账，证明财务核算必须叠加本地程序复算。</p>
       </div>
 
-      <!-- Tab 4 -->
-      <div class="tabpanel" role="tabpanel" id="panel-img" aria-labelledby="tab-img" tabindex="0" hidden>
+      <!-- Tab 5: 演示文稿 PPT -->
+      <div class="tabpanel" role="tabpanel" id="panel-ppt" aria-labelledby="tab-ppt" tabindex="0" hidden>
         <h3 class="panel-t">
-          <span data-i18n="t4_title">商品广告图首轮试点</span>
-          <span class="badge-soon" data-i18n="t4_badge">即将发布 120 张</span>
+          <span data-i18n="t5_title">05 演示文稿（PPT）· 验收红线与独立题库标准</span>
+          <span class="badge-soon" data-i18n="st_plan_ppt">红线已建 · 待实跑</span>
         </h3>
-        <p class="panel-s" data-i18n="t4_sub">图片先于视频：先验证包装、Logo、中文卖点与规格是否过线，再决定是否进入视频生成。</p>
+        <p class="panel-s" data-i18n="t5_sub">公开诚实说明：该板块尚未完成全量受控实跑，因此暂不发布模型排名。第三方开放基准（如 PresentBench）多为 CC BY-NC 非商用许可，RunJury 正独立构建可商用企业汇报试题。</p>
 
-        <figure class="figure">
-          <img src="assets/media/img_text-01.jpg" alt="Nano Banana 3 商品广告图实测样本：蓝杯 LUMI 字样与手柄朝向" loading="lazy">
-          <figcaption data-i18n="t4_figcap">首张实测样本 · Nano Banana 3：蓝杯 LUMI 字样与手柄朝向实检通过。</figcaption>
-        </figure>
-
-        <div class="t4-grid">
-          <div class="t4-cell">
-            <h3 data-i18n="t4_models">参测模型</h3>
-            <p data-i18n="t4_models_v">Nano Banana 3 · GPT-Image 2.6 Sunburst · 豆包 Seedream 5.5 · Qwen-Image 3.0 Pro（备选 FLUX.2 Pro）</p>
+        <div class="rubric-grid">
+          <div class="rubric-cell">
+            <h4>REDLINE 01</h4>
+            <strong>任务拆分：分析 vs 排版</strong>
+            <p>严格区分「从原始数据做市场分析并交付 PPT」与「给定定稿文案做视觉设计 PPT」，避免把研究失误和排版失误混为一谈。</p>
           </div>
-          <div class="t4-cell">
-            <h3 data-i18n="t4_plan">试点规模</h3>
-            <p data-i18n="t4_plan_v">10 题 × 4 模型 × 3 次 = 120 张</p>
+          <div class="rubric-cell">
+            <h4>REDLINE 02</h4>
+            <strong>版式零溢出与字号可读</strong>
+            <p>每页按 16:9 实际渲染成图验收：文字出框、图表叠字、底部大面积空档或正文小于 14pt 一票否决。</p>
           </div>
-          <div class="t4-cell">
-            <h3 data-i18n="t4_criteria">双盲验收标准</h3>
-            <p data-i18n="t4_criteria_v">包装 / Logo / 中文卖点 / 规格过线 + 首张合格耗时 + 每张合格实付价</p>
+          <div class="rubric-cell">
+            <h4>REDLINE 03</h4>
+            <strong>图表数值 100% 溯源</strong>
+            <p>PPT 内所有表格数字与柱状/折线图必须与输入 CSV/文档严格一致，禁止模型美化编造百分比。</p>
+          </div>
+          <div class="rubric-cell">
+            <h4>REDLINE 04</h4>
+            <strong>原生可编辑交付</strong>
+            <p>优先核验导出 `.pptx` 在 PowerPoint / Keynote 中的原生文本与矢量图表可二次修改度，而非死图拼贴。</p>
           </div>
         </div>
+        <p class="note-line">在凑齐每路线 ≥ 5 道独立商用汇报题与人工双盲验收前，远程 MCP 对 PPT 选型请求将诚实返回 abstain。</p>
+      </div>
 
-        <p class="note-line" data-i18n="t4_note">首张样本只证明「可过线」，120 张的合格率与每张合格实付价在发布时同步公开。</p>
+      <!-- Tab 6: 市场调研与核价 -->
+      <div class="tabpanel" role="tabpanel" id="panel-research" aria-labelledby="tab-research" tabindex="0" hidden>
+        <h3 class="panel-t">
+          <span data-i18n="t6_title">06 市场调研与核价 · 真实踩坑样本与核验红线</span>
+          <span class="badge-soon" data-i18n="st_plan_res">踩坑实证 · 待实跑</span>
+        </h3>
+        <p class="panel-s" data-i18n="t6_sub">RunJury 内部已完成 9 组全球调研（登记 696 个去重候选来源），抽查直接暴露出“调研报告绝不能未经核验直接入库”的硬教训。</p>
+
+        <div class="price-strip">
+          <div class="price-chip is-alert"><span>真实踩坑 · 加速档误当标准价</span><b>偏差 100%（$16/$80 误标为 $8/$40）</b></div>
+          <div class="price-chip"><span>内部调研候选来源池</span><b>696 个去重 URL（全标待核查）</b></div>
+        </div>
+
+        <div class="rubric-grid">
+          <div class="rubric-cell">
+            <h4>AUDIT 01</h4>
+            <strong>原始来源可溯源率</strong>
+            <p>每个数字、发布日期与价格必须附带可打开的官方一手链接，剔除二手博客转述与截断失效 URL。</p>
+          </div>
+          <div class="rubric-cell">
+            <h4>AUDIT 02</h4>
+            <strong>报价与规格零幻觉</strong>
+            <p>标准价、加速档、批处理折扣、阶梯跨档与订阅额度必须硬拆分，禁止拿促销价或加速价充当常规成本。</p>
+          </div>
+          <div class="rubric-cell">
+            <h4>AUDIT 03</h4>
+            <strong>许可证与商用合规拦截</strong>
+            <p>每份外部数据集必须明确核对 SPDX 许可（CC BY 4.0 vs CC BY-NC），物理拦截非商用数据进入商用推荐库。</p>
+          </div>
+        </div>
+        <p class="note-line">该板块将结合「大模型品牌偏差盲测」（匿名 / 实名 / 互换品牌名三组对照）作为首篇公开实证评测发布。</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= ECAR 计算器 ================= -->
+  <!-- ================= ECAR 热敏小票计算器 ================= -->
   <section class="section" id="calc">
     <div class="wrap">
       <div class="sec-head">
@@ -896,34 +1119,23 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
           <div class="preset-row">
             <span class="task-chip" data-i18n="preset_label" style="align-self:center">真实场景一键代入</span>
             <button type="button" class="chip" data-preset="video" data-i18n="preset1">视频抽卡场景</button>
+            <button type="button" class="chip" data-preset="image" data-i18n="preset_img">商品图重做</button>
             <button type="button" class="chip" data-preset="text" data-i18n="preset2">文本工程返工</button>
             <button type="button" class="chip" data-preset="tier" data-i18n="preset3">100k 跨档测试</button>
           </div>
 
           <div class="field">
-            <div class="field-top">
-              <label for="f-price" data-i18n="f_price">单次账面价（$）</label>
-              <output class="field-val" id="v-price" for="f-price">0.336</output>
-            </div>
-            <input type="range" id="f-price" min="0.05" max="2" step="0.001" value="0.336">
+            <div class="field-top"><label for="f-price" data-i18n="f_price">单次账面价（$）</label><output class="field-val" id="v-price" for="f-price">$0.336</output></div>
+            <input type="range" id="f-price" min="0.02" max="2" step="0.002" value="0.336">
           </div>
-
           <div class="field">
-            <div class="field-top">
-              <label for="f-pass" data-i18n="f_pass">真实合格率</label>
-              <output class="field-val" id="v-pass" for="f-pass">10%</output>
-            </div>
-            <input type="range" id="f-pass" min="10" max="100" step="1" value="10">
+            <div class="field-top"><label for="f-pass" data-i18n="f_pass">真实合格率</label><output class="field-val" id="v-pass" for="f-pass">25%</output></div>
+            <input type="range" id="f-pass" min="10" max="100" step="1" value="25">
           </div>
-
           <div class="field">
-            <div class="field-top">
-              <label for="f-tokens" data-i18n="f_tokens">输入 Token</label>
-              <output class="field-val" id="v-tokens" for="f-tokens">10,000</output>
-            </div>
+            <div class="field-top"><label for="f-tokens" data-i18n="f_tokens">输入 Token</label><output class="field-val" id="v-tokens" for="f-tokens">10,000</output></div>
             <input type="range" id="f-tokens" min="10000" max="160000" step="1000" value="10000">
           </div>
-
           <div class="field">
             <label class="switch-row" for="f-tier">
               <input type="checkbox" id="f-tier">
@@ -936,33 +1148,26 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
           <div class="receipt" aria-live="polite">
             <div class="rc-head">
               <p class="rc-title" data-i18n="rcpt_title">RUNJURY · ECAR 小票</p>
-              <p class="rc-meta" data-i18n="rcpt_meta">REAL COST PER ACCEPTED RESULT</p>
+              <p class="rc-meta">REAL COST PER ACCEPTED RESULT</p>
             </div>
-
             <div class="rc-row"><span data-i18n="rc_line_price">账面单次价</span><b id="rc-price">$0.336</b></div>
             <div class="rc-row"><span data-i18n="rc_line_mult">跨档倍率</span><b id="rc-mult">×1</b></div>
             <div class="rc-row"><span data-i18n="rc_line_tokens">输入 Token</span><b id="rc-tokens">10,000</b></div>
-            <div class="rc-row"><span data-i18n="rc_line_pass">合格率</span><b id="rc-pass">10%</b></div>
-
+            <div class="rc-row"><span data-i18n="rc_line_pass">合格率</span><b id="rc-pass">25%</b></div>
             <hr class="rc-rule">
-
             <div class="rc-big">
               <span data-i18n="rc_line_ecar">每份合格成品期望成本 (ECAR)</span>
-              <b id="rc-ecar">$3.36</b>
+              <b id="rc-ecar">$1.344</b>
             </div>
-
             <hr class="rc-rule">
-
-            <div class="rc-row is-accent"><span data-i18n="rc_line_n90">需预留抽卡次数 (N90)</span><b id="rc-n90">22</b></div>
-            <div class="rc-row is-accent"><span data-i18n="rc_line_b90">90% 置信度封顶预算 (B90)</span><b id="rc-b90">$7.39</b></div>
-            <div class="rc-row"><span data-i18n="rc_line_total">按 N90 预留的总支出</span><b id="rc-total">$7.39</b></div>
-
+            <div class="rc-row is-accent"><span data-i18n="rc_line_n90">需预留抽卡次数 (N90)</span><b id="rc-n90">9</b></div>
+            <div class="rc-row is-accent"><span data-i18n="rc_line_b90">90% 置信度封顶预算 (B90)</span><b id="rc-b90">$3.024</b></div>
             <p class="rc-foot" data-i18n="rcpt_foot">*** 小票仅供预算决策，不代表任何厂商报价 ***</p>
           </div>
 
           <div class="alert" id="tier-alert" hidden>
             <h4 data-i18n="alert_title">跨档警报：输入已超过 100,000 Token</h4>
-            <p id="alert-mode" data-i18n="alert_body">当前口径：整单单价 ×5。对比——本地筛选前按 5× 计价；筛选后压到 10 万以内，单次成本回落至五分之一。</p>
+            <p id="alert-mode"></p>
             <div class="alert-cmp">
               <span data-i18n="alert_before">本地筛选前（跨档 5×）</span>
               <span id="alert-before-v">—</span>
@@ -976,30 +1181,41 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     </div>
   </section>
 
-  <!-- ================= 证据表 ================= -->
+  <!-- ================= 六大板块证据表 ================= -->
   <section class="section" id="evidence">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="dot"></span><span data-i18n="tbl_eyebrow">EVIDENCE TABLE</span></p>
+        <p class="eyebrow"><span class="dot"></span><span>EVIDENCE TABLE · 全板块实证账本</span></p>
         <h2 data-i18n="tbl_title">实测与同规格证据表</h2>
-        <p data-i18n="tbl_sub">RunJury 实验室实测与第三方开放快照（CC BY 4.0）分开标注；可排序、可筛选，绝不混淆。</p>
+        <p data-i18n="tbl_sub">支持按板块与来源双维筛选；RunJury 实验室实测与第三方 CC BY 4.0 快照严格分离，绝不混排。</p>
       </div>
 
-      <div class="filters" role="group">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filter_all">全部</button>
-        <button type="button" class="chip" data-filter="lab" aria-pressed="false" data-i18n="filter_lab">RunJury 实验室实测</button>
-        <button type="button" class="chip" data-filter="snap" aria-pressed="false" data-i18n="filter_snap">第三方 CC BY 4.0 快照</button>
+      <div class="filter-bar">
+        <div class="filters" role="group" aria-label="按板块筛选">
+          <button type="button" class="chip" data-sec-filter="all" aria-pressed="true" data-i18n="f_all_sec">全部板块</button>
+          <button type="button" class="chip" data-sec-filter="video" aria-pressed="false">视频</button>
+          <button type="button" class="chip" data-sec-filter="image" aria-pressed="false">商品图</button>
+          <button type="button" class="chip" data-sec-filter="web" aria-pressed="false">网站代码</button>
+          <button type="button" class="chip" data-sec-filter="data" aria-pressed="false">数据分析</button>
+          <button type="button" class="chip" data-sec-filter="research" aria-pressed="false">调研核价</button>
+        </div>
+        <div class="filters" role="group" aria-label="按来源筛选">
+          <button type="button" class="chip" data-src-filter="all" aria-pressed="true" data-i18n="filter_all">全部来源</button>
+          <button type="button" class="chip" data-src-filter="lab" aria-pressed="false" data-i18n="filter_lab">RunJury 实验室实测</button>
+          <button type="button" class="chip" data-src-filter="snap" aria-pressed="false" data-i18n="filter_snap">第三方 CC BY 4.0 快照</button>
+        </div>
       </div>
 
       <div tabindex="0" role="region" aria-labelledby="tbl-cap" class="table-wrapper">
         <table id="evidence-table">
-          <caption id="tbl-cap" data-i18n="tbl_caption">RunJury 实测与第三方开放快照（CC BY 4.0）对照表，共 10 条脱敏记录</caption>
+          <caption id="tbl-cap" data-i18n="tbl_caption">RunJury 跨板块实测与第三方开放快照（CC BY 4.0）对照表，共 12 条脱敏记录</caption>
           <thead>
             <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="sector" data-i18n="col_sector">板块</button></th>
               <th scope="col" data-type="text"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="task" data-i18n="col_task">任务</button></th>
               <th scope="col" data-type="text"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="model" data-i18n="col_model">模型</button></th>
               <th scope="col" data-type="text"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="source" data-i18n="col_source">来源</button></th>
-              <th scope="col" data-type="number"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="cost" data-i18n="col_cost">单次实扣（$）</button></th>
+              <th scope="col" data-type="number"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="cost" data-i18n="col_cost">单次参考（$）</button></th>
               <th scope="col" data-type="number"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="pass" data-i18n="col_pass">合格率（%）</button></th>
               <th scope="col" data-type="number"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="time" data-i18n="col_time">耗时（s）</button></th>
               <th scope="col" data-type="text"><button type="button" commandfor="evidence-table" command="--sort" aria-description="Sortable" data-key="note" data-i18n="col_note">关键结论</button></th>
@@ -1016,59 +1232,56 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   <section class="section" id="mcp">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="dot"></span><span data-i18n="mcp_eyebrow">双产品边界</span></p>
-        <h2 data-i18n="mcp_title">主站做选型闭环，Audit 做本地核算</h2>
-        <p data-i18n="mcp_sub">不要求你换助手，也不要求你上传账单。</p>
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="mcp_eyebrow">TWO-PRODUCT BOUNDARY · 双产品边界</span></p>
+        <h2 data-i18n="mcp_title">主站覆盖六大板块选型闭环，Audit 做个人本地核算</h2>
+        <p data-i18n="mcp_sub">不要求你换助手，也不要求你上传私有聊天记录。</p>
       </div>
 
       <div class="flow">
         <div class="flow-step">
           <span class="num">01</span>
           <h3 data-i18n="flow_1_t">任务规格与预算</h3>
-          <p data-i18n="flow_1_d">写入硬性验收红线、预算上限与模态要求，生成统一 task_id。</p>
+          <p data-i18n="flow_1_d">传入所属板块、硬性验收红线与预算上限，签发统一 task_id。</p>
           <span class="task-chip">task_id · rj_9f3c</span>
         </div>
         <div class="flow-step">
           <span class="num">02</span>
           <h3 data-i18n="flow_2_t">RunJury 选型候选</h3>
-          <p data-i18n="flow_2_d">按同题实测的 ECAR 与通过率给出候选；证据不足时返回 abstain，而不是硬推荐。</p>
+          <p data-i18n="flow_2_d">按同题实测 ECAR 与通过率给出候选；如 PPT/调研证据未达标则返回 abstain。</p>
           <span class="task-chip">task_id · rj_9f3c</span>
         </div>
         <div class="flow-step">
           <span class="num">03</span>
           <h3 data-i18n="flow_3_t">已接入生成回执</h3>
-          <p data-i18n="flow_3_d">在 Codex / Gemini / Claude / DeepSeek 里直接接上候选并生成，回执绑定 task_id。</p>
+          <p data-i18n="flow_3_d">在 Codex / Gemini / Claude / DeepSeek 内执行并绑定重抽回执，无需换工具。</p>
           <span class="task-chip">task_id · rj_9f3c</span>
         </div>
         <div class="flow-step">
           <span class="num">04</span>
           <h3 data-i18n="flow_4_t">人工采用验收</h3>
-          <p data-i18n="flow_4_d">按红线人工验收；合格才计入合格成本，废片照样留在账上。</p>
+          <p data-i18n="flow_4_d">按红线确认采用；合格才计入合格产出，废片留在总账中。</p>
           <span class="task-chip">task_id · rj_9f3c</span>
         </div>
       </div>
 
       <div class="product-grid">
         <article class="product-card">
-          <h3 data-i18n="card_free_t">基础查榜与成品盲测</h3>
-          <p data-i18n="card_free_b">永久免费。远程 MCP 面向 Codex / Gemini / Claude / DeepSeek 开放，以 task_id 串联选型推荐、生成回执与人工验收，不需要更换助手。</p>
+          <h3 data-i18n="card_free_t">基础查榜与三栖盲测</h3>
+          <p data-i18n="card_free_b">永久免费。远程 MCP 面向 Codex / Gemini / Claude / DeepSeek 开放，覆盖六大板块，证据不足诚实弃权。</p>
           <button type="button" class="btn btn-outline" data-open-dialog="mcp-dialog" data-i18n="btn_mcp">查看远程 MCP 协议</button>
         </article>
-
         <article class="product-card is-feature">
           <h3 data-i18n="card_team_t">高频批量生产团队 · ¥99/月（试价）</h3>
-          <p data-i18n="card_team_b">固定月费护栏：预算与重试熔断、跨档拦截、可对账报告。不卖 API Key 充值，也不按节省抽成。</p>
+          <p data-i18n="card_team_b">固定月费护栏：预算与重试熔断、100k 跨档拦截、批量质检与可对账成本报告。不卖 API Key 充值，也不按节省抽成。</p>
           <button type="button" class="btn btn-primary" data-open-dialog="mcp-dialog" data-i18n="btn_mcp">查看远程 MCP 协议</button>
         </article>
-
         <article class="product-card">
           <h3 data-i18n="card_audit_t">RunJury Audit · 独立本地工具</h3>
-          <p data-i18n="card_audit_b">100% 本地离线核算个人 AI 账单与减少返工，开源桌面 / 技能工具，绝不强制上传隐私。</p>
+          <p data-i18n="card_audit_b">100% 本地离线核算个人 AI 账单与减少返工的开源工具，不偷读普通网页聊天，绝不强制上传隐私。</p>
           <button type="button" class="btn btn-outline" data-open-dialog="audit-dialog" data-i18n="btn_audit">RunJury Audit 说明</button>
         </article>
       </div>
-
-      <p class="mcp-note" data-i18n="mcp_note">远程 MCP 与本地 Audit 是两件产品：一个负责选型闭环，一个负责本地核算。</p>
+      <p class="mcp-note" data-i18n="mcp_note">远程 MCP 与本地 Audit 是两件独立产品：一个负责六大板块选型闭环，一个负责本机个人账单诊断。</p>
     </div>
   </section>
 </main>
@@ -1083,61 +1296,54 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   </div>
 </footer>
 
-<!-- ================= 弹窗 1：远程 MCP 协议预览 ================= -->
+<!-- ================= 弹窗 1：远程 MCP 协议 ================= -->
 <dialog id="mcp-dialog" closedby="any" aria-labelledby="mcp-dialog-title">
   <div class="dlg-head">
     <h2 id="mcp-dialog-title" data-i18n="dlg_mcp_title">远程 MCP 协议预览</h2>
-    <button type="button" class="dlg-close" data-close-dialog data-i18n-aria="dlg_close" aria-label="关闭">×</button>
+    <button type="button" class="dlg-close" data-close-dialog aria-label="关闭">×</button>
   </div>
   <div class="dlg-body">
-    <p data-i18n="dlg_mcp_intro">一次调用完成：任务规格 → 选型候选 → 生成回执 → 人工验收，全程用同一个 task_id 串联。</p>
-
-    <h3 data-i18n="dlg_mcp_req">请求示例</h3>
+    <p data-i18n="dlg_mcp_intro">六大板块统一协议：任务规格 → 选型候选 → 生成回执 → 人工验收，全程用同一个 task_id 串联。</p>
+    <h3>REQUEST PAYLOAD</h3>
     <div class="code-block">
       <pre class="code" id="mcp-req"><code>{
   "tool": "runjury.recommend",
   "task_id": "rj_2026_12_17_9f3c",
+  "sector": "product_ads",
   "spec": {
-    "modality": "video",
-    "duration_s": 5,
-    "aspect": "9:16",
-    "acceptance": ["hand_stops_before_collar", "gaze_not_avoided"]
+    "modality": "t2i",
+    "aspect": "1:1",
+    "acceptance": ["exact_brand_text_RUNJURY", "natural_reflection", "no_packaging_warp"]
   },
-  "budget": { "currency": "USD", "cap_per_accepted": 1.5 },
+  "budget": { "currency": "USD", "cap_per_accepted": 0.15 },
   "require_receipt": true
 }</code></pre>
       <button type="button" class="copy-btn" data-copy="mcp-req" data-i18n="dlg_copy">复制</button>
     </div>
-
-    <h3 data-i18n="dlg_mcp_res">响应示例</h3>
+    <h3>RESPONSE PAYLOAD</h3>
     <div class="code-block">
       <pre class="code" id="mcp-res"><code>{
   "task_id": "rj_2026_12_17_9f3c",
-  "status": "recommendation",
-  "candidates": [
-    {
-      "model": "kling-3.0",
-      "cost_per_run_usd": 0.336,
-      "observed_pass_rate": 0.0,
-      "ecar_usd": null
-    }
-  ],
+  "sector": "product_ads",
   "abstain": true,
-  "abstain_reason": "insufficient_evidence_for_acceptance",
-  "next": "run_blind_acceptance"
+  "abstain_reason": "pilot_120_in_progress_below_5_independent_tasks",
+  "preliminary_clues": [
+    { "model": "nano-banana-3", "latency_s": 15.05, "status": "single_prompt_passed" },
+    { "model": "gpt-image-2.5-sunburst", "latency_s": 36.14, "status": "single_prompt_passed" }
+  ],
+  "next": "await_controlled_120_pilot_or_run_blind_check"
 }</code></pre>
       <button type="button" class="copy-btn" data-copy="mcp-res" data-i18n="dlg_copy">复制</button>
     </div>
-
-    <p data-i18n="dlg_mcp_abstain">当同题证据不足以支撑任何候选时，协议返回 abstain: true 与 abstain_reason，并引导先跑成品盲测，而不是编造推荐。</p>
+    <p data-i18n="dlg_mcp_abstain">当同题受控证据不足（如单路线未满 5 题独立样本）时，协议诚实返回 abstain: true，绝不伪造“全场景第一”。</p>
   </div>
 </dialog>
 
 <!-- ================= 弹窗 2：RunJury Audit ================= -->
 <dialog id="audit-dialog" closedby="any" aria-labelledby="audit-dialog-title">
   <div class="dlg-head">
-    <h2 id="audit-dialog-title" data-i18n="dlg_audit_title">RunJury Audit · 本地离线工具</h2>
-    <button type="button" class="dlg-close" data-close-dialog data-i18n-aria="dlg_close" aria-label="关闭">×</button>
+    <h2 id="audit-dialog-title" data-i18n="dlg_audit_title">RunJury Audit · 独立本地离线工具</h2>
+    <button type="button" class="dlg-close" data-close-dialog aria-label="关闭">×</button>
   </div>
   <div class="dlg-body">
     <p data-i18n="dlg_audit_p1">RunJury Audit 是独立于主站的开源本地工具：把个人 AI 账单、调用日志与验收记录放在你自己的电脑上离线核算，算出每份合格结果的真实成本与返工占比。</p>
@@ -1145,10 +1351,10 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
       <span>GitHub</span>
       <a href="https://github.com/mikaozhao-dot/runjury-audit" target="_blank" rel="noopener noreferrer">https://github.com/mikaozhao-dot/runjury-audit</a>
     </div>
-    <h3 data-i18n="dlg_audit_privacy_h">隐私与本地边界</h3>
-    <p data-i18n="dlg_audit_p2">100% 本地离线可运行；不读取普通网页聊天原文、不强制开启上传、不预置任何模型厂商推广。只有当你主动预览脱敏分组计数并明确确认时，才会分享匿名汇总。</p>
-    <h3 data-i18n="dlg_audit_method_h">评测方法论口径</h3>
-    <p data-i18n="dlg_audit_p3">所有 RunJury 实验室实测均保留失败尝试与全链路实扣，零合格样本绝不强行给出合格单价；第三方开放快照严格注明 CC BY 4.0 来源，绝不与实验室受控数据混排。</p>
+    <h3>PRIVACY &amp; LOCAL BOUNDARY</h3>
+    <p data-i18n="dlg_audit_p2">100% 本地离线可运行；不读取普通网页聊天原文、不强制开启上传、不预置任何厂商推广。只有当你主动预览脱敏分组计数并明确确认时，才会分享匿名汇总。</p>
+    <h3>METHODOLOGY GUARDRAILS</h3>
+    <p data-i18n="dlg_audit_p3">RunJury 实验室实测保留全部失败尝试与全链路实扣，零合格样本绝不强行给出合格单价；第三方开放快照严格注明 CC BY 4.0 来源，绝不混入受控榜单。</p>
   </div>
 </dialog>
 
@@ -1159,558 +1365,145 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   /* ==================== 1. 双语词典 ==================== */
   const I18N = {
     zh: {
-      brand_aria: 'RunJury 首页',
-      nav_aria: '主导航',
-      nav_blind: '成品盲测',
-      nav_labs: '实测专题',
-      nav_calc: '合格成本算盘',
-      nav_mcp: '远程 MCP',
-      lang_btn: 'EN',
-      lang_aria: '切换到英文',
-      audit_btn: 'RunJury Audit 本地工具',
-      hero_eyebrow: 'RUNJURY LAB · 真实交付实证',
+      brand_aria: 'RunJury 首页', nav_aria: '主导航',
+      nav_blind: '三栖盲测', nav_sectors: '六大板块', nav_labs: '实测专题', nav_calc: '合格成本算盘', nav_mcp: '远程 MCP',
+      lang_btn: 'EN', lang_aria: '切换到英文', audit_btn: 'RunJury Audit 本地工具',
+      hero_eyebrow: 'RUNJURY LAB · 六大场景真实交付评测',
       hero_h1: '先看成品，<br>再选<em>模型</em>。',
-      hero_sub: '同题、同标准、保留废片：看清谁能一次做对，做对一次要花多少钱。',
-      pill_video: '视频动作',
-      pill_text: '文本 52 题',
-      pill_tier: '100k 跳档',
-      pill_img: '商品广告图试点',
-      cta_blind: '进入盲测',
-      cta_mcp: '查看远程 MCP 协议',
-      meta_1: '同题三模型实扣合计',
-      meta_2: '合格交付（《旧爱重逢》）',
-      meta_3: '预筛后成本直降',
-      th_kicker: '盲测剧场 · 同题同规格原始返回',
-      th_title: '《旧爱重逢》5 秒竖屏剧情试镜',
-      redline_tag: '硬性验收红线',
-      redline_text: '她的手抬向衣领，但在碰到前停住、视线不回避。',
-      slot_a: '候选 A',
-      slot_b: '候选 B',
-      ctrl_play: '▶ 同步播放',
-      ctrl_pause: '❚❚ 同步暂停',
-      ctrl_restart: '↺ 重头复位',
-      ctrl_slow: '0.5× 慢放查手部',
-      ctrl_switch: '换一组配对',
-      judge_hint: '先看再选：只按红线判断。任意选择后立即揭晓真实模型、实扣与结论。',
-      judge_a: '选 A',
-      judge_b: '选 B',
-      judge_none: '都不可用（均废片）',
-      judge_reveal: '直接揭晓',
-      th_note: '两条视频均为同题、同规格、未经剪辑的原始 API 返回（完整保留竖屏画幅不裁切）。',
-      labs_eyebrow: '实测专题 · LAB REPORTS',
-      labs_title: '四条实测线，全部带账单与废片',
-      labs_sub: '没有跑分想象空间：每条结论都对应可复现的题目、原始返回与实扣金额。',
-      tablist_aria: '实测专题切换',
-      tab_video: '视频动作',
-      tab_text: '文本 52 题',
-      tab_tier: '100k 跳档',
-      tab_img: '商品广告图',
-      t1_title: '视频动作实测 · 《旧爱重逢》',
-      t1_sub: '同一提示词、同一硬性红线、同为 5 秒竖屏剧情试镜，三款模型各跑一次，原始返回全部保留。',
-      verdict_fail: '未通过',
-      spec_res: '输出规格',
-      spec_dur: '时长',
-      spec_audio: '音轨',
-      spec_audio_yes: '含原生音轨',
-      spec_audio_no: '无音轨',
-      spec_time: '实测耗时',
-      spec_cost: '单次实扣',
-      spec_hand: '第三方手部评分',
-      cause: '失败归因',
-      why_seedance: '手部动作不符硬性红线：抬手后未在衣领前停住。',
-      why_magi: '手掌与衣领遮挡，无法确认是否悬停。',
-      why_kling: '动作未达标。',
-      t1_note: '3 条 API 调用全部返回成功、实扣合计 $1.825，合格交付 0 条 → 每份合格成本无法封顶。',
-      t2_title: '文本工程 52 题同题对照',
-      t2_sub: '同一官方单价 $8 / $40 每百万 Token，只换模型版本：GPT-6.2 Astra vs GPT-6.3 Astra。',
-      t2_price: '官方单价',
-      t2_price_v: '$8 / $40 每百万 Token（两者一致）',
-      t2_m1: '通过题数',
-      t2_m1v: 'GPT-6.2 Astra 50 / 52（96.15%） · GPT-6.3 Astra 44 / 52（84.62%）',
-      t2_m2: '平均耗时',
-      t2_m2v: 'GPT-6.2 Astra 15.09s · GPT-6.3 Astra 21.41s（快 29.5%）',
-      t2_m3: '输出 Token',
-      t2_m3v: 'GPT-6.3 Astra 比 GPT-6.2 Astra 多 56%',
-      t2_m4: '每份合格成本',
-      t2_m4v: 'GPT-6.2 Astra 低 12.34%',
-      t2_base: '基准',
-      t2_conclusion: '同价不同交付：账面单价一致，但 GPT-6.2 Astra 通过率更高、更快、每份合格成本更低。',
-      t3_title: '100k 长上下文 5 倍跨档暗坑',
-      t3_sub: 'Claude Haiku 5.5 官方价：10 万输入以内 $0.10 / $0.50；一旦超过 10 万，整单跳到 $0.50 / $2.50（5×）。',
-      t3_price_before: '≤ 100k 输入档位',
-      t3_price_before_v: '$0.10 / $0.50 每百万 Token',
-      t3_price_after: '> 100k 输入档位（整单 5×）',
-      t3_price_after_v: '$0.50 / $2.50 每百万 Token',
-      t3_before_t: '直接提交',
-      t3_before_v: '输入 Token · 触发 5× 跨档',
-      t3_before_p: '通过 29 / 37',
-      t3_after_t: '本地预筛后',
-      t3_after_v: '输入 Token · 不跨档',
-      t3_after_p: '通过 33 / 37',
-      t3_drop: '总成本直降 93.9%–95.8%',
-      t3_note: '预算爆炸通常不来自单价，而来自跨档计价与废片重跑。',
-      t4_title: '商品广告图首轮试点',
-      t4_badge: '即将发布 120 张',
-      t4_sub: '图片先于视频：先验证包装、Logo、中文卖点与规格是否过线，再决定是否进入视频生成。',
-      t4_figcap: '首张实测样本 · Nano Banana 3：蓝杯 LUMI 字样与手柄朝向实检通过。',
-      t4_models: '参测模型',
-      t4_models_v: 'Nano Banana 3 · GPT-Image 2.6 Sunburst · 豆包 Seedream 5.5 · Qwen-Image 3.0 Pro（备选 FLUX.2 Pro）',
-      t4_plan: '试点规模',
-      t4_plan_v: '10 题 × 4 模型 × 3 次 = 120 张',
-      t4_criteria: '双盲验收标准',
-      t4_criteria_v: '包装 / Logo / 中文卖点 / 规格过线 + 首张合格耗时 + 每张合格实付价',
-      t4_note: '首张样本只证明「可过线」，120 张的合格率与每张合格实付价在发布时同步公开。',
-      calc_eyebrow: 'ECAR · 每份合格成品成本',
-      calc_title: '先算合格成本，再谈单价',
+      hero_sub: '覆盖视频、商品图、网站代码、数据分析、PPT 与市场调研——保留全部废片与账单，算清每份合格成品的真实成本。',
+      router_ph: '输入任务：电商主图 / 官网 / 账单 / 短片 / PPT…',
+      router_btn: '查实测',
+      s1_short: '01 宣传视频', s2_short: '02 商品广告图', s3_short: '03 网站与代码', s4_short: '04 数据分析', s5_short: '05 演示文稿 PPT', s6_short: '06 市场调研',
+      cta_sectors: '浏览六大板块', cta_mcp: '查看远程 MCP 协议',
+      meta_1: '核心生产力评测板块', meta_2: '已产出真账单实测证据', meta_3: '跨档预筛实测降本',
+      mode_video: '视频动作', mode_image: '商品广告图', mode_web: '网站设计',
+      redline_tag: '硬性验收红线', ctrl_play: '▶ 同步播放', ctrl_pause: '❚❚ 同步暂停', ctrl_restart: '↺ 重头复位', ctrl_slow: '0.5× 慢放查手部', ctrl_switch: '换一组配对',
+      judge_hint: '先看再选：只按红线判断。任意选择后立即揭晓真实模型、耗时、实扣与结论。',
+      judge_a: '选 A', judge_b: '选 B', judge_none: '都不可用（均废片）', judge_reveal: '直接揭晓',
+      sec_eyebrow: 'SIX CORE SECTORS · 六大评测板块', sec_title: '六大高频 AI 生产力场景，实测与红线全部摊开',
+      sec_sub: '已实测的 4 个板块直接亮出原片、原图与真账单；筹备中的 2 个板块先公开验收红线与踩坑教训，绝不拿假数据凑数。',
+      st_live: '已实测', st_pilot: '已实测 · 120 张试点', st_plan_ppt: '红线已建 · 待实跑', st_plan_res: '踩坑实证 · 待实跑',
+      s1_t: '宣传视频', s1_d: '考核微表情、手部物理互动、镜头一致性与原生音轨。《旧爱重逢》3 款实测全返回成功，合计 $1.825 但动作 0/3 合格。',
+      s2_t: '商品广告图', s2_d: '图片先于视频：已完成 14 条蓝杯品牌字同题实测，正启动 10 题 × 4 模型 × 3 次 = 120 张电商双盲基准，核查包装、Logo 与中文卖点。',
+      s3_t: '网站制作与代码', s3_d: '12 款模型同题建站仅 5 份完整可交互、5 份零正文；52 题工程实测中 GPT-6.2 同单价下合格成本比 6.3 反低 12.34%。',
+      s4_t: '数据分析与对账', s4_d: '实测抓出 Haiku 超过 100k 输入整单 5 倍跳档；本地预筛无关流水后成本直降 93.9%–95.8%，通过率从 29/37 升至 33/37。',
+      s5_t: '演示文稿（PPT）', s5_d: '区分「市场分析交付 PPT」与「视觉排版 PPT」，考核版式零溢出、图表数值一致与原生可编辑性；独立建题避开 NC 非商限制。',
+      s6_t: '市场调研与核价', s6_d: '9 组内部调研实抓小模型把加速档报价当标准价（偏差 100%）。重点考核原始链接可溯源率、报价零幻觉率与开源许可核验。',
+      go_detail: '看实测 →', go_rubric: '看红线 →',
+      labs_eyebrow: 'LAB REPORTS · 六大板块深度档案', labs_title: '按板块拆解原始产物、账单与验收红线',
+      labs_sub: '绝不把跑分想象当成交付结论：每一条已测记录都保留失败样本，未测板块公开准入红线。',
+      calc_eyebrow: 'ECAR · 每份合格成品成本', calc_title: '先算合格成本，再谈单价',
       calc_sub: '把合格率、跨档倍率与 90% 置信度封顶放在同一张小票上；滑块一拖，账单立刻变。',
-      preset_label: '真实场景一键代入',
-      preset1: '视频抽卡场景',
-      preset2: '文本工程返工',
-      preset3: '100k 跨档测试',
-      f_price: '单次账面价（$）',
-      f_pass: '真实合格率',
-      f_tokens: '输入 Token',
-      f_tier: '包含 100k 5× 跳档计价',
-      rcpt_title: 'RUNJURY · ECAR 小票',
-      rcpt_meta: 'REAL COST PER ACCEPTED RESULT',
-      rc_line_price: '账面单次价',
-      rc_line_mult: '跨档倍率',
-      rc_line_tokens: '输入 Token',
-      rc_line_pass: '合格率',
-      rc_line_ecar: '每份合格成品期望成本 (ECAR)',
-      rc_line_n90: '需预留抽卡次数 (N90)',
-      rc_line_b90: '90% 置信度封顶预算 (B90)',
-      rc_line_total: '按 N90 预留的总支出',
+      preset_label: '真实场景一键代入', preset1: '视频抽卡场景', preset_img: '商品图重做', preset2: '文本工程返工', preset3: '100k 跨档测试',
+      f_price: '单次账面价（$）', f_pass: '真实合格率', f_tokens: '输入 Token', f_tier: '包含 100k 5× 跳档计价',
+      rcpt_title: 'RUNJURY · ECAR 小票', rc_line_price: '账面单次价', rc_line_mult: '跨档倍率', rc_line_tokens: '输入 Token', rc_line_pass: '合格率',
+      rc_line_ecar: '每份合格成品期望成本 (ECAR)', rc_line_n90: '需预留抽卡次数 (N90)', rc_line_b90: '90% 置信度封顶预算 (B90)',
       rcpt_foot: '*** 小票仅供预算决策，不代表任何厂商报价 ***',
-      alert_title: '跨档警报：输入已超过 100,000 Token',
-      alert_body: '当前口径：整单单价 ×5。对比——本地筛选前按 5× 计价；筛选后压到 10 万以内，单次成本回落至五分之一。',
-      alert_body_off: '输入已超 100,000 Token（当前未勾选 5× 跳档开关；若该模型含长上下文整单跳档规则，勾选后整单将立即 ×5）。',
-      alert_before: '本地筛选前（跨档 5×）',
-      alert_after: '本地筛选后（≤ 100k）',
-      alert_real: '同题实测：113,968 Token → 本地预筛 509 Token，总成本直降 93.9%–95.8%，通过率 29/37 → 33/37。',
-      tbl_eyebrow: 'EVIDENCE TABLE',
-      tbl_title: '实测与同规格证据表',
-      tbl_sub: 'RunJury 实验室实测与第三方开放快照（CC BY 4.0）分开标注；可排序、可筛选，绝不混淆。',
-      filter_all: '全部',
-      filter_lab: 'RunJury 实验室实测',
-      filter_snap: '第三方 CC BY 4.0 快照',
-      tbl_caption: 'RunJury 实测与第三方开放快照（CC BY 4.0）对照表，共 10 条脱敏记录',
-      col_task: '任务',
-      col_model: '模型',
-      col_source: '来源',
-      col_cost: '单次实扣（$）',
-      col_pass: '合格率（%）',
-      col_time: '耗时（s）',
-      col_note: '关键结论',
-      mcp_eyebrow: '双产品边界',
-      mcp_title: '主站做选型闭环，Audit 做本地核算',
-      mcp_sub: '不要求你换助手，也不要求你上传账单。',
-      flow_1_t: '任务规格与预算',
-      flow_1_d: '写入硬性验收红线、预算上限与模态要求，生成统一 task_id。',
-      flow_2_t: 'RunJury 选型候选',
-      flow_2_d: '按同题实测的 ECAR 与通过率给出候选；证据不足时返回 abstain，而不是硬推荐。',
-      flow_3_t: '已接入生成回执',
-      flow_3_d: '在 Codex / Gemini / Claude / DeepSeek 里直接接上候选并生成，回执绑定 task_id。',
-      flow_4_t: '人工采用验收',
-      flow_4_d: '按红线人工验收；合格才计入合格成本，废片照样留在账上。',
-      card_free_t: '基础查榜与成品盲测',
-      card_free_b: '永久免费。远程 MCP 面向 Codex / Gemini / Claude / DeepSeek 开放，以 task_id 串联选型推荐、生成回执与人工验收，不需要更换助手。',
-      card_team_t: '高频批量生产团队 · ¥99/月（试价）',
-      card_team_b: '固定月费护栏：预算与重试熔断、跨档拦截、可对账报告。不卖 API Key 充值，也不按节省抽成。',
-      card_audit_t: 'RunJury Audit · 独立本地工具',
-      card_audit_b: '100% 本地离线核算个人 AI 账单与减少返工，开源桌面 / 技能工具，绝不强制上传隐私。',
-      btn_mcp: '查看远程 MCP 协议',
-      btn_audit: 'RunJury Audit 说明',
-      mcp_note: '远程 MCP 与本地 Audit 是两件产品：一个负责选型闭环，一个负责本地核算。',
-      footer_left: 'RunJury · 先看成品，再选模型。',
-      footer_note: '第三方开放快照遵循 CC BY 4.0 标注；RunJury 实验室数据均为同题实测原始返回。',
-      dlg_mcp_title: '远程 MCP 协议预览',
-      dlg_close: '关闭',
-      dlg_mcp_intro: '一次调用完成：任务规格 → 选型候选 → 生成回执 → 人工验收，全程用同一个 task_id 串联。',
-      dlg_mcp_req: '请求示例',
-      dlg_mcp_res: '响应示例',
-      dlg_copy: '复制',
-      dlg_copied: '已复制',
-      dlg_mcp_abstain: '当同题证据不足以支撑任何候选时，协议返回 abstain: true 与 abstain_reason，并引导先跑成品盲测，而不是编造推荐。',
-      dlg_audit_title: 'RunJury Audit · 本地离线工具',
-      dlg_audit_p1: 'RunJury Audit 是独立于主站的开源本地工具：把个人 AI 账单、调用日志与验收记录放在你自己的电脑上离线核算，算出每份合格结果的真实成本与返工占比。',
-      dlg_audit_privacy_h: '隐私与本地边界',
-      dlg_audit_p2: '100% 本地离线可运行；不读取普通网页聊天原文、不强制开启上传、不预置任何模型厂商推广。只有当你主动预览脱敏分组计数并明确确认时，才会分享匿名汇总。',
-      dlg_audit_method_h: '评测方法论口径',
-      dlg_audit_p3: '所有 RunJury 实验室实测均保留失败尝试与全链路实扣，零合格样本绝不强行给出合格单价；第三方开放快照严格注明 CC BY 4.0 来源，绝不与实验室受控数据混排。'
+      alert_title: '跨档警报：输入已超过 100,000 Token', alert_body: '当前口径：整单单价 ×5。对比——本地筛选前按 5× 计价；筛选后压到 10 万以内，单次成本回落至五分之一。',
+      alert_body_off: '输入已超 100,000 Token（未勾选 5× 开关；若模型含整单跳档规则，勾选后将立即 ×5）。',
+      alert_before: '本地筛选前（跨档 5×）', alert_after: '本地筛选后（≤ 100k）', alert_real: '同题实测：113,968 Token → 本地预筛 509 Token，总成本直降 93.9%–95.8%，通过率 29/37 → 33/37。',
+      tbl_title: '实测与同规格证据表', tbl_sub: '支持按板块与来源双维筛选；RunJury 实验室实测与第三方 CC BY 4.0 快照严格分离，绝不混排。',
+      f_all_sec: '全部板块', filter_all: '全部来源', filter_lab: 'RunJury 实验室实测', filter_snap: '第三方 CC BY 4.0 快照',
+      tbl_caption: 'RunJury 跨板块实测与第三方开放快照（CC BY 4.0）对照表，共 12 条脱敏记录',
+      col_sector: '板块', col_task: '任务', col_model: '模型', col_source: '来源', col_cost: '单次参考（$）', col_pass: '合格率（%）', col_time: '耗时（s）', col_note: '关键结论',
+      mcp_eyebrow: 'TWO-PRODUCT BOUNDARY · 双产品边界', mcp_title: '主站覆盖六大板块选型闭环，Audit 做个人本地核算', mcp_sub: '不要求你换助手，也不要求你上传私有聊天记录。',
+      flow_1_t: '任务规格与预算', flow_1_d: '传入所属板块、硬性验收红线与预算上限，签发统一 task_id。',
+      flow_2_t: 'RunJury 选型候选', flow_2_d: '按同题实测 ECAR 与通过率给出候选；如 PPT/调研证据未达标则返回 abstain。',
+      flow_3_t: '已接入生成回执', flow_3_d: '在 Codex / Gemini / Claude / DeepSeek 内执行并绑定重抽回执，无需换工具。',
+      flow_4_t: '人工采用验收', flow_4_d: '按红线确认采用；合格才计入合格产出，废片留在总账中。',
+      card_free_t: '基础查榜与三栖盲测', card_free_b: '永久免费。远程 MCP 面向 Codex / Gemini / Claude / DeepSeek 开放，覆盖六大板块，证据不足诚实弃权。',
+      card_team_t: '高频批量生产团队 · ¥99/月（试价）', card_team_b: '固定月费护栏：预算与重试熔断、100k 跨档拦截、批量质检与可对账成本报告。不卖 API Key 充值，也不按节省抽成。',
+      card_audit_t: 'RunJury Audit · 独立本地工具', card_audit_b: '100% 本地离线核算个人 AI 账单与减少返工的开源工具，不偷读普通网页聊天，绝不强制上传隐私。',
+      btn_mcp: '查看远程 MCP 协议', btn_audit: 'RunJury Audit 说明', mcp_note: '远程 MCP 与本地 Audit 是两件独立产品：一个负责六大板块选型闭环，一个负责本机个人账单诊断。',
+      footer_left: 'RunJury · 先看成品，再选模型。', footer_note: '第三方开放快照遵循 CC BY 4.0 标注；RunJury 实验室数据均为同题实测原始返回。',
+      dlg_mcp_title: '远程 MCP 协议预览', dlg_mcp_intro: '六大板块统一协议：任务规格 → 选型候选 → 生成回执 → 人工验收，全程用同一个 task_id 串联。',
+      dlg_copy: '复制', dlg_copied: '已复制', dlg_mcp_abstain: '当同题受控证据不足（如单路线未满 5 题独立样本）时，协议诚实返回 abstain: true，绝不伪造“全场景第一”。',
+      dlg_audit_title: 'RunJury Audit · 独立本地离线工具', dlg_audit_p1: 'RunJury Audit 是独立于主站的开源本地工具：把个人 AI 账单、调用日志与验收记录放在你自己的电脑上离线核算，算出每份合格结果的真实成本与返工占比。',
+      dlg_audit_p2: '100% 本地离线可运行；不读取普通网页聊天原文、不强制开启上传、不预置任何厂商推广。只有当你主动预览脱敏分组计数并明确确认时，才会分享匿名汇总。',
+      dlg_audit_p3: 'RunJury 实验室实测保留全部失败尝试与全链路实扣，零合格样本绝不强行给出合格单价；第三方开放快照严格注明 CC BY 4.0 来源，绝不混入受控榜单。'
     },
     en: {
-      brand_aria: 'RunJury Home',
-      nav_aria: 'Primary navigation',
-      nav_blind: 'Blind Arena',
-      nav_labs: 'Lab Reports',
-      nav_calc: 'ECAR Calculator',
-      nav_mcp: 'Remote MCP',
-      lang_btn: '中文',
-      lang_aria: 'Switch to Chinese',
-      audit_btn: 'RunJury Audit Local',
-      hero_eyebrow: 'RUNJURY LAB · VERIFIED DELIVERY EVIDENCE',
+      brand_aria: 'RunJury Home', nav_aria: 'Primary navigation',
+      nav_blind: 'Blind Arena', nav_sectors: '6 Sectors', nav_labs: 'Lab Reports', nav_calc: 'ECAR Calc', nav_mcp: 'Remote MCP',
+      lang_btn: '中文', lang_aria: 'Switch to Chinese', audit_btn: 'RunJury Audit Local',
+      hero_eyebrow: 'RUNJURY LAB · 6-SECTOR DELIVERY BENCHMARK',
       hero_h1: 'See the output.<br>Then pick the <em>model</em>.',
-      hero_sub: 'Same prompt, same acceptance bar, failed takes kept—measure what one usable result actually costs.',
-      pill_video: 'Video Action',
-      pill_text: '52 Text Tasks',
-      pill_tier: '100k Tier Cliff',
-      pill_img: 'Ad Image Pilot',
-      cta_blind: 'Start Blind Test',
-      cta_mcp: 'Inspect Remote MCP',
-      meta_1: 'Combined billed cost (3 models)',
-      meta_2: 'Accepted outputs (Reunion test)',
-      meta_3: 'Cost drop after local filtering',
-      th_kicker: 'BLIND THEATER · UNEDITED RAW API OUTPUTS',
-      th_title: '"After Twelve Years" · 5s Vertical Drama Audition',
-      redline_tag: 'HARD ACCEPTANCE LINE',
-      redline_text: 'Her hand lifts toward his collar, stops before touching, gaze steady.',
-      slot_a: 'Candidate A',
-      slot_b: 'Candidate B',
-      ctrl_play: '▶ Sync Play',
-      ctrl_pause: '❚❚ Pause Both',
-      ctrl_restart: '↺ Restart',
-      ctrl_slow: '0.5× Hand Check',
-      ctrl_switch: 'Switch Pair',
-      judge_hint: 'Watch first, judge strictly by the acceptance line. Any choice reveals actual models, bills, and verdict.',
-      judge_a: 'Pick A',
-      judge_b: 'Pick B',
-      judge_none: 'Neither Usable (Reject Both)',
-      judge_reveal: 'Reveal Directly',
-      th_note: 'Unedited API outputs under identical prompt and vertical aspect ratio (full frame shown uncropped).',
-      labs_eyebrow: 'LAB REPORTS · CONTROLLED EVIDENCE',
-      labs_title: 'Four live test lines, bills & rejects intact',
-      labs_sub: 'No synthetic hype—every number maps to a reproducible prompt, raw artifact, and reconciled bill.',
-      tablist_aria: 'Lab report categories',
-      tab_video: 'Video Action',
-      tab_text: '52 Text Tasks',
-      tab_tier: '100k Tier Cliff',
-      tab_img: 'Ad Image Pilot',
-      t1_title: 'Video Action Audit · "After Twelve Years"',
-      t1_sub: 'One prompt, one hard acceptance line, 5-second vertical drama clips across three models—all raw outputs preserved.',
-      verdict_fail: 'Rejected',
-      spec_res: 'Resolution',
-      spec_dur: 'Duration',
-      spec_audio: 'Audio',
-      spec_audio_yes: 'Native audio',
-      spec_audio_no: 'Silent',
-      spec_time: 'Latency',
-      spec_cost: 'Billed cost',
-      spec_hand: '3P Hand Score',
-      cause: 'Failure Attribution',
-      why_seedance: 'Violated hard line: hand did not halt cleanly before the collar.',
-      why_magi: 'Palm overlapped dark collar; hover could not be verified.',
-      why_kling: 'Action did not meet specification.',
-      t1_note: 'All 3 API calls succeeded with $1.825 billed, yet 0/3 passed acceptance → ECAR undefined (do not pick by sticker price).',
-      t2_title: '52-Task Engineering Head-to-Head',
-      t2_sub: 'Identical list price ($8 / $40 per 1M tokens), version variable only: GPT-6.2 Astra vs GPT-6.3 Astra.',
-      t2_price: 'Official List Price',
-      t2_price_v: '$8 / $40 per 1M tokens (identical)',
-      t2_m1: 'Accepted Tasks',
-      t2_m1v: 'GPT-6.2 Astra 50/52 (96.15%) · GPT-6.3 Astra 44/52 (84.62%)',
-      t2_m2: 'Mean Latency',
-      t2_m2v: 'GPT-6.2 Astra 15.09s · GPT-6.3 Astra 21.41s (29.5% faster)',
-      t2_m3: 'Output Tokens',
-      t2_m3v: 'GPT-6.3 Astra emitted 56% more output tokens',
-      t2_m4: 'Cost per Accepted Result',
-      t2_m4v: 'GPT-6.2 Astra is 12.34% cheaper per accepted result',
-      t2_base: 'Baseline',
-      t2_conclusion: 'Same sticker price, different delivery economics: GPT-6.2 delivered higher pass rate, faster latency, and lower ECAR.',
-      t3_title: '100k Context 5× Pricing Cliff',
-      t3_sub: 'Claude Haiku 5.5 list pricing: $0.10 / $0.50 up to 100k input; exceeding 100k reprices the entire call to $0.50 / $2.50 (5×).',
-      t3_price_before: '≤ 100k Input Tier',
-      t3_price_before_v: '$0.10 / $0.50 per 1M tokens',
-      t3_price_after: '> 100k Input Tier (5× whole call)',
-      t3_price_after_v: '$0.50 / $2.50 per 1M tokens',
-      t3_before_t: 'Raw Full Payload',
-      t3_before_v: 'Input tokens · triggered 5× cliff',
-      t3_before_p: 'Passed 29 / 37',
-      t3_after_t: 'Locally Pre-Filtered',
-      t3_after_v: 'Input tokens · stays in base tier',
-      t3_after_p: 'Passed 33 / 37',
-      t3_drop: 'Total cost cut 93.9%–95.8%',
-      t3_note: 'Bill blowups rarely come from base rates—they come from tier cliffs and silent retries.',
-      t4_title: 'Product Ad Image First Pilot',
-      t4_badge: '120 Images Upcoming',
-      t4_sub: 'Images before video: lock packaging, logo, Chinese copy, and aspect ratio before paying for video retries.',
-      t4_figcap: 'First verified sample · Nano Banana 3: blue mug "LUMI" text & handle orientation passed inspection.',
-      t4_models: 'Models in Pilot',
-      t4_models_v: 'Nano Banana 3 · GPT-Image 2.6 Sunburst · Seedream 5.5 · Qwen-Image 3.0 Pro (alt: FLUX.2 Pro)',
-      t4_plan: 'Pilot Matrix',
-      t4_plan_v: '10 prompts × 4 models × 3 runs = 120 images',
-      t4_criteria: 'Double-Blind Criteria',
-      t4_criteria_v: 'Packaging / logo / CN copy / spec pass + time to first usable + billed cost per usable image',
-      t4_note: 'Single sample verifies pipeline only; full 120-image pass rates and real bills publish together.',
-      calc_eyebrow: 'ECAR · EXPECTED COST PER ACCEPTED RESULT',
-      calc_title: 'Price accepted outputs, not raw calls',
+      hero_sub: 'Across video, product ads, web & code, data analysis, decks, and research—keep every reject and bill to price one usable output.',
+      router_ph: 'Describe your task: product mug photo, landing page, invoice audit, 30s video, deck…',
+      router_btn: 'Find Evidence',
+      s1_short: '01 Video', s2_short: '02 Product Ads', s3_short: '03 Web & Code', s4_short: '04 Data & Billing', s5_short: '05 Decks (PPT)', s6_short: '06 Research',
+      cta_sectors: 'Explore 6 Sectors', cta_mcp: 'Inspect Remote MCP',
+      meta_1: 'Core productivity sectors', meta_2: 'Sectors with billed evidence', meta_3: 'Cost cut via context pre-filter',
+      mode_video: 'Video Action', mode_image: 'Product Ads', mode_web: 'Web Design',
+      redline_tag: 'HARD ACCEPTANCE LINE', ctrl_play: '▶ Sync Play', ctrl_pause: '❚❚ Pause Both', ctrl_restart: '↺ Restart', ctrl_slow: '0.5× Hand Check', ctrl_switch: 'Switch Pair',
+      judge_hint: 'Judge strictly by the acceptance line. Any choice reveals models, latency, bills, and lab verdict.',
+      judge_a: 'Pick A', judge_b: 'Pick B', judge_none: 'Neither Usable', judge_reveal: 'Reveal Directly',
+      sec_eyebrow: 'SIX CORE SECTORS', sec_title: 'Six AI workstreams—real runs & public rubrics',
+      sec_sub: 'Four live sectors publish raw media and reconciled bills; two upcoming sectors disclose acceptance redlines with zero fake scores.',
+      st_live: 'Lab Tested', st_pilot: 'Tested · 120 Pilot', st_plan_ppt: 'Rubric Ready', st_plan_res: 'Audit Ready',
+      s1_t: 'Promo Video', s1_d: 'Micro-expressions, hand physics, and camera consistency. "After 12 Years" billed $1.825 across 3 models with 0/3 accepted.',
+      s2_t: 'Product Ad Images', s2_d: 'Images before video: 14 mug brand-text runs completed; 120-image double-blind e-commerce pilot underway.',
+      s3_t: 'Web & Code', s3_d: 'Only 5 of 12 models delivered complete interactive websites (5 returned empty); in 52 coding tasks GPT-6.2 cut ECAR by 12.34%.',
+      s4_t: 'Data & Billing', s4_d: 'Caught Haiku 5× pricing cliff above 100k input tokens; local pre-filtering cut cost 93.9%–95.8% and raised accuracy.',
+      s5_t: 'Presentations (PPT)', s5_d: 'Separates analytical decks from visual styling; enforces zero overflow, exact source numbers, and native editability.',
+      s6_t: 'Market Research', s6_d: 'Internal 9-track audit caught a 100% price hallucination (priority tier listed as standard). Enforces primary URL & license verification.',
+      go_detail: 'Inspect →', go_rubric: 'View Rubric →',
+      labs_eyebrow: 'LAB REPORTS · 6-SECTOR DOSSIERS', labs_title: 'Raw artifacts, reconciled bills, and redlines by sector',
+      labs_sub: 'Failed takes stay on the record. Pending sectors stay honest until controlled runs finish.',
+      calc_eyebrow: 'ECAR · COST PER ACCEPTED RESULT', calc_title: 'Price accepted outputs, not raw calls',
       calc_sub: 'Combine pass rate, tier-cliff multiplier, and 90% confidence budget cap on one live receipt.',
-      preset_label: 'Load real benchmark',
-      preset1: 'Video Reroll',
-      preset2: 'Text Rework',
-      preset3: '100k Tier Cliff',
-      f_price: 'Sticker price per call ($)',
-      f_pass: 'True pass rate',
-      f_tokens: 'Input tokens',
-      f_tier: 'Apply 100k 5× whole-call cliff',
-      rcpt_title: 'RUNJURY · ECAR RECEIPT',
-      rcpt_meta: 'REAL COST PER ACCEPTED RESULT',
-      rc_line_price: 'Sticker call price',
-      rc_line_mult: 'Tier multiplier',
-      rc_line_tokens: 'Input tokens',
-      rc_line_pass: 'Pass rate',
-      rc_line_ecar: 'Expected Cost per Accepted Result (ECAR)',
-      rc_line_n90: 'Attempts for 90% certainty (N90)',
-      rc_line_b90: '90% Confidence Cap (B90)',
-      rc_line_total: 'Reserved Spend at N90',
+      preset_label: 'Load real benchmark', preset1: 'Video Reroll', preset_img: 'Product Ad Redo', preset2: 'Code Rework', preset3: '100k Tier Cliff',
+      f_price: 'Sticker call price ($)', f_pass: 'True pass rate', f_tokens: 'Input tokens', f_tier: 'Apply 100k 5× whole-call cliff',
+      rcpt_title: 'RUNJURY · ECAR RECEIPT', rc_line_price: 'Sticker price', rc_line_mult: 'Tier multiplier', rc_line_tokens: 'Input tokens', rc_line_pass: 'Pass rate',
+      rc_line_ecar: 'Expected Cost per Accepted Result (ECAR)', rc_line_n90: 'Attempts for 90% certainty (N90)', rc_line_b90: '90% Confidence Cap (B90)',
       rcpt_foot: '*** For budget planning only; not a vendor quote ***',
-      alert_title: 'Tier Cliff Alert: Input exceeds 100,000 tokens',
-      alert_body: 'Whole call repriced at 5×. Filtering irrelevant context locally under 100k restores 1× base pricing.',
-      alert_body_off: 'Input exceeds 100,000 tokens (5× cliff toggle is off; enable if your model uses whole-call tier cliffs).',
-      alert_before: 'Before local filter (5× cliff)',
-      alert_after: 'After local filter (≤ 100k)',
-      alert_real: 'Measured benchmark: 113,968 → 509 input tokens cut cost 93.9%–95.8% while lifting pass rate 29/37 → 33/37.',
-      tbl_eyebrow: 'EVIDENCE TABLE',
-      tbl_title: 'Verified Lab & Same-Spec Snapshots',
-      tbl_sub: 'RunJury lab tests and third-party CC BY 4.0 snapshots are strictly separated, sortable, and filterable.',
-      filter_all: 'All',
-      filter_lab: 'RunJury Lab Verified',
-      filter_snap: '3P CC BY 4.0 Snapshot',
-      tbl_caption: 'RunJury lab tests & CC BY 4.0 open snapshots (10 sanitized records)',
-      col_task: 'Task',
-      col_model: 'Model',
-      col_source: 'Source',
-      col_cost: 'Billed ($)',
-      col_pass: 'Pass (%)',
-      col_time: 'Latency (s)',
-      col_note: 'Key Finding',
-      mcp_eyebrow: 'TWO-PRODUCT BOUNDARY',
-      mcp_title: 'Web & Remote MCP for routing. Audit for local bills.',
-      mcp_sub: 'Keep your existing assistant. Keep your private bills offline.',
-      flow_1_t: 'Task Spec & Budget',
-      flow_1_d: 'Pass acceptance redlines, budget cap, and modality to mint a shared task_id.',
-      flow_2_t: 'RunJury Candidates',
-      flow_2_d: 'Ranked by same-spec ECAR and pass rate; returns abstain when evidence is insufficient.',
-      flow_3_t: 'Generation Receipt',
-      flow_3_d: 'Execute inside Codex, Gemini, Claude, or DeepSeek; link retries under the same task_id.',
-      flow_4_t: 'Human Acceptance',
-      flow_4_d: 'Mark usable outputs against redlines; rejected takes stay counted in true cost.',
-      card_free_t: 'Public Benchmarks & Blind Arena',
-      card_free_b: 'Free forever. Remote MCP connects Codex, Gemini, Claude, and DeepSeek via unified task_id without switching assistants.',
-      card_team_t: 'Batch Production Guardrails · ¥99/mo (Pilot)',
-      card_team_b: 'Flat monthly fee for budget/retry circuit breakers, tier-cliff guards, and reconciled reports. No API key reselling or savings tax.',
-      card_audit_t: 'RunJury Audit · Standalone Local Tool',
-      card_audit_b: '100% offline open-source desktop & skill auditor for personal AI bills and rework reduction. Never forces telemetry.',
-      btn_mcp: 'Inspect Remote MCP',
-      btn_audit: 'About RunJury Audit',
-      mcp_note: 'Remote MCP and local Audit are separate products: one closes the routing loop, the other audits local spend.',
-      footer_left: 'RunJury · See the output. Then pick the model.',
-      footer_note: 'Third-party snapshots carry CC BY 4.0 attribution; RunJury Lab records reflect unedited reconciled runs.',
-      dlg_mcp_title: 'Remote MCP Protocol Preview',
-      dlg_close: 'Close',
-      dlg_mcp_intro: 'One task_id links task specification → candidate routing → generation receipts → human acceptance.',
-      dlg_mcp_req: 'Request Payload',
-      dlg_mcp_res: 'Response Payload',
-      dlg_copy: 'Copy',
-      dlg_copied: 'Copied',
-      dlg_mcp_abstain: 'When controlled evidence is insufficient, RunJury returns abstain: true and directs you to blind testing instead of guessing.',
-      dlg_audit_title: 'RunJury Audit · Offline Local Tool',
-      dlg_audit_p1: 'RunJury Audit is an open-source local auditor separate from the web platform: analyze personal AI bills, logs, and rework offline on your own machine.',
-      dlg_audit_privacy_h: 'Privacy & Local Boundary',
-      dlg_audit_p2: 'Runs 100% offline by default. Never reads general web chats, never forces uploads, and never pushes vendor promos. Sharing only happens after explicit preview and opt-in.',
-      dlg_audit_method_h: 'Methodology Guardrails',
-      dlg_audit_p3: 'All RunJury Lab tests retain failed attempts and full billed costs; zero-pass models never get a fabricated unit cost. CC BY 4.0 snapshots are strictly isolated from lab scores.'
+      alert_title: 'Tier Cliff Alert: Input exceeds 100,000 tokens', alert_body: 'Whole call repriced at 5×. Filtering irrelevant context locally under 100k restores 1× base pricing.',
+      alert_body_off: 'Input exceeds 100,000 tokens (5× toggle off; enable if model enforces whole-call tier cliffs).',
+      alert_before: 'Before local filter (5× cliff)', alert_after: 'After local filter (≤ 100k)', alert_real: 'Measured: 113,968 → 509 tokens cut cost 93.9%–95.8% while lifting pass rate 29/37 → 33/37.',
+      tbl_title: 'Cross-Sector Evidence Table', tbl_sub: 'Filter by sector and provenance; RunJury Lab runs and CC BY 4.0 snapshots are strictly isolated.',
+      f_all_sec: 'All Sectors', filter_all: 'All Sources', filter_lab: 'RunJury Lab', filter_snap: '3P CC BY 4.0',
+      tbl_caption: 'RunJury cross-sector lab tests & CC BY 4.0 snapshots (12 sanitized records)',
+      col_sector: 'Sector', col_task: 'Task', col_model: 'Model', col_source: 'Source', col_cost: 'Ref ($)', col_pass: 'Pass (%)', col_time: 'Latency (s)', col_note: 'Key Finding',
+      mcp_eyebrow: 'TWO-PRODUCT BOUNDARY', mcp_title: 'Web & Remote MCP across 6 sectors. Audit for local bills.', mcp_sub: 'Keep your existing assistant. Keep private bills offline.',
+      flow_1_t: 'Task Spec & Budget', flow_1_d: 'Pass sector, acceptance redlines, and cap to mint a shared task_id.',
+      flow_2_t: 'RunJury Candidates', flow_2_d: 'Ranked by same-spec ECAR; returns abstain for pending sectors like PPT/Research.',
+      flow_3_t: 'Generation Receipt', flow_3_d: 'Execute inside Codex, Gemini, Claude, or DeepSeek with retry receipts bound to task_id.',
+      flow_4_t: 'Human Acceptance', flow_4_d: 'Verify against redlines; rejected attempts stay in true delivery cost.',
+      card_free_t: 'Free Benchmarks & Tri-Modal Arena', card_free_b: 'Free forever. Remote MCP serves Codex, Gemini, Claude, and DeepSeek across 6 sectors with honest abstention.',
+      card_team_t: 'Batch Guardrails · ¥99/mo (Pilot)', card_team_b: 'Flat monthly fee for budget/retry circuit breakers, 100k cliff guards, and reconciled reports. No API reselling or savings tax.',
+      card_audit_t: 'RunJury Audit · Standalone Local Tool', card_audit_b: '100% offline open-source auditor for personal AI spend and rework. Never forces uploads.',
+      btn_mcp: 'Inspect Remote MCP', btn_audit: 'About RunJury Audit', mcp_note: 'Remote MCP and local Audit are separate products: one routes across 6 sectors, the other audits local spend.',
+      footer_left: 'RunJury · See the output. Then pick the model.', footer_note: 'Third-party snapshots carry CC BY 4.0 attribution; RunJury Lab records reflect unedited reconciled runs.',
+      dlg_mcp_title: 'Remote MCP Protocol Preview', dlg_mcp_intro: 'Unified across all 6 sectors: spec → candidates → receipts → acceptance via one task_id.',
+      dlg_copy: 'Copy', dlg_copied: 'Copied', dlg_mcp_abstain: 'When controlled evidence is below threshold, RunJury returns abstain: true instead of guessing.',
+      dlg_audit_title: 'RunJury Audit · Offline Local Tool', dlg_audit_p1: 'Standalone open-source local auditor to measure personal AI bills, retries, and cost per accepted output offline.',
+      dlg_audit_p2: '100% offline by default. Never scrapes general web chats, never forces uploads, never promotes vendors.',
+      dlg_audit_p3: 'Lab tests keep all failed attempts and full bills; CC BY 4.0 snapshots never mix with controlled scores.'
     }
   };
-
   let lang = 'zh';
 
-  /* ==================== 2. 盲测剧场数据与同步播放 ==================== */
-  const MODELS = {
-    seedance: {
-      name: 'Seedance 2.5',
-      src: 'assets/media/seedance-2.5.mp4',
-      poster: 'assets/media/seedance-2.5.jpg',
-      cost: '$1.089',
-      time: '202s',
-      extraLabelZh: '第三方手部评分',
-      extraLabelEn: '3P Hand Score',
-      extraVal: '4.67 / 5',
-      reasonZh: '手部动作不符硬性红线：抬手后未在衣领前停住。',
-      reasonEn: 'Violated hard line: hand did not halt before collar.'
-    },
-    magi: {
-      name: 'MAGI-2',
-      src: 'assets/media/magi-2.mp4',
-      poster: 'assets/media/magi-2.jpg',
-      cost: '$0.400',
-      time: '367s',
-      extraLabelZh: '输出规格',
-      extraLabelEn: 'Resolution',
-      extraVal: '1080×1920',
-      reasonZh: '手掌与深色衣领遮挡，无法确认是否悬停。',
-      reasonEn: 'Palm overlapped dark collar; hover unverified.'
-    },
-    kling: {
-      name: 'Kling 3.0',
-      src: 'assets/media/kling-v3.mp4',
-      poster: 'assets/media/kling-v3.jpg',
-      cost: '$0.336',
-      time: '46s',
-      extraLabelZh: '输出规格',
-      extraLabelEn: 'Resolution',
-      extraVal: '720×1280',
-      reasonZh: '动作未达硬性验收标准。',
-      reasonEn: 'Action failed hard acceptance criterion.'
-    }
+  /* ==================== 2. 板块跳转与任务路由快搜 ==================== */
+  const SECTORS = {
+    video: { tab: 'tab-video', mode: 'video', kw: ['视频','短片','动画','分镜','video','movie','reel','剧','动作'], zh: '01 宣传视频（已实测）', en: '01 Promo Video (Tested)', descZh: '《旧爱重逢》3 模型实扣 $1.825 · 0/3 动作合格；建议先在上方看 0.5× 慢放盲测。', descEn: '3 models billed $1.825 with 0/3 action pass; inspect 0.5× blind replay above.' },
+    image: { tab: 'tab-image', mode: 'image', kw: ['图','海报','商品','主图','电商','logo','包装','image','photo','ad'], zh: '02 商品广告图（已实测 + 120 张试点）', en: '02 Product Ad Images (Tested + 120 Pilot)', descZh: '已完成 14 条蓝杯品牌字实测，可直接在上方切换「商品广告图」盲测对比倒影与速度。', descEn: '14 mug brand-text runs complete; switch theater to Product Ads to compare.' },
+    web:   { tab: 'tab-web', mode: 'web', kw: ['网站','网页','首页','代码','前端','开发','bug','web','site','code','html'], zh: '03 网站制作与代码（已实测）', en: '03 Web & Code (Tested)', descZh: '12 模型建站仅 5 份完整交付；52 题工程中 GPT-6.2 合格成本反低 12.34%。', descEn: '5/12 complete web builds; GPT-6.2 cut ECAR 12.34% in 52 coding tasks.' },
+    data:  { tab: 'tab-data', mode: null, kw: ['数据','账单','对账','sql','报表','excel','token','跨档','data','bill','audit'], zh: '04 数据分析与对账（已实测）', en: '04 Data & Billing (Tested)', descZh: '实测抓出 Haiku 超 100k 整单 5× 跳档，本地预筛直降 93.9%–95.8% 且通过率反升。', descEn: 'Caught Haiku 5× >100k cliff; local filtering cut cost 93.9%–95.8%.' },
+    ppt:   { tab: 'tab-ppt', mode: null, kw: ['ppt','演示','幻灯片','汇报','deck','slide','keynote'], zh: '05 演示文稿 PPT（红线已建 · 待实跑）', en: '05 Presentations (Rubric Ready)', descZh: '暂不发布虚假排名；已公布 4 条硬红线（版式零溢出 / 数值溯源 / 原生可编辑）。', descEn: 'Zero fake rankings; 4 hard acceptance redlines published.' },
+    research: { tab: 'tab-research', mode: null, kw: ['调研','研究','市场','竞品','核价','报告','research','market','price'], zh: '06 市场调研与核价（踩坑实证 · 待实跑）', en: '06 Market Research (Audit Ready)', descZh: '内部 9 组调研抓出 100% 报价偏差翻车，已制定一手来源溯源与许可硬拦截。', descEn: 'Caught 100% price hallucination; primary URL & license guardrails live.' }
   };
 
-  const PAIRS = [
-    ['seedance', 'magi'],
-    ['magi', 'kling'],
-    ['seedance', 'kling']
-  ];
-
-  let pairIdx = 0;
-  let isPlaying = false;
-  let isSlow = false;
-  let lastChoice = null;
-
-  const vidA = document.getElementById('vid-a');
-  const vidB = document.getElementById('vid-b');
-  const nameA = document.getElementById('slot-name-a');
-  const nameB = document.getElementById('slot-name-b');
-  const pairBadge = document.getElementById('pair-badge');
-  const btnPlay = document.getElementById('btn-play');
-  const btnPlayLabel = document.getElementById('btn-play-label');
-  const btnRestart = document.getElementById('btn-restart');
-  const btnSlow = document.getElementById('btn-slow');
-  const btnSwitch = document.getElementById('btn-switch');
-  const revealBox = document.getElementById('reveal');
-  const judgeBtns = [...document.querySelectorAll('.judge-btn')];
-
-  function loadPair(idx) {
-    pairIdx = idx % PAIRS.length;
-    const [ka, kb] = PAIRS[pairIdx];
-    const ma = MODELS[ka], mb = MODELS[kb];
-    isPlaying = false;
-    lastChoice = null;
-
-    vidA.pause(); vidB.pause();
-    vidA.src = ma.src; vidA.poster = ma.poster; vidA.playbackRate = isSlow ? 0.5 : 1;
-    vidB.src = mb.src; vidB.poster = mb.poster; vidB.playbackRate = isSlow ? 0.5 : 1;
-    vidA.load(); vidB.load();
-
-    pairBadge.textContent = `Pair ${pairIdx + 1} / ${PAIRS.length}`;
-    nameA.textContent = I18N[lang].slot_a;
-    nameB.textContent = I18N[lang].slot_b;
-    nameA.classList.remove('is-revealed');
-    nameB.classList.remove('is-revealed');
-    btnPlayLabel.textContent = I18N[lang].ctrl_play;
-    revealBox.hidden = true;
-    revealBox.innerHTML = '';
-    judgeBtns.forEach(b => b.classList.remove('is-active'));
-  }
-
-  function togglePlay() {
-    if (isPlaying) {
-      vidA.pause(); vidB.pause();
-      isPlaying = false;
-      btnPlayLabel.textContent = I18N[lang].ctrl_play;
-    } else {
-      const t = Math.min(vidA.currentTime || 0, vidB.currentTime || 0);
-      vidA.currentTime = t; vidB.currentTime = t;
-      vidA.playbackRate = isSlow ? 0.5 : 1;
-      vidB.playbackRate = isSlow ? 0.5 : 1;
-      Promise.allSettled([vidA.play(), vidB.play()]);
-      isPlaying = true;
-      btnPlayLabel.textContent = I18N[lang].ctrl_pause;
-    }
-  }
-
-  btnPlay.addEventListener('click', togglePlay);
-  btnRestart.addEventListener('click', () => {
-    vidA.currentTime = 0; vidB.currentTime = 0;
-    if (!isPlaying) togglePlay();
-  });
-  btnSlow.addEventListener('click', () => {
-    isSlow = !isSlow;
-    btnSlow.setAttribute('aria-pressed', String(isSlow));
-    vidA.playbackRate = isSlow ? 0.5 : 1;
-    vidB.playbackRate = isSlow ? 0.5 : 1;
-  });
-  btnSwitch.addEventListener('click', () => loadPair(pairIdx + 1));
-
-  function renderReveal(choice) {
-    lastChoice = choice;
-    const [ka, kb] = PAIRS[pairIdx];
-    const ma = MODELS[ka], mb = MODELS[kb];
-    nameA.textContent = `A · ${ma.name}`;
-    nameB.textContent = `B · ${mb.name}`;
-    nameA.classList.add('is-revealed');
-    nameB.classList.add('is-revealed');
-
-    const pickMap = {
-      a: lang === 'zh' ? `你选了 A（${ma.name}）` : `You picked A (${ma.name})`,
-      b: lang === 'zh' ? `你选了 B（${mb.name}）` : `You picked B (${mb.name})`,
-      none: lang === 'zh' ? '你判定：都不可用（与实验室验收一致）' : 'You judged: Neither usable (matches lab verdict)',
-      reveal: lang === 'zh' ? '已直接揭晓本组真实账单与验收' : 'Revealed actual bills and verdict'
-    };
-
-    const card = (tag, m) => `
-      <div class="rv-card is-fail">
-        <div class="rv-head">
-          <span class="rv-tag">${tag}</span>
-          <strong>${m.name}</strong>
-          <span class="rv-badge">${lang === 'zh' ? '动作验收未通过' : 'Action Rejected'}</span>
-        </div>
-        <dl class="rv-stats">
-          <div><dt>${lang === 'zh' ? '单次实扣' : 'Billed'}</dt><dd>${m.cost}</dd></div>
-          <div><dt>${lang === 'zh' ? '耗时' : 'Latency'}</dt><dd>${m.time}</dd></div>
-          <div><dt>${lang === 'zh' ? m.extraLabelZh : m.extraLabelEn}</dt><dd>${m.extraVal}</dd></div>
-        </dl>
-        <p class="rv-reason"><span>${lang === 'zh' ? '实测结论' : 'Verdict'}</span>${lang === 'zh' ? m.reasonZh : m.reasonEn}</p>
-      </div>`;
-
-    revealBox.innerHTML = `
-      <p class="rv-pick"><b>${pickMap[choice]}</b></p>
-      ${card('A', ma)}
-      ${card('B', mb)}
-      <div class="rv-summary">
-        <div class="rv-sum-grid">
-          <div><span>${lang === 'zh' ? '三款总实扣' : '3-Model Total'}</span><b>$1.825</b></div>
-          <div><span>${lang === 'zh' ? 'API 返回成功' : 'API Status'}</span><b>3 / 3</b></div>
-          <div><span>${lang === 'zh' ? '动作验收合格' : 'Accepted'}</span><b class="is-accent">0 / 3</b></div>
-        </div>
-        <p class="rv-cond">${
-          lang === 'zh'
-            ? '3 条全返回 API 成功、合计实扣 $1.825，合格交付 0 条 → 每份合格成本无法封顶（暂不推荐直接按单次价盲选）。'
-            : 'All 3 API calls succeeded ($1.825 billed), yet 0 passed acceptance → ECAR undefined. Sticker price alone misleads.'
-        }</p>
-      </div>`;
-    revealBox.hidden = false;
-  }
-
-  judgeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      judgeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-      renderReveal(btn.dataset.judge);
-    });
-  });
-
-  /* ==================== 3. 专题 Tabs 与快捷胶囊跳转 ==================== */
   const tabs = [...document.querySelectorAll('.tablist [role="tab"]')];
   const panels = [...document.querySelectorAll('#labs [role="tabpanel"]')];
 
   function activateTab(tab, focusIt = false) {
-    const panelId = tab.dataset.panel;
+    const pid = tab.dataset.panel;
     tabs.forEach(t => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
-    panels.forEach(p => {
-      p.hidden = p.id !== panelId;
-    });
+    panels.forEach(p => { p.hidden = p.id !== pid; });
     if (focusIt) tab.focus();
     tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
@@ -1727,14 +1520,234 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     });
   });
 
-  document.querySelectorAll('[data-jump-tab]').forEach(link => {
-    link.addEventListener('click', () => {
-      const target = document.getElementById(link.dataset.jumpTab);
-      if (target) activateTab(target);
+  function goToSector(secKey) {
+    const s = SECTORS[secKey];
+    if (!s) return;
+    const tab = document.getElementById(s.tab);
+    if (tab) activateTab(tab);
+    if (s.mode) switchMode(s.mode);
+    document.getElementById('labs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('[data-go-sector]').forEach(el => {
+    el.addEventListener('click', () => goToSector(el.dataset.goSector));
+  });
+
+  const routerForm = document.getElementById('router-form');
+  const routerInput = document.getElementById('router-input');
+  const routerResult = document.getElementById('router-result');
+
+  routerForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = routerInput.value.trim().toLowerCase();
+    let matched = 'image';
+    if (q) {
+      matched = Object.keys(SECTORS).find(k => SECTORS[k].kw.some(w => q.includes(w))) || 'web';
+    }
+    const s = SECTORS[matched];
+    routerResult.innerHTML = `
+      <div>
+        <strong>${lang === 'zh' ? s.zh : s.en}</strong>
+        <p>${lang === 'zh' ? s.descZh : s.descEn}</p>
+      </div>
+      <button type="button" class="btn btn-sm btn-primary" id="router-go-btn">${lang === 'zh' ? '直达该板块 →' : 'Open Sector →'}</button>`;
+    routerResult.hidden = false;
+    document.getElementById('router-go-btn').addEventListener('click', () => goToSector(matched));
+  });
+
+  /* ==================== 3. 三栖多模态盲测剧场 ==================== */
+  const THEATER_MODES = {
+    video: {
+      kickerZh: '视频动作盲测 · 同题原始返回', kickerEn: 'VIDEO BLIND TEST · RAW API OUTPUTS',
+      titleZh: '《旧爱重逢》5 秒竖屏剧情试镜', titleEn: '"After 12 Years" · 5s Vertical Drama',
+      redlineZh: '她的手抬向衣领，但在碰到前停住、视线不回避。', redlineEn: 'Her hand lifts toward his collar, stops before touching, gaze steady.',
+      noteZh: '两条视频均为同题、未经剪辑的原始 API 返回（完整保留竖屏画幅不裁切）。', noteEn: 'Unedited raw API clips with full vertical framing preserved.',
+      items: {
+        seedance: { name: 'Seedance 2.5', src: 'assets/media/seedance-2.5.mp4', poster: 'assets/media/seedance-2.5.jpg', badgeZh: '动作未通过', badgeEn: 'Rejected', pass: false, s1: '$1.089', s2: '202s', s3LabelZh: '第三方手部', s3LabelEn: '3P Hand', s3: '4.67 / 5', whyZh: '抬手后未在衣领前停住，高跑分照样废片。', whyEn: 'Failed hard hover line despite high 3P score.' },
+        magi:     { name: 'MAGI-2', src: 'assets/media/magi-2.mp4', poster: 'assets/media/magi-2.jpg', badgeZh: '动作未通过', badgeEn: 'Rejected', pass: false, s1: '$0.400', s2: '367s', s3LabelZh: '分辨率', s3LabelEn: 'Spec', s3: '1080×1920', whyZh: '手掌与深色衣领遮挡，无法确认悬停。', whyEn: 'Palm overlapped dark collar; hover unverified.' },
+        kling:    { name: 'Kling 3.0', src: 'assets/media/kling-v3.mp4', poster: 'assets/media/kling-v3.jpg', badgeZh: '动作未通过', badgeEn: 'Rejected', pass: false, s1: '$0.336', s2: '46s', s3LabelZh: '分辨率', s3LabelEn: 'Spec', s3: '720×1280', whyZh: '出片最快但动作未达硬性验收标准。', whyEn: 'Fastest render; action missed redline.' }
+      },
+      pairs: [['seedance','magi'],['magi','kling'],['seedance','kling']],
+      sumZh: ['三款总实扣','$1.825','API 状态','3 / 3 成功','动作合格','0 / 3','3 条全返回 API 成功、合计实扣 $1.825，合格交付 0 条 → 账面单价不等于交付成本。'],
+      sumEn: ['3-Model Total','$1.825','API Status','3 / 3 OK','Accepted','0 / 3','All 3 API calls succeeded ($1.825), yet 0 passed acceptance.']
+    },
+    image: {
+      kickerZh: '商品广告图盲测 · 14 条实测精选', kickerEn: 'PRODUCT AD BLIND TEST · 14-RUN SAMPLE',
+      titleZh: '蓝杯印 RUNJURY 品牌字 + 双樱桃实拍对比', titleEn: 'Blue Ceramic Mug "RUNJURY" + Cherries',
+      redlineZh: '杯身 RUNJURY 拼写零错字、把手朝右、双樱桃自然物理倒影与棚拍质感。', redlineEn: 'Exact "RUNJURY" lettering, right handle, natural cherry reflection on glaze.',
+      noteZh: '真实同题 API 输出原图；重点比较字形贴合、杯身物理倒影与单张等待耗时。', noteEn: 'Raw API image outputs comparing text fidelity, reflection realism, and latency.',
+      items: {
+        banana3:  { name: 'Nano Banana 3', img: 'assets/media/mug-banana3.jpg', badgeZh: '单题过线', badgeEn: 'Passed', pass: true, s1: '15.05s', s2: '1024²', s3LabelZh: '物理倒影', s3LabelEn: 'Reflection', s3: '自然清晰', whyZh: '速度最快（15s），杯身双樱桃倒影与曲面文字贴合度极佳。', whyEn: 'Fastest (15s) with accurate glaze reflection and crisp text.' },
+        sunburst: { name: 'GPT-Image 2.5 Sunburst', img: 'assets/media/mug-sunburst.jpg', badgeZh: '单题过线', badgeEn: 'Passed', pass: true, s1: '36.14s', s2: '1024²', s3LabelZh: '光影风格', s3LabelEn: 'Lighting', s3: '高饱和硬光', whyZh: '字体锐利、蓝釉鲜明，但耗时为 Nano Banana 3 的 2.4 倍且倒影偏弱。', whyEn: 'Sharp lettering, bold lighting, 2.4× slower with softer reflection.' },
+        gem3pro:  { name: 'Gemini 3 Pro Image', img: 'assets/media/mug-gem3pro.jpg', badgeZh: '单题过线', badgeEn: 'Passed', pass: true, s1: '27.23s', s2: '1024²', s3LabelZh: '光影风格', s3LabelEn: 'Lighting', s3: '奶油棚光', whyZh: '柔和商业棚拍光感优秀，倒影真实，耗时居中。', whyEn: 'Soft studio lighting and realistic reflection at moderate latency.' }
+      },
+      pairs: [['banana3','sunburst'],['banana3','gem3pro'],['sunburst','gem3pro']],
+      sumZh: ['同题实测','14 条路线','单题过线','双盲检视','下阶段试点','120 张电商图','单张图只看风格与过线；即将用 10 题 × 4 模型 × 3 次 = 120 张测出真实翻车率与合格单价。'],
+      sumEn: ['Same-Prompt','14 Routes','Check','Double-Blind','Next Pilot','120 E-com Ads','Single prompt checks baseline quality; 120-image pilot measures true retry rate & ECAR.']
+    },
+    web: {
+      kickerZh: '网站设计盲测 · 12 模型同题大考', kickerEn: 'WEB DESIGN BLIND TEST · 12-MODEL AUDIT',
+      titleZh: '同一份 RunJury 首页需求：AI 建站审美与交付实测', titleEn: 'Identical RunJury Homepage Brief: 12-Model Test',
+      redlineZh: '首屏直击「每份合格成果成本」、桌面/手机零溢出、具备可交互计算与对比。', redlineEn: 'Clear ECAR hero, zero desktop/mobile overflow, working interactive widgets.',
+      noteZh: '均为 12 月 15 日同题盲测原始渲染截图（1440×960 首屏），未做人工美化。', noteEn: 'Unretouched 1440×960 first-fold screenshots from the 12-model head-to-head.',
+      items: {
+        gpt63:    { name: 'GPT-6.3 Astra', img: 'assets/media/web-gpt63.webp', badgeZh: '完整可交互', badgeEn: 'Complete', pass: true, s1: 'A 稿', s2: '完整交付', s3LabelZh: '特色亮点', s3LabelEn: 'Highlight', s3: '橙色计算器', whyZh: '计算器与小票记忆点最强，手机 390px 有 2px 溢出需修。', whyEn: 'Iconic calculator & receipt visual; minor 2px mobile overflow.' },
+        carbon:   { name: 'Gemini 4 Carbon High', img: 'assets/media/web-carbon.webp', badgeZh: '完整可交互', badgeEn: 'Complete', pass: true, s1: 'B 稿', s2: '完整交付', s3LabelZh: '特色亮点', s3LabelEn: 'Highlight', s3: '条形对比', whyZh: '首屏条形图紧挨结论，适合带明确任务进来的决策者。', whyEn: 'Decision-first bar comparison above the fold.' },
+        neon:     { name: 'Gemini 4 Neon High', img: 'assets/media/web-neon.webp', badgeZh: '完整可交互', badgeEn: 'Complete', pass: true, s1: 'C 稿', s2: '完整交付', s3LabelZh: '特色亮点', s3LabelEn: 'Highlight', s3: '深度分析', whyZh: '信息完整度高，涵盖任务、案例与费用入口，移动端偏长。', whyEn: 'Comprehensive layout covering tasks, cases, and pricing.' },
+        deepseek: { name: 'DeepSeek V4 Pro', img: 'assets/media/web-deepseek.webp', badgeZh: '完整可交互', badgeEn: 'Complete', pass: true, s1: 'D 稿', s2: '9,535 tok', s3LabelZh: '特色亮点', s3LabelEn: 'Highlight', s3: '深色速览卡', whyZh: '深色卡片扫读快，但合格成本公式解释偏少。', whyEn: 'Clean dark comparison cards; light on ECAR explanation.' },
+        kimi:     { name: 'Kimi K3.1 Pro', img: 'assets/media/web-kimi.webp', badgeZh: '完整可交互', badgeEn: 'Complete', pass: true, s1: 'E 稿', s2: '12,484 tok', s3LabelZh: '特色亮点', s3LabelEn: 'Highlight', s3: '黑底荧光风', whyZh: '黑底荧光辨识度高，但顶部导航对比度不足。', whyEn: 'High-contrast neon dark theme; header contrast needs tuning.' }
+      },
+      pairs: [['gpt63','carbon'],['gpt63','neon'],['deepseek','kimi']],
+      sumZh: ['参测模型','12 款旗舰','完整可交互','仅 5 款','截断 / 零正文','2 / 5 款','12 款旗舰同题建站有 5 款扣费却返回零正文、2 款截断——交付稳定性才是建站隐性成本。'],
+      sumEn: ['Models Tested','12 Flagships','Complete','Only 5','Truncated / Empty','2 / 5','5 of 12 flagship models billed tokens yet returned zero usable HTML.']
+    }
+  };
+
+  let currentMode = 'video';
+  let pairIdx = 0;
+  let isPlaying = false;
+  let isSlow = false;
+  let lastChoice = null;
+
+  const stage = document.getElementById('stage');
+  const vidA = document.getElementById('vid-a');
+  const vidB = document.getElementById('vid-b');
+  const imgA = document.getElementById('img-a');
+  const imgB = document.getElementById('img-b');
+  const nameA = document.getElementById('slot-name-a');
+  const nameB = document.getElementById('slot-name-b');
+  const pairBadge = document.getElementById('pair-badge');
+  const thKicker = document.getElementById('th-kicker');
+  const thTitle = document.getElementById('theater-title');
+  const redlineText = document.getElementById('redline-text');
+  const thNote = document.getElementById('th-note');
+  const btnPlay = document.getElementById('btn-play');
+  const btnPlayLabel = document.getElementById('btn-play-label');
+  const btnRestart = document.getElementById('btn-restart');
+  const btnSlow = document.getElementById('btn-slow');
+  const btnSwitch = document.getElementById('btn-switch');
+  const revealBox = document.getElementById('reveal');
+  const modeBtns = [...document.querySelectorAll('.mode-btn')];
+  const judgeBtns = [...document.querySelectorAll('.judge-btn')];
+
+  function loadTheater(mode, idx) {
+    currentMode = mode;
+    const cfg = THEATER_MODES[mode];
+    pairIdx = idx % cfg.pairs.length;
+    const [ka, kb] = cfg.pairs[pairIdx];
+    const ma = cfg.items[ka], mb = cfg.items[kb];
+    isPlaying = false;
+    lastChoice = null;
+
+    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    stage.className = `stage mode-${mode}`;
+    thKicker.textContent = lang === 'zh' ? cfg.kickerZh : cfg.kickerEn;
+    thTitle.textContent = lang === 'zh' ? cfg.titleZh : cfg.titleEn;
+    redlineText.textContent = lang === 'zh' ? cfg.redlineZh : cfg.redlineEn;
+    thNote.textContent = lang === 'zh' ? cfg.noteZh : cfg.noteEn;
+    pairBadge.textContent = `Pair ${pairIdx + 1} / ${cfg.pairs.length}`;
+
+    const isVid = mode === 'video';
+    vidA.hidden = !isVid; vidB.hidden = !isVid;
+    imgA.hidden = isVid; imgB.hidden = isVid;
+    btnPlay.hidden = !isVid; btnRestart.hidden = !isVid; btnSlow.hidden = !isVid;
+
+    vidA.pause(); vidB.pause();
+    if (isVid) {
+      vidA.src = ma.src; vidA.poster = ma.poster; vidA.playbackRate = isSlow ? 0.5 : 1;
+      vidB.src = mb.src; vidB.poster = mb.poster; vidB.playbackRate = isSlow ? 0.5 : 1;
+      vidA.load(); vidB.load();
+      btnPlayLabel.textContent = I18N[lang].ctrl_play;
+    } else {
+      imgA.src = ma.img; imgA.alt = 'A';
+      imgB.src = mb.img; imgB.alt = 'B';
+    }
+
+    nameA.textContent = lang === 'zh' ? '候选 A' : 'Candidate A';
+    nameB.textContent = lang === 'zh' ? '候选 B' : 'Candidate B';
+    nameA.classList.remove('is-revealed'); nameB.classList.remove('is-revealed');
+    revealBox.hidden = true; revealBox.innerHTML = '';
+    judgeBtns.forEach(b => b.classList.remove('is-active'));
+  }
+
+  function switchMode(mode) { loadTheater(mode, 0); }
+  modeBtns.forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
+
+  function togglePlay() {
+    if (currentMode !== 'video') return;
+    if (isPlaying) {
+      vidA.pause(); vidB.pause(); isPlaying = false;
+      btnPlayLabel.textContent = I18N[lang].ctrl_play;
+    } else {
+      const t = Math.min(vidA.currentTime || 0, vidB.currentTime || 0);
+      vidA.currentTime = t; vidB.currentTime = t;
+      vidA.playbackRate = isSlow ? 0.5 : 1; vidB.playbackRate = isSlow ? 0.5 : 1;
+      Promise.allSettled([vidA.play(), vidB.play()]);
+      isPlaying = true; btnPlayLabel.textContent = I18N[lang].ctrl_pause;
+    }
+  }
+  btnPlay.addEventListener('click', togglePlay);
+  btnRestart.addEventListener('click', () => { vidA.currentTime = 0; vidB.currentTime = 0; if (!isPlaying) togglePlay(); });
+  btnSlow.addEventListener('click', () => {
+    isSlow = !isSlow; btnSlow.setAttribute('aria-pressed', String(isSlow));
+    vidA.playbackRate = isSlow ? 0.5 : 1; vidB.playbackRate = isSlow ? 0.5 : 1;
+  });
+  btnSwitch.addEventListener('click', () => loadTheater(currentMode, pairIdx + 1));
+
+  function renderReveal(choice) {
+    lastChoice = choice;
+    const cfg = THEATER_MODES[currentMode];
+    const [ka, kb] = cfg.pairs[pairIdx];
+    const ma = cfg.items[ka], mb = cfg.items[kb];
+    nameA.textContent = `A · ${ma.name}`; nameB.textContent = `B · ${mb.name}`;
+    nameA.classList.add('is-revealed'); nameB.classList.add('is-revealed');
+
+    const pickMap = {
+      a: lang === 'zh' ? `你选了 A（${ma.name}）` : `You picked A (${ma.name})`,
+      b: lang === 'zh' ? `你选了 B（${mb.name}）` : `You picked B (${mb.name})`,
+      none: lang === 'zh' ? '你判定：都不可用' : 'You judged: Neither usable',
+      reveal: lang === 'zh' ? '已直接揭晓本组真实模型与结果' : 'Revealed actual models and results'
+    };
+
+    const card = (tag, m) => `
+      <div class="rv-card ${m.pass ? 'is-pass' : 'is-fail'}">
+        <div class="rv-head">
+          <span class="rv-tag">${tag}</span>
+          <strong>${m.name}</strong>
+          <span class="rv-badge ${m.pass ? 'is-ok' : ''}">${lang === 'zh' ? m.badgeZh : m.badgeEn}</span>
+        </div>
+        <dl class="rv-stats">
+          <div><dt>${currentMode === 'video' ? (lang === 'zh' ? '单次实扣' : 'Billed') : (currentMode === 'image' ? (lang === 'zh' ? '耗时' : 'Latency') : (lang === 'zh' ? '编号' : 'Entry'))}</dt><dd>${m.s1}</dd></div>
+          <div><dt>${currentMode === 'video' ? (lang === 'zh' ? '耗时' : 'Latency') : (currentMode === 'image' ? (lang === 'zh' ? '尺寸' : 'Size') : (lang === 'zh' ? '交付' : 'Delivery'))}</dt><dd>${m.s2}</dd></div>
+          <div><dt>${lang === 'zh' ? m.s3LabelZh : m.s3LabelEn}</dt><dd>${m.s3}</dd></div>
+        </dl>
+        <p class="rv-reason"><span>${lang === 'zh' ? '评注' : 'Note'}</span>${lang === 'zh' ? m.whyZh : m.whyEn}</p>
+      </div>`;
+
+    const s = lang === 'zh' ? cfg.sumZh : cfg.sumEn;
+    revealBox.innerHTML = `
+      <p class="rv-pick"><b>${pickMap[choice]}</b></p>
+      ${card('A', ma)}
+      ${card('B', mb)}
+      <div class="rv-summary">
+        <div class="rv-sum-grid">
+          <div><span>${s[0]}</span><b>${s[1]}</b></div>
+          <div><span>${s[2]}</span><b>${s[3]}</b></div>
+          <div><span>${s[4]}</span><b class="is-accent">${s[5]}</b></div>
+        </div>
+        <p class="rv-cond">${s[6]}</p>
+      </div>`;
+    revealBox.hidden = false;
+  }
+
+  judgeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      judgeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      renderReveal(btn.dataset.judge);
     });
   });
 
-  /* ==================== 4. ECAR 热敏小票与 100k 跳档计算器 ==================== */
+  /* ==================== 4. ECAR 热敏小票计算器 ==================== */
   const fPrice = document.getElementById('f-price');
   const fPass = document.getElementById('f-pass');
   const fTokens = document.getElementById('f-tokens');
@@ -1749,7 +1762,6 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   const rcEcar = document.getElementById('rc-ecar');
   const rcN90 = document.getElementById('rc-n90');
   const rcB90 = document.getElementById('rc-b90');
-  const rcTotal = document.getElementById('rc-total');
   const tierAlert = document.getElementById('tier-alert');
   const alertMode = document.getElementById('alert-mode');
   const alertBeforeV = document.getElementById('alert-before-v');
@@ -1757,16 +1769,12 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
   const presetBtns = [...document.querySelectorAll('[data-preset]')];
 
   const PRESETS = {
-    video: { price: 0.400, pass: 33, tokens: 10000, tier: false },
+    video: { price: 0.400, pass: 25, tokens: 10000, tier: false },
+    image: { price: 0.040, pass: 45, tokens: 10000, tier: false },
     text:  { price: 0.050, pass: 85, tokens: 32000, tier: false },
     tier:  { price: 0.050, pass: 78, tokens: 114000, tier: true }
   };
-
-  function fmtUsd(n) {
-    if (n < 0.1) return '$' + n.toFixed(4);
-    if (n < 10) return '$' + n.toFixed(3);
-    return '$' + n.toFixed(2);
-  }
+  const fmtUsd = n => n < 0.1 ? '$' + n.toFixed(4) : (n < 10 ? '$' + n.toFixed(3) : '$' + n.toFixed(2));
 
   function updateCalc() {
     const price = parseFloat(fPrice.value);
@@ -1775,17 +1783,15 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     const tierOn = fTier.checked;
     const over100k = tokens > 100000;
     const mult = (over100k && tierOn) ? 5 : 1;
-
     const p = passPct / 100;
-    const effectiveCall = price * mult;
-    const ecar = effectiveCall / p;
+    const eff = price * mult;
+    const ecar = eff / p;
     const n90 = p >= 1 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - p));
-    const b90 = n90 * effectiveCall;
+    const b90 = n90 * eff;
 
     vPrice.textContent = '$' + price.toFixed(3);
     vPass.textContent = passPct + '%';
     vTokens.textContent = tokens.toLocaleString('en-US');
-
     rcPrice.textContent = '$' + price.toFixed(3);
     rcMult.textContent = '×' + mult;
     rcTokens.textContent = tokens.toLocaleString('en-US');
@@ -1794,259 +1800,146 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     rcEcar.classList.toggle('is-normal', mult === 1 && passPct >= 90);
     rcN90.textContent = String(n90);
     rcB90.textContent = fmtUsd(b90);
-    rcTotal.textContent = fmtUsd(b90);
 
     tierAlert.hidden = !over100k;
     if (over100k) {
       alertMode.textContent = tierOn ? I18N[lang].alert_body : I18N[lang].alert_body_off;
-      const ecar5 = (price * 5) / p;
-      const ecar1 = price / p;
-      alertBeforeV.innerHTML = `<b>${fmtUsd(price * 5)}</b> / call · ECAR <b>${fmtUsd(ecar5)}</b>`;
-      alertAfterV.innerHTML = `<b>${fmtUsd(price)}</b> / call · ECAR <b>${fmtUsd(ecar1)}</b>`;
+      alertBeforeV.innerHTML = `<b>${fmtUsd(price * 5)}</b> / call · ECAR <b>${fmtUsd((price * 5) / p)}</b>`;
+      alertAfterV.innerHTML = `<b>${fmtUsd(price)}</b> / call · ECAR <b>${fmtUsd(price / p)}</b>`;
     }
   }
 
   presetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const cfg = PRESETS[btn.dataset.preset];
-      if (!cfg) return;
+      const c = PRESETS[btn.dataset.preset]; if (!c) return;
       presetBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      fPrice.value = String(cfg.price);
-      fPass.value = String(cfg.pass);
-      fTokens.value = String(cfg.tokens);
-      fTier.checked = cfg.tier;
+      fPrice.value = String(c.price); fPass.value = String(c.pass); fTokens.value = String(c.tokens); fTier.checked = c.tier;
       updateCalc();
     });
   });
+  [fPrice, fPass, fTokens, fTier].forEach(el => el.addEventListener('input', () => {
+    presetBtns.forEach(b => b.setAttribute('aria-pressed', 'false')); updateCalc();
+  }));
 
-  [fPrice, fPass, fTokens, fTier].forEach(el => {
-    el.addEventListener('input', () => {
-      presetBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
-      updateCalc();
-    });
-  });
-
-  /* ==================== 5. 可排序响应式证据表（10 条真实脱敏记录） ==================== */
+  /* ==================== 5. 六大板块可排序响应式证据表（12 条真记录） ==================== */
   const EVIDENCE_ROWS = [
-    {
-      cat: 'lab',
-      task: { zh: '视频动作《旧爱重逢》5s 竖屏', en: 'Video "After 12 Years" 5s 9:16' },
-      model: 'Seedance 2.5',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 1.089, pass: 0, time: 202.0,
-      note: { zh: 'API 成功但手部红线未过，ECAR 无法封顶', en: 'API ok, hand redline failed; ECAR undefined' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '视频动作《旧爱重逢》5s 竖屏', en: 'Video "After 12 Years" 5s 9:16' },
-      model: 'MAGI-2',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.400, pass: 0, time: 367.0,
-      note: { zh: '手掌与衣领遮挡无法确认悬停', en: 'Palm overlapped collar; hover unverified' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '视频动作《旧爱重逢》5s 竖屏', en: 'Video "After 12 Years" 5s 9:16' },
-      model: 'Kling 3.0',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.336, pass: 0, time: 46.0,
-      note: { zh: '出片最快但动作未达验收红线', en: 'Fastest render; action missed acceptance bar' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '文本工程 52 题同题对照', en: '52-Task Engineering Benchmark' },
-      model: 'GPT-6.2 Astra',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.0124, pass: 96.15, time: 15.09,
-      note: { zh: '50/52 通过，同官方单价下合格成本反低 12.34%', en: '50/52 passed; 12.34% lower ECAR at identical list price' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '文本工程 52 题同题对照', en: '52-Task Engineering Benchmark' },
-      model: 'GPT-6.3 Astra',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.0124, pass: 84.62, time: 21.41,
-      note: { zh: '44/52 通过，输出 Token 多 56%、耗时慢 29.5%', en: '44/52 passed; +56% output tokens, 29.5% slower' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '构建依赖长上下文（未筛选 113,968 tok）', en: 'Build Graph Long Context (113,968 tok)' },
-      model: 'Claude Haiku 5.5',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.0229, pass: 78.38, time: 13.24,
-      note: { zh: '触发 >100k 整单 5× 跨档，通过 29/37', en: 'Hit >100k 5× tier cliff; passed 29/37' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '构建依赖长上下文（本地预筛 509 tok）', en: 'Build Graph Pre-Filtered (509 tok)' },
-      model: 'Claude Haiku 5.5',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.0011, pass: 89.19, time: 8.40,
-      note: { zh: '总成本直降 93.9%–95.8%，通过升至 33/37', en: 'Cost cut 93.9%–95.8%; pass rate rose to 33/37' }
-    },
-    {
-      cat: 'lab',
-      task: { zh: '商品广告图首张实测（蓝杯 LUMI 9:16）', en: 'Product Ad Keyframe (Blue Mug 9:16)' },
-      model: 'Nano Banana 3',
-      source: { zh: 'RunJury 实验室实测', en: 'RunJury Lab' },
-      cost: 0.000, pass: 100.0, time: 18.0,
-      note: { zh: '订阅 0 点单样实检通过（不混入 API 实扣榜）', en: '0-credit sub pilot check passed (isolated from API bills)' }
-    },
-    {
-      cat: 'snap',
-      task: { zh: '视频手部动作公开评分快照', en: 'Open Video Hand-Quality Snapshot' },
-      model: 'Seedance 2.5',
-      source: { zh: '第三方 CC BY 4.0 快照', en: '3P CC BY 4.0 Snapshot' },
-      cost: 0.800, pass: 93.4, time: 110.0,
-      note: { zh: 'Genativity 公开手部 4.67/5，70.1% 缺重试次数', en: 'Genativity hand score 4.67/5; 70.1% lack retry counts' }
-    },
-    {
-      cat: 'snap',
-      task: { zh: '商品图低档 API 公开牌价快照（1K）', en: '1K Product Image Public API Rate' },
-      model: 'Qwen-Image 3.0 Pro',
-      source: { zh: '第三方 CC BY 4.0 快照', en: '3P CC BY 4.0 Snapshot' },
-      cost: 0.038, pass: -1, time: -1,
-      note: { zh: '公开牌价约 ¥0.27/张，待首轮 120 张盲测实核', en: 'Public list ~¥0.27/img; pending 120-image blind pilot' }
-    }
+    { sec:'video', secZh:'宣传视频', secEn:'Video', cat:'lab', task:{zh:'《旧爱重逢》5s 竖屏动作', en:'"After 12 Years" 5s 9:16'}, model:'Seedance 2.5', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:1.089, pass:0, time:202, note:{zh:'API 成功但手部红线未过，ECAR 无法封顶', en:'API ok, hand redline failed; ECAR undefined'} },
+    { sec:'video', secZh:'宣传视频', secEn:'Video', cat:'lab', task:{zh:'《旧爱重逢》5s 竖屏动作', en:'"After 12 Years" 5s 9:16'}, model:'MAGI-2', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.400, pass:0, time:367, note:{zh:'手掌与衣领遮挡无法确认悬停', en:'Palm overlapped collar; hover unverified'} },
+    { sec:'video', secZh:'宣传视频', secEn:'Video', cat:'lab', task:{zh:'《旧爱重逢》5s 竖屏动作', en:'"After 12 Years" 5s 9:16'}, model:'Kling 3.0', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.336, pass:0, time:46, note:{zh:'出片最快但动作未达标', en:'Fastest render; action missed bar'} },
+    { sec:'image', secZh:'商品广告图', secEn:'Product Ads', cat:'lab', task:{zh:'蓝杯 RUNJURY 品牌字 + 双樱桃', en:'Blue Mug "RUNJURY" + Cherries'}, model:'Nano Banana 3', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.025, pass:100, time:15.05, note:{zh:'单题过线：字形贴合与杯身倒影自然', en:'Single-prompt pass; realistic glaze reflection'} },
+    { sec:'image', secZh:'商品广告图', secEn:'Product Ads', cat:'lab', task:{zh:'蓝杯 RUNJURY 品牌字 + 双樱桃', en:'Blue Mug "RUNJURY" + Cherries'}, model:'GPT-Image 2.5 Sunburst', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.028, pass:100, time:36.14, note:{zh:'单题过线：字锐利但耗时为 Banana 3 的 2.4×', en:'Sharp text; 2.4× slower than Banana 3'} },
+    { sec:'image', secZh:'商品广告图', secEn:'Product Ads', cat:'snap', task:{zh:'1K 商品图公开牌价参考', en:'1K Product Image Public API Rate'}, model:'Qwen-Image 3.0 Pro', source:{zh:'第三方 CC BY 4.0 快照', en:'3P CC BY 4.0'}, cost:0.038, pass:-1, time:-1, note:{zh:'官方低档公开牌价约 ¥0.27/张，待 120 张实测', en:'Public list ~¥0.27/img; pending 120-run pilot'} },
+    { sec:'web', secZh:'网站与代码', secEn:'Web & Code', cat:'lab', task:{zh:'12 模型同题建站盲测（首屏）', en:'12-Model Homepage Blind Test'}, model:'5 完整 / 2 截断 / 5 零正文', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.053, pass:41.67, time:68, note:{zh:'12 旗舰仅 5 款交出完整页面，5 款扣费却零正文', en:'Only 5/12 delivered full HTML; 5 returned empty'} },
+    { sec:'web', secZh:'网站与代码', secEn:'Web & Code', cat:'lab', task:{zh:'52 题工程同题对照（同单价）', en:'52-Task Engineering Head-to-Head'}, model:'GPT-6.2 Astra', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.0124, pass:96.15, time:15.09, note:{zh:'50/52 通过，合格成本比 6.3 反低 12.34%', en:'50/52 passed; 12.34% lower ECAR than 6.3'} },
+    { sec:'web', secZh:'网站与代码', secEn:'Web & Code', cat:'lab', task:{zh:'52 题工程同题对照（同单价）', en:'52-Task Engineering Head-to-Head'}, model:'GPT-6.3 Astra', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.0124, pass:84.62, time:21.41, note:{zh:'44/52 通过，输出 Token 多 56%、慢 29.5%', en:'44/52 passed; +56% tokens, 29.5% slower'} },
+    { sec:'data', secZh:'数据分析', secEn:'Data & Billing', cat:'lab', task:{zh:'构建依赖图（未筛选 113,968 tok）', en:'Build Graph Raw (113,968 tok)'}, model:'Claude Haiku 5.5', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.0229, pass:78.38, time:13.24, note:{zh:'触发 >100k 整单 5× 跨档，通过 29/37', en:'Hit >100k 5× cliff; passed 29/37'} },
+    { sec:'data', secZh:'数据分析', secEn:'Data & Billing', cat:'lab', task:{zh:'构建依赖图（本地预筛 509 tok）', en:'Build Graph Filtered (509 tok)'}, model:'Claude Haiku 5.5', source:{zh:'RunJury 实验室实测', en:'RunJury Lab'}, cost:0.0011, pass:89.19, time:8.40, note:{zh:'成本直降 93.9%–95.8%，通过率反升至 33/37', en:'Cost cut 93.9%–95.8%; accuracy up to 33/37'} },
+    { sec:'research', secZh:'市场调研', secEn:'Research', cat:'snap', task:{zh:'视频手部动作开放评分快照', en:'Open Video Hand-Quality Snapshot'}, model:'Seedance 2.5', source:{zh:'第三方 CC BY 4.0 快照', en:'3P CC BY 4.0'}, cost:0.800, pass:93.4, time:110, note:{zh:'Genativity 手部 4.67/5，但 70.1% 缺重试次数', en:'Genativity 4.67/5; 70.1% missing retry counts'} }
   ];
 
   const table = document.getElementById('evidence-table');
   const tbody = document.getElementById('tbl-body');
   const tableStatus = document.getElementById('table-status');
-  const filterBtns = [...document.querySelectorAll('[data-filter]')];
-  let currentFilter = 'all';
+  const secFilterBtns = [...document.querySelectorAll('[data-sec-filter]')];
+  const srcFilterBtns = [...document.querySelectorAll('[data-src-filter]')];
+  let activeSec = 'all';
+  let activeSrc = 'all';
 
   function buildTableRows() {
     tbody.innerHTML = '';
-    const labels = [
-      I18N[lang].col_task, I18N[lang].col_model, I18N[lang].col_source,
-      I18N[lang].col_cost, I18N[lang].col_pass, I18N[lang].col_time, I18N[lang].col_note
-    ];
+    const labels = [I18N[lang].col_sector, I18N[lang].col_task, I18N[lang].col_model, I18N[lang].col_source, I18N[lang].col_cost, I18N[lang].col_pass, I18N[lang].col_time, I18N[lang].col_note];
     EVIDENCE_ROWS.forEach((r, idx) => {
       const tr = document.createElement('tr');
+      tr.dataset.sec = r.sec;
       tr.dataset.cat = r.cat;
-      tr.dataset.rowId = String(idx);
       const cells = [
-        { col: 'task', val: r.task[lang], raw: r.task[lang] },
-        { col: 'model', val: r.model, raw: r.model },
-        { col: 'source', val: r.source[lang], raw: r.source[lang] },
-        { col: 'cost', val: r.cost === 0 ? (lang === 'zh' ? '订阅 0 点' : 'Sub 0-cr') : '$' + r.cost.toFixed(r.cost < 0.1 ? 4 : 3), raw: String(r.cost) },
-        { col: 'pass', val: r.pass < 0 ? (lang === 'zh' ? '待实测' : 'Pending') : r.pass.toFixed(r.pass % 1 ? 2 : 0) + '%', raw: String(r.pass) },
-        { col: 'time', val: r.time < 0 ? '—' : r.time.toFixed(r.time % 1 ? 2 : 0) + 's', raw: String(r.time) },
-        { col: 'note', val: r.note[lang], raw: r.note[lang] }
+        { col:'sector', val: lang==='zh'?r.secZh:r.secEn, raw: lang==='zh'?r.secZh:r.secEn },
+        { col:'task', val: r.task[lang], raw: r.task[lang] },
+        { col:'model', val: r.model, raw: r.model },
+        { col:'source', val: r.source[lang], raw: r.source[lang] },
+        { col:'cost', val: '$' + r.cost.toFixed(r.cost < 0.1 ? 4 : 3), raw: String(r.cost) },
+        { col:'pass', val: r.pass < 0 ? (lang==='zh'?'待实测':'Pending') : r.pass.toFixed(r.pass % 1 ? 2 : 0) + '%', raw: String(r.pass) },
+        { col:'time', val: r.time < 0 ? '—' : r.time.toFixed(r.time % 1 ? 2 : 0) + 's', raw: String(r.time) },
+        { col:'note', val: r.note[lang], raw: r.note[lang] }
       ];
       cells.forEach((c, i) => {
         const td = document.createElement('td');
-        td.dataset.col = c.col;
-        td.dataset.label = labels[i];
-        td.dataset.value = c.raw;
-        td.textContent = c.val;
+        td.dataset.col = c.col; td.dataset.label = labels[i]; td.dataset.value = c.raw; td.textContent = c.val;
         tr.appendChild(td);
       });
       tbody.appendChild(tr);
     });
-    applyFilter(currentFilter);
+    applyTableFilters();
   }
 
-  function applyFilter(cat) {
-    currentFilter = cat;
-    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+  function applyTableFilters() {
+    secFilterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.secFilter === activeSec)));
+    srcFilterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.srcFilter === activeSrc)));
     let shown = 0;
     for (const tr of tbody.rows) {
-      const hide = cat !== 'all' && tr.dataset.cat !== cat;
+      const hide = (activeSec !== 'all' && tr.dataset.sec !== activeSec) || (activeSrc !== 'all' && tr.dataset.cat !== activeSrc);
       tr.hidden = hide;
       if (!hide) shown++;
     }
     tableStatus.textContent = lang === 'zh' ? `当前显示 ${shown} 条记录` : `Showing ${shown} records`;
   }
 
-  filterBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+  secFilterBtns.forEach(b => b.addEventListener('click', () => { activeSec = b.dataset.secFilter; applyTableFilters(); }));
+  srcFilterBtns.forEach(b => b.addEventListener('click', () => { activeSrc = b.dataset.srcFilter; applyTableFilters(); }));
 
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
-
   function sortTableBy(button) {
-    const th = button.closest('th');
-    if (!th) return;
+    const th = button.closest('th'); if (!th) return;
     const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
     for (const h of table.tHead.rows[0].cells) h.removeAttribute('aria-sort');
     th.setAttribute('aria-sort', dir);
-
-    const colIdx = th.cellIndex;
-    const type = th.dataset.type || 'text';
-    const factor = dir === 'ascending' ? 1 : -1;
-    const rows = [...tbody.rows];
-    rows.sort((a, b) => {
+    const colIdx = th.cellIndex, type = th.dataset.type || 'text', factor = dir === 'ascending' ? 1 : -1;
+    const rows = [...tbody.rows].sort((a, b) => {
       const va = a.cells[colIdx].dataset.value ?? a.cells[colIdx].textContent.trim();
       const vb = b.cells[colIdx].dataset.value ?? b.cells[colIdx].textContent.trim();
-      if (type === 'number') return factor * (parseFloat(va) - parseFloat(vb));
-      return factor * collator.compare(va, vb);
+      return type === 'number' ? factor * (parseFloat(va) - parseFloat(vb)) : factor * collator.compare(va, vb);
     });
-
-    const moveRows = () => {
-      for (const row of rows) {
-        if (typeof tbody.moveBefore === 'function') tbody.moveBefore(row, null);
-        else tbody.appendChild(row);
-      }
-    };
-    moveRows();
-
-    const dirText = lang === 'zh' ? (dir === 'ascending' ? '升序' : '降序') : dir;
-    tableStatus.textContent = `${button.textContent.trim()} · ${dirText} · ${rows.filter(r => !r.hidden).length}`;
+    for (const row of rows) {
+      if (typeof tbody.moveBefore === 'function') tbody.moveBefore(row, null);
+      else tbody.appendChild(row);
+    }
+    tableStatus.textContent = `${button.textContent.trim()} · ${dir}`;
   }
-
-  table.addEventListener('command', e => {
-    if (e.command === '--sort' && e.source) sortTableBy(e.source);
-  });
+  table.addEventListener('command', e => { if (e.command === '--sort' && e.source) sortTableBy(e.source); });
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
-    table.tHead.querySelectorAll('button[command="--sort"]').forEach(btn => {
-      btn.addEventListener('click', () => sortTableBy(btn));
-    });
+    table.tHead.querySelectorAll('button[command="--sort"]').forEach(btn => btn.addEventListener('click', () => sortTableBy(btn)));
   }
 
-  /* ==================== 6. 原生 Dialog 弹窗 + Safari closedby 回退 + 一键复制 ==================== */
+  /* ==================== 6. Dialog + Safari closedby 回退 + 一键复制 ==================== */
   document.querySelectorAll('[data-open-dialog]').forEach(btn => {
     btn.addEventListener('click', () => {
       const dlg = document.getElementById(btn.dataset.openDialog);
       if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
     });
   });
-
   document.querySelectorAll('[data-close-dialog]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const dlg = btn.closest('dialog');
-      if (dlg) dlg.close();
-    });
+    btn.addEventListener('click', () => btn.closest('dialog')?.close());
   });
-
   if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const isOutside = (e, dlg) => {
-      const r = dlg.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    document.querySelectorAll('dialog[closedby="any"]').forEach(dlg => {
-      let downOutside = false;
-      dlg.addEventListener('pointerdown', e => { downOutside = isOutside(e, dlg); });
-      dlg.addEventListener('pointerup', e => { if (downOutside && isOutside(e, dlg)) dlg.close(); });
+    const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(d => {
+      let down = false;
+      d.addEventListener('pointerdown', e => { down = outside(e, d); });
+      d.addEventListener('pointerup', e => { if (down && outside(e, d)) d.close(); });
     });
   }
-
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      const pre = document.getElementById(btn.dataset.copy);
-      if (!pre) return;
+      const pre = document.getElementById(btn.dataset.copy); if (!pre) return;
       try {
         await navigator.clipboard.writeText(pre.textContent.trim());
-        btn.classList.add('is-copied');
-        btn.textContent = I18N[lang].dlg_copied;
-        setTimeout(() => {
-          btn.classList.remove('is-copied');
-          btn.textContent = I18N[lang].dlg_copy;
-        }, 1600);
+        btn.classList.add('is-copied'); btn.textContent = I18N[lang].dlg_copied;
+        setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = I18N[lang].dlg_copy; }, 1500);
       } catch (_) {}
     });
   });
 
-  /* ==================== 7. 顶栏滚动隐现（scroll-state 渐进回退） ==================== */
+  /* ==================== 7. 顶栏滚动隐现回退 & 双语切换 ==================== */
   if (!CSS.supports('container-type', 'scroll-state')) {
     const bar = document.getElementById('top-bar');
     let lastY = window.scrollY;
@@ -2059,38 +1952,26 @@ dialog:modal{overscroll-behavior:contain;max-height:min(88vh,900px);overflow:aut
     }, { passive: true });
   }
 
-  /* ==================== 8. 中英双语切换 ==================== */
   const langBtn = document.getElementById('lang-btn');
-
-  function applyLang(nextLang) {
-    lang = nextLang;
+  function applyLang(next) {
+    lang = next;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    const dict = I18N[lang];
+    const d = I18N[lang];
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.dataset.i18n;
-      if (!(key in dict)) return;
-      if (el.hasAttribute('data-i18n-html')) el.innerHTML = dict[key];
-      else el.textContent = dict[key];
+      const k = el.dataset.i18n; if (!(k in d)) return;
+      if (el.hasAttribute('data-i18n-html')) el.innerHTML = d[k];
+      else el.textContent = d[k];
     });
-    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-      const key = el.dataset.i18nAria;
-      if (key in dict) el.setAttribute('aria-label', dict[key]);
-    });
-    langBtn.textContent = dict.lang_btn;
-    btnPlayLabel.textContent = isPlaying ? dict.ctrl_pause : dict.ctrl_play;
-    if (lastChoice) renderReveal(lastChoice);
-    else {
-      nameA.textContent = dict.slot_a;
-      nameB.textContent = dict.slot_b;
-    }
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; if (k in d) el.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (k in d) el.setAttribute('placeholder', d[k]); });
+    langBtn.textContent = d.lang_btn;
+    loadTheater(currentMode, pairIdx);
     buildTableRows();
     updateCalc();
   }
-
   langBtn.addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
 
-  /* ==================== 初始化 ==================== */
-  loadPair(0);
+  loadTheater('video', 0);
   buildTableRows();
   updateCalc();
 })();
